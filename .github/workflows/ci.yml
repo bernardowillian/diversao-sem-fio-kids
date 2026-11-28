@@ -28,7 +28,9 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
-      - name: Testar por HTTP
+      - name: Testar contraste e HTTP em produção
+        env:
+          TEST_SERVER_MODE: production
         run: |
           node node_modules/next/dist/bin/next start --hostname 127.0.0.1 > next-start.log 2>&1 &
           server_pid=$!

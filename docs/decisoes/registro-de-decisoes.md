@@ -24,6 +24,7 @@ Data de referência: 28/11/2026. Histórico inicial. O documento mestre é versi
 
 | D27 | Implementação exclusivamente via branch e Pull Request por tarefa; Codex implementa/testa/documenta e abre PR, ChatGPT revisa, solicitante homologa e autoriza explicitamente, ChatGPT verifica e realiza merge. Correções no mesmo PR; não avançar com bloqueios. Modelo/esforço recomendados por tarefa para equilibrar custo e qualidade | Aprovada |
 | D28 | C01-T01, 28/11/2026. Adotar Node 24 LTS, npm com lockfile único, App Router, TypeScript 6 estrito e Tailwind 4 via PostCSS. Usar o plugin oficial do Next diretamente no ESLint 10 e o executor nativo do Node para smoke HTTP. A rota temporária usa fontes do sistema e é marcada com `noindex`. | Implementada, revisada, homologada e integrada à main em 28/11/2026. [Versões, alternativas e justificativas](../arquitetura/arquitetura-tecnica.md#fundação-local-c01-t01) |
+| D29 | C02-T01, 28/11/2026. Centralizar tokens semânticos em CSS e expor utilitários pelo Tailwind v4. Incorporar Baloo 2 e Nunito Sans em WOFF2 latino local sob SIL OFL 1.1. Restringir a prévia ao modo de desenvolvimento. Aplicar #5F6972 ao texto desabilitado para obter 4,53:1 sobre #E7E7E7. | Implementada em branch, com revisão e homologação pendentes. [Fundamentos do Design System](../design/design-system.md#16-fundamentos-do-design-system-em-código) |
 
 ## Próximos registros
 Acrescentar data, contexto, alternativas, decisão, responsável, consequência e evidência. Não modificar silenciosamente requisitos ou aprovações.

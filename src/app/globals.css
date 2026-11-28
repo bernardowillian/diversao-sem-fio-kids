@@ -1,18 +1,140 @@
 @import "tailwindcss" source("../");
 
+@font-face {
+  font-family: "Baloo 2";
+  src: url("./fonts/baloo-2-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nunito Sans";
+  src: url("./fonts/nunito-sans-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@theme static {
+  --color-brand-coral: #fd5757;
+  --color-action-primary: #b82f40;
+  --color-action-hover: #a72f43;
+  --color-action-whatsapp: var(--color-palette-deep-green);
+  --color-surface-canvas: #fffdf8;
+  --color-surface-white: #ffffff;
+  --color-surface-sky: #c6ebfe;
+  --color-surface-mint: #ddf4e7;
+  --color-surface-sun: #fff0ca;
+  --color-surface-lilac: #e9def7;
+  --color-surface-rose: #ffe0e5;
+  --color-surface-peach: #fce1d9;
+  --color-ink-default: #24343d;
+  --color-ink-muted: #53616d;
+  --color-border-control: #78858c;
+  --color-border-subtle: #e3ddd4;
+  --color-focus-ring: #4259a4;
+  --color-status-success: var(--color-palette-deep-green);
+  --color-status-success-bg: var(--color-surface-mint);
+  --color-status-warning: #805410;
+  --color-status-warning-bg: var(--color-surface-sun);
+  --color-status-danger: #963344;
+  --color-status-danger-bg: var(--color-surface-rose);
+  --color-status-unknown: var(--color-ink-muted);
+  --color-status-unknown-bg: #f0f3f4;
+  --color-status-disabled: #5f6972;
+  --color-status-disabled-bg: #e7e7e7;
+
+  --spacing: 0.25rem;
+  --radius-field: 0.5rem;
+  --radius-button: 0.75rem;
+  --radius-card: 1rem;
+  --radius-card-lg: 1.5rem;
+  --radius-panel: 2rem;
+  --radius-pill: calc(infinity * 1px);
+  --shadow-soft: 0 4px 16px color-mix(in srgb, var(--color-ink-default) 8%, transparent);
+  --shadow-raised: 0 8px 24px color-mix(in srgb, var(--color-ink-default) 12%, transparent);
+
+  --font-heading: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Nunito Sans", system-ui, sans-serif;
+  --text-display: clamp(2.25rem, 1.625rem + 3vw, 4rem);
+  --text-display--line-height: 1.12;
+  --text-display--font-weight: 700;
+  --text-heading-1: clamp(2rem, 1.625rem + 1.8vw, 3rem);
+  --text-heading-1--line-height: 1.15;
+  --text-heading-1--font-weight: 700;
+  --text-heading-2: clamp(1.75rem, 1.5rem + 1.2vw, 2.25rem);
+  --text-heading-2--line-height: 1.2;
+  --text-heading-2--font-weight: 700;
+  --text-heading-3: clamp(1.375rem, 1.25rem + 0.5vw, 1.5rem);
+  --text-heading-3--line-height: 1.25;
+  --text-heading-3--font-weight: 600;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.55;
+  --text-body: 1rem;
+  --text-body--line-height: 1.55;
+  --text-ui: 0.875rem;
+  --text-ui--line-height: 1.45;
+  --text-ui--font-weight: 600;
+  --text-caption: 0.875rem;
+  --text-caption--line-height: 1.4;
+
+  --container-content: 80rem;
+  --ease-out: cubic-bezier(.2, .75, .25, 1);
+  --ease-in-out: cubic-bezier(.4, 0, .2, 1);
+}
+
 :root {
-  --surface-canvas: #fffdf8;
-  --ink-default: #24343d;
-  --focus-ring: #4259a4;
+  --color-palette-deep-green: #21634d;
+  --focus-width: 3px;
+  --focus-offset: 2px;
+  --layout-gutter: clamp(1rem, 5vw, 1.25rem);
+  --section-space: clamp(3rem, 6.25vw, 4rem);
+  --motion-instant: 0ms;
+  --motion-fast: 120ms;
+  --motion-base: 180ms;
+  --motion-medium: 240ms;
+  --motion-reveal: 350ms;
+  --motion-decorative-min: 700ms;
+  --motion-decorative-max: 900ms;
+}
+
+@media (width >= 48rem) {
+  :root {
+    --layout-gutter: 2rem;
+  }
+}
+
+@media (width >= 64rem) {
+  :root {
+    --layout-gutter: clamp(3rem, 5vw, 5rem);
+    --section-space: clamp(4.5rem, 6.25vw, 6rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: var(--motion-instant);
+    --motion-base: var(--motion-instant);
+    --motion-medium: var(--motion-instant);
+    --motion-reveal: var(--motion-instant);
+    --motion-decorative-min: var(--motion-instant);
+    --motion-decorative-max: var(--motion-instant);
+  }
 }
 
 body {
-  background: var(--surface-canvas);
-  color: var(--ink-default);
+  background: var(--color-surface-canvas);
+  color: var(--color-ink-default);
   font-family: system-ui, sans-serif;
 }
 
 :focus-visible {
-  outline: 3px solid var(--focus-ring);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+@utility layout-content {
+  width: min(calc(100% - 2 * var(--layout-gutter)), var(--container-content));
+  margin-inline: auto;
 }

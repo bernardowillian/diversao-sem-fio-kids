@@ -38,7 +38,7 @@ P0 = indispensável para MVP; P1 = V2; P2 = futuro/opcional. A aceitação detal
 
 ## 7. Requisitos não funcionais
 
-A C01-T01 aplica RNF01–04, RNF07–08 e RNF11–13 à fundação local. Nenhum RF ou RB de produto recebe aceite nesta etapa. Consulte os [critérios](../desenvolvimento/criterios-de-aceitacao.md) e o [controle](../desenvolvimento/controle-de-desenvolvimento.md).
+A C01-T01 aplica RNF01–04, RNF07–08 e RNF11–13 à fundação local. A C02-T01 aplica RNF01–04, RNF06 e RNF11 aos fundamentos visuais. Os aceites de RF e RB permanecem pendentes. Consulte os [critérios](../desenvolvimento/criterios-de-aceitacao.md) e o [controle](../desenvolvimento/controle-de-desenvolvimento.md).
 
 | ID | Requisito | Meta/teste inicial |
 |---|---|---|

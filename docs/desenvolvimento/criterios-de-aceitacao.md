@@ -7,7 +7,7 @@
 
 ## 25. Critérios de aceitação (MVP)
 
-Testes de aceite devem ser reproduzíveis; evidências com dados fictícios e sem fotos reais de menores em ambiente de teste. A C01-T01 usa os [critérios F01–F06](../prompts/ciclo-01-fundacao.md#5-critérios-de-aceite-específicos-c01-t01). AC17, AC19, AC20 e AC21 orientam parcialmente as checagens de base. Os aceites do MVP permanecem pendentes. As [evidências locais](controle-de-desenvolvimento.md) cobrem somente a fundação.
+Testes de aceite devem ser reproduzíveis; evidências com dados fictícios e sem fotos reais de menores em ambiente de teste. A C01-T01 usa os [critérios F01–F06](../prompts/ciclo-01-fundacao.md#5-critérios-de-aceite-específicos-c01-t01). AC17, AC19, AC20 e AC21 orientam parcialmente as checagens de base. Os aceites do MVP permanecem pendentes. A C02-T01 usa os critérios DS01–DS06 do [prompt da tarefa](../prompts/c02-t01-design-foundations.md) e cobre parcialmente AC17 e AC18. As [evidências locais](controle-de-desenvolvimento.md) registram o recorte de cada tarefa.
 
 | ID / requisitos | Dado / quando | Então |
 |---|---|---|

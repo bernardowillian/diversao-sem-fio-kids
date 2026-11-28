@@ -22,3 +22,5 @@
 | Admin | Fade/feedback 100–180ms, skeleton sem movimento se reduced | Produtividade | Nada de loops, confete ou parallax; salvamento sempre textual |
 
 **Tokens de movimento:** instant 0; fast 120ms; base 180ms; medium 240ms; reveal 350ms; decorative 700–900ms; easing-out `cubic-bezier(.2,.75,.25,1)`; easing-in-out `.4,0,.2,1`. Movimento reduzido: deslocamentos e loops desligados, estados instantâneos, informação preservada. Usar CSS e SVG primeiro, Motion apenas quando componente precisa de estado/transição; GSAP/Lottie não necessários no MVP. Pausar animações fora da viewport; evitar animações em largura/altura de múltiplos elementos, filtros pesados, listeners contínuos e dependência da rolagem. Se movimento automático durar mais de 5s, fornecer pausa quando aplicável ou evitar. Decoração não pode atrasar LCP ou CTA.
+
+A C02-T01 materializa esses tokens no [CSS global](../../src/app/globals.css) e demonstra uma transição de cor de 120 ms na [prévia local](../../README.md#prévia-do-design-system). A preferência de movimento reduzido zera a duração. As animações de produto da tabela permanecem planejadas.

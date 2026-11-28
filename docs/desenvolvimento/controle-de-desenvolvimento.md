@@ -12,6 +12,7 @@ Atualizado em 28/11/2026. Design inicial aprovado e versionado. Fundação local
 | Lote 04 | 7/7 aprovadas, importação não confirmada | HTMLs 36–42 versionados; aprovação na conversa |
 | Estrutura inicial | Criada nesta etapa | Repositório e arquivos versionados |
 | Fundação local C01-T01 | Concluída e integrada à main | Rota temporária, lockfile, checagens e CI configurada |
+| Fundamentos visuais C02-T01 | Implementados em branch | Prévia local e checagens registradas abaixo. Revisão técnica e homologação pendentes |
 | Frontend de produto, backend, banco, integrações e deploy | Pendentes | Entregas de ciclos futuros |
 
 Design: 42/42 produzidas, aprovadas e versionadas (100%). Figma: 10/42 confirmadas. Aceitação comercial pela proprietária ainda pendente, conforme [documento mestre](../planejamento/documento-mestre.md) seção 24. Não confundir aprovação visual com liberação comercial ou testes funcionais.
@@ -57,7 +58,30 @@ Revalidação do complemento: após encerrar o servidor de desenvolvimento que m
 - [CI do PR](https://github.com/bernardowillian/diversao-sem-fio-kids/actions/runs/46201762121) aprovada no Ubuntu, 2 testes HTTP aprovados, 0 falhas.
 - Solicitante homologou os seis itens do checklist local e autorizou explicitamente o merge. GitHub confirmou integração em main no commit `ce88f96db4997f254c9aad492fb1429681785984`, via merge commit.
 - F01–F06 aceitos no escopo da fundação. Sem deploy ou provisionamento. Critérios do MVP, auditoria WCAG e segurança de produção continuam pendentes. Avaliar pinning de Actions por SHA e cache no hardening.
-- Próxima etapa: [C02-T01 — Fundamentos visuais do Design System](../prompts/c02-t01-design-foundations.md), prompt preparado; nenhuma implementação C02 iniciada. CI de encerramento C01 na main [aprovada](https://github.com/bernardowillian/diversao-sem-fio-kids/actions/runs/46202401459).
+- A [C02-T01 — Fundamentos visuais do Design System](../prompts/c02-t01-design-foundations.md) foi preparada após o encerramento da C01-T01. CI de encerramento C01 na main [aprovada](https://github.com/bernardowillian/diversao-sem-fio-kids/actions/runs/46202401459).
+
+## C02-T01 — Fundamentos visuais do Design System
+
+Entrega de 28/11/2026 na branch `codex/c02-t01-design-foundations`, a partir de `9a920a9`. A tarefa aplica RNF01–04, RNF06 e RNF11, com cobertura parcial de AC17 e AC18. Os aceites de RF, RB e do MVP seguem pendentes. [Prompt e critérios DS01–DS06](../prompts/c02-t01-design-foundations.md) · [Pull Request da branch](https://github.com/bernardowillian/diversao-sem-fio-kids/pulls?q=is%3Apr+head%3Acodex%2Fc02-t01-design-foundations).
+
+| Critério | Evidência local |
+|---|---|
+| DS01 · Tokens | Paleta semântica, cores de estado e tokens de forma em `globals.css` com Tailwind v4. Verde compartilhado por tokens distintos de WhatsApp e sucesso |
+| DS02 · Fundamentos | Títulos fluidos, layout, sombras e durações CSS. Baloo 2 e Nunito Sans em dois arquivos WOFF2 latinos locais (64.264 bytes), com SIL OFL 1.1 e atribuições |
+| DS03 · Prévia | HTTP 200 em dev, `noindex, nofollow` e HTTP 404 em produção. Raiz e favicon da fundação preservados e verificados por HTTP |
+| DS04 · Qualidade | Lint, tipos e build webpack passaram. Quatro testes passaram em dev e quatro em produção. O teste de contraste verifica 52 pares. A execução remota é registrada nas checagens do PR |
+| DS05 · Preservação | 42 HTMLs preservados. `package-lock.json` e stack preservados. Documentação e decisão D29 atualizadas |
+| DS06 · Pull Request | Revisão técnica, homologação e integração seguem o fluxo D27 |
+
+Arquivos de implementação: `src/app/globals.css`, `src/app/design-system/`, `src/app/fonts/`. Testes e CI: `tests/design-system.test.mjs`, `package.json` e `.github/workflows/ci.yml`. Documentação revisada: README principal e de testes, AGENTS, Design System, animações, handoff, documento mestre, requisitos, critérios, roadmap, controle, decisões e registro de prompts.
+
+Chrome 158.0.8127.88 no Windows, em modo headless com DevTools Protocol. Janelas de 320, 390, 768, 1024 e 1440 px sem overflow horizontal. As larguras úteis e de conteúdo em cada teste coincidiram (305, 375, 753, 1009 e 1425 px). O zoom de página de 200% foi aplicado nas configurações do Chrome em uma janela de 1280 px, com reflow para viewport de 632 px e largura útil e de conteúdo iguais a 624 px. Tab percorreu as oito superfícies, todas com anel de 3 px e offset de 2 px. Enter e Espaço acionaram a abertura e o fechamento. Hover usou 120 ms e a preferência reduzida resultou em 0 ms. Duas fontes locais carregadas, nenhuma requisição externa na prévia e nenhum erro relevante no console.
+
+Contraste calculado pela luminância relativa WCAG. O par desabilitado da referência mediu 4,46:1 e passou a 4,53:1 com #5F6972. Foco sobre superfícies claras entre 5,09:1 e 6,57:1. Ações com texto branco entre 5,97:1 e 7,10:1. [Tabela de cores e razões](../design/design-system.md#161-paleta--tokens).
+
+Reprodução local com `npm ci`, `npm run lint`, `npm run typecheck`, `npm run dev` e [prévia](http://127.0.0.1:3000/design-system). A instalação limpa com npm 12.2.3 passou em cópia isolada após `EPERM` por binário do servidor anterior em uso no Windows. Para a checagem de produção, encerre dev, rode `npm run build`, `npm start` e `npm test` em outro terminal. [Modo dev e portas alternativas](../../tests/README.md).
+
+Pendentes: revisão técnica, homologação pelo proprietário e merge autorizado. Auditoria abrangente de WCAG, navegador interno do Instagram em dispositivo real e orçamento de transferência da home dependem das telas de produto. C02-T02 e C02-T03 seguem reservadas.
 
 ## Modelo para registrar cada entrega
 - Data / escopo / RF-RNF-RB-AC relacionados:

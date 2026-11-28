@@ -3,7 +3,7 @@
 > Diretriz vigente (D22): WhatsApp é o canal principal de contato, orçamento e negociação. CTAs de orçamento levam diretamente à conversa com mensagem contextualizada e editável, sem exigir cadastro, formulário ou gravação de lead; não enviar mensagens automaticamente. Formulário registrado permanece alternativa opcional para quem preferir retorno da equipe, com WhatsApp destacado antes e depois. O painel organiza leads de formulário e permite registro manual de contatos recebidos pelo WhatsApp, notas/status e conversão manual em evento; não é chat, CRM complexo, checkout nem negociação dentro do site. Clique no WhatsApp não prova envio ou contratação. Não incluir PII de crianças, telefone do responsável ou observações privadas em URLs/analytics. O número da empresa precisa ser validado. Disponibilidade é indicativa; confirmação humana.
 
 
-> Extratos do [documento mestre vigente](../planejamento/documento-mestre.md), preservados para consulta temática. O documento mestre e as decisões posteriores são as referências normativas; hipóteses e pendências não são regras comerciais aprovadas. A estratégia aprovada em 28/11/2026 dispensa biblioteca avançada nativa no Figma; os componentes e tokens serão implementados em código quando autorizado. O conceito visual das 21 pranchas foi aprovado pelo solicitante. Logo original, fotos e licenças continuam pendentes.
+> Extratos do [documento mestre vigente](../planejamento/documento-mestre.md), preservados para consulta temática. O documento mestre e as decisões posteriores são as referências normativas; hipóteses e pendências não são regras comerciais aprovadas. A estratégia aprovada em 28/11/2026 dispensa biblioteca avançada nativa no Figma; os componentes e tokens serão implementados em código quando autorizado. As 42 pranchas foram aprovadas pelo solicitante como referências visuais. Logo original, fotos e suas autorizações e licenças continuam pendentes.
 
 ## 15. Direção criativa — alternativas e recomendação
 
@@ -19,15 +19,18 @@
 
 **Produção:** solicitar logo original, imagens sem marcas-d'água, direitos, ficha de cada ativo; ilustrações originais de abelha, nuvem, flor, foguete e rabiscos em SVG com textura leve (não transformar ícones operacionais em rabiscos ambíguos). Mascote opcional após aprovação, nunca personificar um serviço real sem autorização. Não usar imagens de IA de crianças fingindo ser clientes; referências ilustrativas rotuladas.
 
-## 16. Fundamentos do design system (proposta a validar em Figma)
+## 16. Fundamentos do Design System em código
 
 ### 16.1 Paleta / tokens
+
+O [CSS global](../../src/app/globals.css) concentra os tokens. O Tailwind v4 publica as variáveis de `@theme static` e gera utilitários a partir dos nomes usados no código, como `bg-surface-sky`, `text-ink-muted`, `font-heading`, `text-heading-2`, `rounded-card` e `shadow-soft`. Os nomes da tabela correspondem a `--color-*`, com hífens no lugar dos pontos. Os fundos dos estados têm sufixo `-bg`.
 
 | Token | HEX | Uso |
 |---|---|---|
 | brand.coral | #FD5757 | Cor amostrada do logo, ilustração, detalhes e superfícies de destaque; não texto branco pequeno |
 | action.primary | #B82F40 | CTA com texto branco (contraste ~5,97:1) |
 | action.hover | #A72F43 | Hover/pressed com branco (~6,71:1) |
+| action.whatsapp | #21634D | Ação de WhatsApp com texto branco (7,10:1). Compartilha o verde-base com sucesso, com token semântico próprio |
 | surface.canvas | #FFFDF8 | Creme base (contraste do texto #24343D ~12,65:1) |
 | surface.white | #FFFFFF | Cards, formulários, painel |
 | surface.sky | #C6EBFE | Azul-claro aproximado do logo e do PDF |
@@ -40,38 +43,46 @@
 | ink.muted | #53616D | Texto secundário sobre creme (~6,26:1) |
 | border.control | #78858C | Contorno de inputs e estados necessários |
 | border.subtle | #E3DDD4 | Separadores decorativos, não único limite de input |
-| focus | #4259A4 | Anel 3px + offset 2px, verificar fundo; ~6,46:1 sobre creme |
+| focus.ring | #4259A4 | Anel 3px + offset 2px, verificar fundo; ~6,46:1 sobre creme |
 | status.success | #21634D / #DDF4E7 | Disponível/sucesso (~6,15:1) |
 | status.warning | #805410 / #FFF0CA | Limitada/atenção (~5,81:1) |
 | status.danger | #963344 / #FFE0E5 | Indisponível/erro (~5,97:1) |
-| status.unknown | #53616D / #F0F3F4 | A consultar, texto e ícone |
-| disabled | #E7E7E7 / #606A73 | Inativo, sem depender só da cor |
+| status.unknown | #53616D / #F0F3F4 | A consultar (5,71:1) |
+| status.disabled | #5F6972 / #E7E7E7 | Inativo (4,53:1), com rótulo na prévia |
 
-**Decisão de acessibilidade:** branco sobre coral original tem aproximadamente 3,14:1; #24343D sobre coral 4,09:1. Não passa texto normal AA. Logo pode preservar sua composição original, mas CTA textual usa coral escuro. Validar todos os pares/estados e fundos de imagens, inclusive focus e disabled. Tokens pastéis são propostas baseadas no material, não paleta oficial certificada.
+**Decisão de acessibilidade:** branco sobre coral original tem aproximadamente 3,14:1; #24343D sobre coral 4,09:1. Essas duas razões atendem ao mínimo de 3:1 para texto grande. O logotipo pode preservar a composição original e as ações com rótulo usam coral escuro. Validar todos os pares/estados e fundos de imagens, inclusive focus e disabled. As oito superfícies claras dão contraste de 5,09:1 a 6,57:1 ao anel de foco e de 4,93:1 a 6,37:1 ao texto secundário. `border.control` tem 3,73:1 sobre creme e 3,80:1 sobre branco. O texto desabilitado de referência (#606A73) mediu 4,46:1 sobre #E7E7E7. A C02-T01 usa #5F6972 para atingir 4,5:1 e manter o mesmo fundo. Os pastéis foram derivados das referências aprovadas.
 
 ### 16.2 Tipografia e escala
 
-- Títulos: **Baloo 2** peso 600–700 como candidato arredondado e expressivo, ou Fredoka como alternativa; testar acentos, algarismos e leitura em português. Usar Marykate/Handelson somente em títulos decorativos pontuais após licença web, nunca em texto longo. Não recriar logo por fonte.
-- Corpo: **Nunito Sans** 400/600/700 como candidato de boa leitura; alternativa Atkinson Hyperlegible se testes de legibilidade apontarem necessidade. Admin usa corpo e títulos mais discretos. Confirmar licenças e disponibilidade de arquivos WOFF2, carregar só pesos necessários e subset latino/português, fallback sans-serif.
+- **Baloo 2** para títulos, pesos 600 e 700. WOFF2 variável latino do Google Fonts, versão de distribuição v23 (33.188 bytes), com fallback Trebuchet MS e fontes do sistema. [Binário distribuído pelo Google Fonts](https://fonts.gstatic.com/s/baloo2/v23/wXKrE3kTposypRyd51jcAA.woff2) · [SIL Open Font License 1.1, com atribuição aos autores](../../src/app/fonts/OFL-Baloo-2.txt).
+- **Nunito Sans** para texto, pesos 400, 600 e 700. WOFF2 variável latino do Google Fonts, versão de distribuição v19 (31.076 bytes), com fallback para fontes do sistema. [Binário distribuído pelo Google Fonts](https://fonts.gstatic.com/s/nunitosans/v19/pe0TMImSLYBIv1o4X1M8ce2xCx3yop4tQpF_MeTm0lfGWVpNn64CL7U8upHZIbMV51Q42ptCp7t1R-s.woff2) · [SIL Open Font License 1.1, com atribuição aos autores](../../src/app/fonts/OFL-Nunito-Sans.txt).
+
+Os dois arquivos incluem o alfabeto latino com os acentos do português. O CSS os serve localmente com `font-display: swap`. A rota raiz provisória usa a fonte do sistema. O logotipo depende do original autorizado. Marykate e Handelson dependem de licença web.
 
 | Estilo | Desktop / mobile (px) | Entrelinha / peso |
 |---|---|---|
-| Display hero | 56–64 / 36–40 | 1,10–1,15 / 700 |
+| Display hero | 56–64 / 36–40 | 1,12 / 700 |
 | H1 interno | 44–48 / 32–36 | 1,15 / 700 |
 | H2 | 36 / 28 | 1,20 / 700 |
 | H3 | 24 / 22 | 1,25 / 600 |
 | Corpo destaque | 18 / 18 | 1,55 / 400–600 |
 | Corpo | 16 / 16 | 1,55 / 400 |
 | UI/rótulo | 14 / 14 | 1,45 / 600 |
-| Auxiliar | 12–14 / 14 preferencial | 1,40 / 400–600 |
+| Auxiliar | 14 / 14 | 1,40 / 400 |
 
-Não reduzir campos de formulário abaixo de 16px no celular; largura de linha ideal ~45–75 caracteres. Um H1 por página, hierarquia sem saltos arbitrários. Letras maiúsculas só para pequenas etiquetas.
+A escala dos títulos usa `clamp()` com `rem` e `vw`. Texto, UI e auxiliar usam `rem` com entrelinhas sem unidade. Não reduzir campos de formulário abaixo de 16px no celular; largura de linha ideal ~45–75 caracteres. Um H1 por página, hierarquia sem saltos arbitrários. Letras maiúsculas só para pequenas etiquetas.
 
 ### 16.3 Layout e espaçamento
 
 Base 4px; escala 4/8/12/16/20/24/32/40/48/64/80/96. Margem mobile 16–20, tablet 32, desktop 48–80. Container máx. 1200–1280; fundo decorativo pode sangrar sem overflow. Grid 4 colunas mobile (gap 12–16), 8 tablet (gap 20–24), 12 desktop (gap 24). Breakpoints sugeridos 640, 768, 1024, 1280; validar por conteúdo, incluindo 320 e 390, tablet 768 e desktop 1440. Seções 48–64 mobile e 72–96 desktop; cards padding 16–24. Formulários 640–720 max. Admin largura flexível, sidebar 232–256 quando couber; drawer abaixo de 1024.
 
 Raios 8 (inputs), 12 (botões), 16/24 (cards), 32 (containers), pill só chips. Moldura orgânica foto ilustrativa, não para textos/campos. Sombras: leve `0 4px 16px rgba(36,52,61,.08)`, elevada `0 8px 24px rgba(36,52,61,.12)`; evitar sombra forte. Bordas controles 1–2px com contraste. Foco 3px e offset; não remover outline.
+
+**Implementação C02-T01.** A base de espaçamento do Tailwind é 0,25 rem. A escala recomendada equivale aos multiplicadores 1/2/3/4/5/6/8/10/12/16/20/24. `layout-content` limita a largura a 80 rem e aplica margens responsivas de 16–20 px, 32 px e 48–80 px nas faixas mobile, tablet e desktop. Os intervalos entre seções usam `clamp()` em 48–64 px no mobile e 72–96 px no desktop. Os breakpoints do Tailwind são usados conforme o conteúdo. O anel tem 3 px com offset de 2 px.
+
+**Movimento.** O CSS define instantâneo 0 ms, rápido 120 ms, base 180 ms, médio 240 ms, revelação 350 ms e decorativo 700–900 ms. As curvas são `cubic-bezier(.2,.75,.25,1)` e `cubic-bezier(.4,0,.2,1)`. Em `prefers-reduced-motion: reduce`, os tokens de duração passam a 0 ms. A prévia usa apenas transição de cor na demonstração nativa de foco e hover. [Planejamento de movimento](animacoes.md).
+
+**Prévia.** Execute `npm run dev` e abra [a prévia local](http://127.0.0.1:3000/design-system). A rota tem `noindex, nofollow` e responde 404 no servidor de produção. O [controle de desenvolvimento](../desenvolvimento/controle-de-desenvolvimento.md#c02-t01--fundamentos-visuais-do-design-system) registra as medições e a homologação pendente. Os componentes, formulários, estruturas de navegação e a avaliação de acessibilidade e peso da vitrine ficam para as etapas que os implementarem.
 
 ### 16.4 Biblioteca de componentes
 
