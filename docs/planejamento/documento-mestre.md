@@ -1,9 +1,12 @@
 # DIVERSÃO SEM FIO KIDS
+
+> Diretriz vigente (D22): WhatsApp é o canal principal de contato, orçamento e negociação. CTAs de orçamento levam diretamente à conversa com mensagem contextualizada e editável, sem exigir cadastro, formulário ou gravação de lead; não enviar mensagens automaticamente. Formulário registrado permanece alternativa opcional para quem preferir retorno da equipe, com WhatsApp destacado antes e depois. O painel organiza leads de formulário e permite registro manual de contatos recebidos pelo WhatsApp, notas/status e conversão manual em evento; não é chat, CRM complexo, checkout nem negociação dentro do site. Clique no WhatsApp não prova envio ou contratação. Não incluir PII de crianças, telefone do responsável ou observações privadas em URLs/analytics. O número da empresa precisa ser validado. Disponibilidade é indicativa; confirmação humana.
+
 ## Documento mestre de produto, experiência, design e tecnologia
 
-**Versão 1.1 — 28/11/2026 | Planejamento para validação | Português brasileiro**
+**Versão 1.2 — 28/11/2026 | Planejamento para validação | Português brasileiro**
 
-Atualização v1.1: prioridade de baixo custo, arquitetura de hospedagem a validar e estratégia de backup; Figma como referência visual conforme decisões D11–D15. Ver registro de decisões.
+Atualização v1.2: WhatsApp prioritário, design evolutivo e hospedagem final adiada (D22–D25). Atualização v1.1: prioridade de baixo custo, arquitetura de hospedagem a validar e estratégia de backup; Figma como referência visual conforme decisões D11–D15. Ver registro de decisões.
 
 **Escopo:** site institucional e vitrine digital, agenda consultiva, captação de orçamentos e painel de gestão. Este documento não contém implementação, SQL ou layout definitivo. É uma proposta de trabalho para orientar o design, o desenvolvimento e a aprovação pela proprietária.
 
@@ -20,7 +23,7 @@ Atualização v1.1: prioridade de baixo custo, arquitetura de hospedagem a valid
 
 **Proposta de valor [C]:** “Diversão para as crianças. Tranquilidade para os pais.” A marca oferece recreação organizada e atividades criativas, segundo as páginas 2 e 3 do portfólio. Não extrapolar isso para promessas de segurança absoluta, resultados pedagógicos, formação profissional ou supervisão aquática sem comprovação.
 
-**Decisão central [R]:** lançar uma vitrine mobile-first, com página inicial memorável, catálogo navegável, galeria curada, calendário de disponibilidade não vinculante, formulário curto com registro de lead e encaminhamento opcional ao WhatsApp, e painel privado. Sem checkout, reserva instantânea ou pagamento no MVP.
+**Decisão central [R]:** lançar uma vitrine mobile-first, com página inicial memorável, catálogo navegável, galeria curada, calendário de disponibilidade não vinculante, WhatsApp direto como caminho principal e formulário curto opcional com registro de lead, e painel privado. Sem checkout, reserva instantânea ou pagamento no MVP.
 
 **Conceito artístico:** “Um mundo de brincadeiras fora da tomada” — scrapbook de memórias, rabiscos e aquarela, com o plugue original como motivo de narrativa. Não é slogan aprovado; é um conceito interno. Unir a força coral do Instagram à leveza pastel do portfólio, sem fazer a navegação parecer um brinquedo digital destinado à criança.
 
@@ -163,7 +166,7 @@ Todos os valores abaixo vêm da p. 25, sujeitos a confirmação. Capacidade, equ
 | Vitrine com comparação | MVP | Capacidade, tutoras e duração são diferenciais objetivos. Comparar 2–3 pacotes, não 7 simultaneamente no celular |
 | Recomendador | V2 (ou MVP ampliado se testes indicarem) | Regra determinística simples, sem IA; sugerir o menor pacote compatível e alternativas por atividade. Não forçar upgrade |
 | Agenda pública | MVP | Reduz dúvidas de data, desde que atualizada. Mostrar estado desconhecido e “sujeito à confirmação” |
-| Formulário + WhatsApp | MVP | Registro reduz perda de lead; canal direto preserva escolha. Não enviar mensagens automaticamente |
+| WhatsApp prioritário + formulário opcional | MVP | Registro reduz perda de lead; canal direto preserva escolha. Não enviar mensagens automaticamente |
 | Galeria de álbuns | MVP fotos; vídeos V2 | Fotos próprias autorizadas; não usar banco de imagens como trabalho realizado |
 | Depoimentos | Módulo MVP condicional | Esconder seção sem registros autorizados, não preencher com ficção |
 | Personalização de experiência | V2 consulta, não carrinho | Combinar interesses e avulsos sem prometer soma de preços ou disponibilidade |
@@ -187,8 +190,8 @@ P0 = indispensável para MVP; P1 = V2; P2 = futuro/opcional. A aceitação detal
 | RF04 | P0 | Comparar até 3 tradicionais selecionados, diferenças explícitas, sem inferência de inclusão |
 | RF05 | P0 | Galeria por categoria/álbum, miniaturas, ampliação acessível e somente mídias aprovadas |
 | RF06 | P0 | Agenda pública mensal, legenda textual, estados disponível/limitada/indisponível/a consultar, data selecionável |
-| RF07 | P0 | Formulário de orçamento com origem, pacote e data preenchíveis, validação servidor, protocolo após gravação |
-| RF08 | P0 | WhatsApp direto e contextualizado, link para Instagram, alternativa de copiar mensagem |
+| RF07 | P0 | Formulário alternativo de orçamento com origem, pacote e data preenchíveis, validação servidor, protocolo após gravação |
+| RF08 | P0 | WhatsApp prioritário direto e contextualizado sem formulário obrigatório, link para Instagram, alternativa de copiar mensagem |
 | RF09 | P0 | Quem Somos, FAQ, contato, privacidade e canal de remoção/solicitação de direitos |
 | RF10 | P0 | Depoimentos e eventos públicos opcionais, publicados apenas quando autorizados |
 | RF11 | P0 | Login privado, recuperação e autenticação multifator administrativa |
@@ -197,7 +200,7 @@ P0 = indispensável para MVP; P1 = V2; P2 = futuro/opcional. A aceitação detal
 | RF14 | P0 | Cadastro/edição/ordenação/ativação de pacotes, serviços, atividades e preço, prévia de publicação |
 | RF15 | P0 | Upload, categorização, álbuns, metadados, autorizações, publicação e retirada de mídias |
 | RF16 | P0 | Gestão de conteúdo (hero, equipe, FAQ, depoimentos, contatos e redes) sem HTML livre |
-| RF17 | P0 | Gestão de leads, status, notas, filtros, vínculo com evento e abertura de WhatsApp |
+| RF17 | P0 | Gestão de leads de formulário ou registro manual de atendimento externo, status, notas, filtros, vínculo com evento e abertura de WhatsApp |
 | RF18 | P0 | Configurações de agenda, equipe/capacidade, conta, preço global, dados da empresa |
 | RF19 | P0 | Auditoria mínima de ações críticas, exclusão/retirada controlada, backup e restauração |
 | RF20 | P0 | Notificação administrativa de novo lead (e-mail sem PII desnecessária) e fallback no dashboard |
@@ -233,7 +236,7 @@ P0 = indispensável para MVP; P1 = V2; P2 = futuro/opcional. A aceitação detal
 - RB03: alterações no catálogo não modificam orçamento enviado ou evento confirmado; registrar snapshot do pacote, valor acordado e condições no evento. Valores do PDF não representam preço final até validação.
 - RB04: solicitação não é reserva, não bloqueia automaticamente; resposta da equipe é necessária. Formulário não coleta nome da criança, data de nascimento, escola, documentos, foto ou diagnóstico. Faixa etária agregada opcional; instruir não incluir dados de crianças em observações.
 - RB05: lead: novo → em atendimento → proposta enviada → convertido/encerrado (sem contratação); cancelar/arquivar com motivo. Um lead pode originar evento após confirmação; deduplicar envio por chave de idempotência, sem mesclar pessoas por nome.
-- RB06: WhatsApp por URL validada e mensagem editável. Fluxo direto não cria lead até registro manual; fluxo formulário confirma registro antes de abrir WhatsApp. Link não comprova envio. Não incluir contato do responsável ou dados privados em analytics/UTM.
+- RB06: WhatsApp por URL validada e mensagem editável. Fluxo direto não cria lead até registro manual; fluxo de formulário opcional confirma registro antes de exibir protocolo; WhatsApp direto permanece disponível sem registro. Link não comprova envio. Não incluir contato do responsável ou dados privados em analytics/UTM.
 
 ### 8.2 Agenda pública x privada
 
@@ -257,7 +260,7 @@ P0 = indispensável para MVP; P1 = V2; P2 = futuro/opcional. A aceitação detal
 
 ## 9. Sitemap e arquitetura de informação
 
-Menu recomendado: **Início · Quem somos · Experiências · Pacotes · Galeria · Agenda · Contato**. CTA “Solicitar orçamento”. FAQ e privacidade no rodapé; no mobile menu recolhido + CTA principal visível. Experiências na home com âncora, porque duplicaria catálogo em página própria; “Quem somos” inicialmente âncora, com página própria apenas se houver equipe/história suficiente. Header usa links consistentes em todas as páginas.
+Menu recomendado: **Início · Quem somos · Experiências · Pacotes · Galeria · Agenda · Contato**. CTA “Solicitar orçamento pelo WhatsApp”. FAQ e privacidade no rodapé; no mobile menu recolhido + CTA principal visível. Experiências na home com âncora, porque duplicaria catálogo em página própria; “Quem somos” inicialmente âncora, com página própria apenas se houver equipe/história suficiente. Header usa links consistentes em todas as páginas.
 
 | Rota | Conteúdo / indexação |
 |---|---|
@@ -301,13 +304,13 @@ Mobile-first: testar navegador interno do Instagram, navegação voltar, autofil
 
 ## 11. Fluxos públicos e administrativos
 
-**A. Descoberta:** Instagram → Home → Pacotes → filtro → detalhe ou comparação → orçamento com pacote → envio → protocolo → WhatsApp opcional → atendimento. Alternativa: contato direto, sem obrigar a escolher pacote.
+**A. Descoberta:** Instagram → Home → Pacotes → filtro → detalhe ou comparação → WhatsApp contextualizado → atendimento. Alternativa: formulário opcional → gravação → protocolo → WhatsApp. Alternativa: contato direto, sem obrigar a escolher pacote.
 
-**B. Data primeiro:** Agenda → mês → dia → estado e nota → escolher pacote (opcional) → formulário pré-preenchido → confirmação humana. Se indisponível: outra data ou contato; se falha: estado a consultar, sem calendário fictício.
+**B. Data primeiro:** Agenda → mês → dia → estado e nota → escolher pacote (opcional) → WhatsApp contextualizado (ou formulário opcional) → confirmação humana. Se indisponível: outra data ou contato; se falha: estado a consultar, sem calendário fictício.
 
 **C. Galeria:** Home → galeria → filtro → álbum → modal de mídia → fechar (foco retorna ao item) → “Conhecer pacotes”. Imagens indisponíveis: placeholder neutro e texto, nunca imagem simulando evento real.
 
-**D. Administração:** login → MFA → dashboard → atalhos. Novo lead → revisar → atendimento WhatsApp → registrar proposta → converter → formulário de evento → verificar capacidade → confirmar ou resolver conflito → agenda pública recalculada. Ações cancelamento e edição seguem RB08–12. Sem conversão automática por clique.
+**D. Administração:** login → MFA → dashboard → atalhos. Novo lead (formulário ou registro manual de contato WhatsApp) → revisar → atendimento WhatsApp → registrar proposta → converter → formulário de evento → verificar capacidade → confirmar ou resolver conflito → agenda pública recalculada. Ações cancelamento e edição seguem RB08–12. Sem conversão automática por clique.
 
 **E. Conteúdo:** catálogo → editar rascunho → prévia → publicar → atualização/cache → mensagem de sucesso. Galeria → upload privado → registrar origem/autorização → validar → publicar; retirar → confirmar → remover público/cache → auditoria. Erro de upload mantém rascunho e permite repetir.
 
@@ -315,8 +318,8 @@ Mobile-first: testar navegador interno do Instagram, navegação voltar, autofil
 
 ### 12.1 Ordem da home (recomendada)
 
-1. **Header:** logo original, menu, CTA orçamento; sticky compacto após rolagem apenas se não ocupar área excessiva; mobile drawer acessível, fechar por botão/Esc e foco retido.
-2. **Hero:** H1 “Diversão para as crianças. Tranquilidade para os pais.” Apoio sugerido “Recreação infantil, brincadeiras e oficinas para transformar sua festa em momentos de imaginação e alegria.” CTA “Solicitar orçamento” e secundário “Conhecer pacotes”. Foto principal e até duas secundárias autorizadas em colagem; rabisco do plugue conduz à imagem, decoração atrás. Sem vídeo automático, sem texto sobre rosto, sem esconder CTA abaixo de colagem no mobile.
+1. **Header:** logo original, menu, CTA orçamento pelo WhatsApp; sticky compacto após rolagem apenas se não ocupar área excessiva; mobile drawer acessível, fechar por botão/Esc e foco retido.
+2. **Hero:** H1 “Diversão para as crianças. Tranquilidade para os pais.” Apoio sugerido “Recreação infantil, brincadeiras e oficinas para transformar sua festa em momentos de imaginação e alegria.” CTA “Solicitar orçamento pelo WhatsApp” e secundário “Conhecer pacotes”. Foto principal e até duas secundárias autorizadas em colagem; rabisco do plugue conduz à imagem, decoração atrás. Sem vídeo automático, sem texto sobre rosto, sem esconder CTA abaixo de colagem no mobile.
 3. **Faixa de valor:** três pontos qualitativos baseados no portfólio: atividades criativas, pacotes por tamanho de festa, tutoras conforme pacote. Não inventar números de eventos, certificações ou garantias.
 4. **Experiências:** 5 categorias agrupadas (arte/oficinas; gincanas e brincadeiras; música e imaginação; beleza divertida; espaços e festas temáticas). Cada card com foto/ícone, uma frase e link ao catálogo filtrado. Pintura facial aparece como avulso, não automaticamente em tradicionais.
 5. **Pacotes:** mostrar três amostras representativas (Mini, Intermediário, Completo), rotuladas por capacidade, não “mais vendido”; CTA “Ver todos os pacotes” e destaque de festas temáticas/avulsos. Cards mantêm nome, capacidade, tutoras, duração, preço quando habilitado e detalhe. Se dados desatualizados, consulta.
@@ -338,7 +341,7 @@ Mobile-first: testar navegador interno do Instagram, navegação voltar, autofil
 | Detalhe avulso | Nome, foto, duração/condições confirmadas, preço quando aprovado, contato | Não mostrar campos de capacidade/tutoras inexistentes como 0; não combinar valores automaticamente |
 | Galeria | Título “Memórias de muita diversão”, chips, álbuns com capa, mosaico | Grid CSS com DOM em ordem de leitura; modal com Esc, setas, legendas, foco restaurado; carregar sob demanda; vídeo V2 sem autoplay |
 | Agenda | Mês atual, navegação mês anterior/próximo, legenda, 7 colunas, painel dia selecionado, CTA | Mobile mês inteiro sem scroll lateral; nomes abreviados de dias, célula com texto/ícone e rótulo acessível; lista alternativa de datas; foco/teclado. Data sem informação = a consultar |
-| Orçamento | Contexto, instrução, pacote/data pré-preenchidos, formulário, aviso LGPD e CTA | Uma coluna mobile; desktop largura 640–720; manter valores em erro; confirmação só após gravar; WhatsApp alternativo |
+| Orçamento | Contexto, instrução, pacote/data pré-preenchidos, formulário, aviso LGPD e CTA | Uma coluna mobile; desktop largura 640–720; manter valores em erro; confirmação só após gravar; WhatsApp prioritário |
 | Contato | WhatsApp, Instagram, cidade/área/horários se confirmados, política de privacidade | Links com rótulos claros, copiar contato, sem mapa ou endereço não fornecido |
 | Privacidade/direitos | Aviso em linguagem simples, finalidades, compartilhamento, direitos, contato, retirada de mídia | Tipografia de leitura, índice de seções; sem linguagem contratual não aprovada |
 | 404 / falhas | “Ops! Esse caminho saiu da brincadeira.” + voltar à home/pacotes/contato | Ilustração leve, não impedir navegação. Erro real com mensagem e tentar de novo |
@@ -389,7 +392,7 @@ DESKTOP                                  MOBILE
 [Agenda: chamada / Consultar]          [3 passos verticais]
 [Confiança / depoimentos*]             [Consultar agenda]
 [FAQ]                                   [Confiança* / FAQ]
-[CTA orçamento + WhatsApp]             [CTA final]
+[CTA orçamento pelo WhatsApp + WhatsApp]             [CTA final]
 [Rodapé]                                [Rodapé em grupos]
 ```
 
@@ -402,7 +405,7 @@ CATÁLOGO                      DETALHE
 [Header / breadcrumb]         [Header / breadcrumb]
 [H1 + explicação]             [H1 nome do pacote]
 [Tradicional | Temática...]   [Foto] [Capacidade/Tutoras/Duração]
-[Quantidade*] [Limpar]        [Preço* / Consultar] [CTA orçamento]
+[Quantidade*] [Limpar]        [Preço* / Consultar] [CTA orçamento pelo WhatsApp]
 [Card] [Card] [Card]           [Condições visíveis]
 [Card] [Card] ...              [Atividades por categoria]
 [Comparação: 2 selecionados]  [Gincanas / fotos aprovadas]
@@ -438,7 +441,7 @@ AGENDA                           ORÇAMENTO
 [Consultar esta data]            [Piscina?*] [Observações*]
 [Atualizado em...]               [Aviso privacidade]
 [Contato alternativa]            [Enviar solicitação]
-                                 [WhatsApp alternativa]
+                                 [WhatsApp prioritário]
                                  [Sucesso/protocolo OU erro]
 ```
 
@@ -813,7 +816,7 @@ Classificação: **B** bloqueia publicação funcional/comercial relacionada; **
 | B | Política LGPD, bases legais, retenção, responsáveis por direitos e retirada, fornecedores, incidente? | Lançamento seguro |
 | D | Logo vetorial, manual de marca, fontes licenciadas, aprovação do coral e paleta pastel, direção A/C? | Design system |
 | D | Preferência de fotos na hero, tom de voz, referência de site, nível de animação, mascotinho opcional? | Direção artística |
-| D | Proprietária aprova jornada formulário + WhatsApp? Dados mínimos e comparação? | UX e captação |
+| D | Proprietária aprova jornada WhatsApp + formulário opcional? Dados mínimos e comparação? | UX e captação |
 | O | Orçamento de infraestrutura/manutenção e titularidade das contas, domínio e acesso? | Stack e custo |
 | O | Necessidade de segundo admin, calendário externo, vídeos, relatórios e campanhas? | V2 |
 
@@ -834,7 +837,7 @@ Testes de aceite devem ser reproduzíveis; evidências com dados fictícios e se
 | AC07 RF06/13 | 2 eventos em horários não sobrepostos, recurso suficiente | Ambos confirmáveis; calendário agregado atualizado; evento particular não aparece com título/local |
 | AC08 RF13 | 2 confirmações concorrentes para recurso único e intervalo sobreposto | No máximo uma confirmação; outra recebe conflito; nenhum estado parcial |
 | AC09 RF13 | Cancelar evento confirmado | Libera recursos conforme regra; preserva histórico e invalida disponibilidade |
-| AC10 RF07/08 | Formulário válido com data/pacote | Lead privado gravado uma vez, protocolo exibido, mensagem “não é reserva”; WhatsApp opcional e contextualizado |
+| AC10 RF07/08 | Formulário alternativo válido com data/pacote | Lead privado gravado uma vez, protocolo exibido, mensagem “não é reserva”; WhatsApp destacado e contextualizado |
 | AC11 RF07 | Rede falha ou envio duplo | Não inventa protocolo; preserva campos, retry idempotente, alternativa WhatsApp |
 | AC12 RF08 | WhatsApp não abre no navegador interno | Link alternativo/cópia da mensagem, sem afirmar envio; telefone oficial validado |
 | AC13 RF09/10/16 | FAQ/depoimento não aprovado | Não aparece no site; história sem credenciais inventadas; privacidade/direitos disponíveis |

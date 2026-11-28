@@ -1,6 +1,9 @@
 # Modelagem conceitual de dados
 
-> Extratos do [documento mestre v1.0](../planejamento/documento-mestre.md), preservados para consulta temática. O documento mestre e as decisões posteriores são as referências normativas; hipóteses e pendências não são regras comerciais aprovadas. 
+> Diretriz vigente (D22): WhatsApp é o canal principal de contato, orçamento e negociação. CTAs de orçamento levam diretamente à conversa com mensagem contextualizada e editável, sem exigir cadastro, formulário ou gravação de lead; não enviar mensagens automaticamente. Formulário registrado permanece alternativa opcional para quem preferir retorno da equipe, com WhatsApp destacado antes e depois. O painel organiza leads de formulário e permite registro manual de contatos recebidos pelo WhatsApp, notas/status e conversão manual em evento; não é chat, CRM complexo, checkout nem negociação dentro do site. Clique no WhatsApp não prova envio ou contratação. Não incluir PII de crianças, telefone do responsável ou observações privadas em URLs/analytics. O número da empresa precisa ser validado. Disponibilidade é indicativa; confirmação humana.
+
+
+> Extratos do [documento mestre vigente](../planejamento/documento-mestre.md), preservados para consulta temática. O documento mestre e as decisões posteriores são as referências normativas; hipóteses e pendências não são regras comerciais aprovadas. 
 
 ## 19. Modelagem inicial do banco de dados (conceitual, sem SQL)
 
@@ -36,3 +39,5 @@ Usar UUID, `created_at`, `updated_at`, status e trilha de autoria quando pertine
 | privacy_requests | id, contact, type, received_at, status, resolved_at, evidence_private | Solicitações de acesso/retirada/exclusão; acesso limitado | S |
 
 **Diagrama lógico resumido:** Admin → cria/edita → Catálogo ↔ Atividades; Lead → Evento ↔ Recursos; Recursos → Regras/Bloqueios; Evento/Regras/Bloqueios → Disponibilidade agregada; Mídia ↔ Álbum/Catálogo/Categoria; Mídia → Autorizações; Conteúdo/Equipe/Depoimentos/FAQ → Projeções publicadas. RLS/ACL por papel e estado, não só autenticação. Índices em slug/status, datas/status e intervalos de recursos, lead status/data. Integridade: capacidade min ≤ max, duração positiva, fim > início, preço não negativo, unicidade de slug/protocolo/idempotência, FKs; arquivamento em vez de cascata de exclusão de histórico. Proteção transacional de agenda e histórico de preço; políticas de retenção e exclusão testadas. A modelagem é inicial e deve ser revisada com operação real antes de migrações.
+
+Registro manual de leads WhatsApp: reutilizar quote_requests com source que distinga formulário e registro manual; campos não informados podem ser nulos conforme validação específica do fluxo. Idempotência exigida para envio público; registro manual não presume envio ou coleta automática de conversa. Revisar constraints/migrações quando implementar.

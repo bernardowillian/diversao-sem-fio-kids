@@ -14,11 +14,13 @@ Vitrine digital de recreação infantil e painel de gestão. Projeto em fase de 
 
 ## Status inicial
 
-21 de 42 pranchas aprovadas pelo solicitante para referência visual; 10 primeiras importadas no Figma, demais importações não confirmadas. Aprovação de design não equivale à validação comercial pela proprietária. HTMLs são mockups estáticos, não código de produção.
+35 de 42 pranchas aprovadas pelo solicitante para referência visual; 10 primeiras importadas no Figma, demais importações não confirmadas. Aprovação de design não equivale à validação comercial pela proprietária. HTMLs são mockups estáticos, não código de produção.
 
 ## Escopo
 
 Site público com catálogo, comparação, galeria, agenda indicativa e solicitação de orçamento; administração privada para catálogo, agenda, mídia, conteúdo e leads. Sem checkout, pagamento ou reserva automática no MVP.
+
+Diretriz vigente (D22): WhatsApp é o canal principal de contato, orçamento e negociação. CTAs de orçamento levam diretamente à conversa com mensagem contextualizada e editável, sem exigir cadastro, formulário ou gravação de lead; não enviar mensagens automaticamente. Formulário registrado permanece alternativa opcional para quem preferir retorno da equipe, com WhatsApp destacado antes e depois. O painel organiza leads de formulário e permite registro manual de contatos recebidos pelo WhatsApp, notas/status e conversão manual em evento; não é chat, CRM complexo, checkout nem negociação dentro do site. Clique no WhatsApp não prova envio ou contratação. Não incluir PII de crianças, telefone do responsável ou observações privadas em URLs/analytics. O número da empresa precisa ser validado. Disponibilidade é indicativa; confirmação humana.
 
 ## Segurança
 
@@ -30,4 +32,4 @@ Priorizar serviços gratuitos compatíveis com uso comercial; Supabase para banc
 
 ## Próxima etapa
 
-Concluir pranchas administrativas 22–35 e mobile 36–42, revisar documentação e só então iniciar implementação incremental com Codex.
+Concluir pranchas mobile 36–42, revisar documentação e só então iniciar implementação incremental com Codex.

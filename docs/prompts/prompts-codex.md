@@ -11,8 +11,12 @@ Status: planejamento; prompts de implementação não autorizados nem executados
 - Estados, erros e validação; testes automatizados e manuais pertinentes.
 - Saída: resumo, arquivos modificados, testes de fato executados, pendências; atualizar controle, decisões e todos os documentos afetados, substituindo referências desatualizadas e verificando consistência.
 
+Diretriz vigente (D22): WhatsApp é o canal principal de contato, orçamento e negociação. CTAs de orçamento levam diretamente à conversa com mensagem contextualizada e editável, sem exigir cadastro, formulário ou gravação de lead; não enviar mensagens automaticamente. Formulário registrado permanece alternativa opcional para quem preferir retorno da equipe, com WhatsApp destacado antes e depois. O painel organiza leads de formulário e permite registro manual de contatos recebidos pelo WhatsApp, notas/status e conversão manual em evento; não é chat, CRM complexo, checkout nem negociação dentro do site. Clique no WhatsApp não prova envio ou contratação. Não incluir PII de crianças, telefone do responsável ou observações privadas em URLs/analytics. O número da empresa precisa ser validado. Disponibilidade é indicativa; confirmação humana.
+
+Ajustes de design durante implementação são esperados; documentar decisões e validar mudanças de negócio. Hospedagem do frontend decidida na etapa final, não na fundação.
+
 ## Ordem proposta para futuras tarefas (não executar agora)
-1. Fundação e arquitetura do repositório; confirmar versões e ambientes, avaliar hospedagem comercial gratuita e limites do Supabase conforme [infraestrutura e custos](../arquitetura/infraestrutura-e-custos.md). Não provisionar recursos pagos sem autorização.
+1. Fundação e arquitetura do repositório; confirmar versões e ambientes locais, limites do Supabase e portabilidade; avaliar hospedagem comercial na etapa final conforme [infraestrutura e custos](../arquitetura/infraestrutura-e-custos.md). Não provisionar recursos pagos sem autorização.
 2. Design system em código e shell público/admin.
 3. Site público e catálogo/galeria/agenda/orçamento (inicialmente dados de teste explícitos).
 4. Banco, auth/MFA, RLS, dados e serviços privados.

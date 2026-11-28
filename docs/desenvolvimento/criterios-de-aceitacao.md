@@ -1,6 +1,9 @@
 # Critérios de aceitação e checklist
 
-> Extratos do [documento mestre v1.0](../planejamento/documento-mestre.md), preservados para consulta temática. O documento mestre e as decisões posteriores são as referências normativas; hipóteses e pendências não são regras comerciais aprovadas. O checklist original inclui montagem nativa no Figma e protótipo completo; a decisão posterior simplifica apenas essas exigências de design. Nenhum AC foi executado no sistema. Os critérios funcionais, de responsividade, acessibilidade, segurança e lançamento permanecem.
+> Diretriz vigente (D22): WhatsApp é o canal principal de contato, orçamento e negociação. CTAs de orçamento levam diretamente à conversa com mensagem contextualizada e editável, sem exigir cadastro, formulário ou gravação de lead; não enviar mensagens automaticamente. Formulário registrado permanece alternativa opcional para quem preferir retorno da equipe, com WhatsApp destacado antes e depois. O painel organiza leads de formulário e permite registro manual de contatos recebidos pelo WhatsApp, notas/status e conversão manual em evento; não é chat, CRM complexo, checkout nem negociação dentro do site. Clique no WhatsApp não prova envio ou contratação. Não incluir PII de crianças, telefone do responsável ou observações privadas em URLs/analytics. O número da empresa precisa ser validado. Disponibilidade é indicativa; confirmação humana.
+
+
+> Extratos do [documento mestre vigente](../planejamento/documento-mestre.md), preservados para consulta temática. O documento mestre e as decisões posteriores são as referências normativas; hipóteses e pendências não são regras comerciais aprovadas. O checklist original inclui montagem nativa no Figma e protótipo completo; a decisão posterior simplifica apenas essas exigências de design. Nenhum AC foi executado no sistema. Os critérios funcionais, de responsividade, acessibilidade, segurança e lançamento permanecem.
 
 ## 25. Critérios de aceitação (MVP)
 
@@ -17,7 +20,7 @@ Testes de aceite devem ser reproduzíveis; evidências com dados fictícios e se
 | AC07 RF06/13 | 2 eventos em horários não sobrepostos, recurso suficiente | Ambos confirmáveis; calendário agregado atualizado; evento particular não aparece com título/local |
 | AC08 RF13 | 2 confirmações concorrentes para recurso único e intervalo sobreposto | No máximo uma confirmação; outra recebe conflito; nenhum estado parcial |
 | AC09 RF13 | Cancelar evento confirmado | Libera recursos conforme regra; preserva histórico e invalida disponibilidade |
-| AC10 RF07/08 | Formulário válido com data/pacote | Lead privado gravado uma vez, protocolo exibido, mensagem “não é reserva”; WhatsApp opcional e contextualizado |
+| AC10 RF07/08 | Formulário alternativo válido com data/pacote | Lead privado gravado uma vez, protocolo exibido, mensagem “não é reserva”; WhatsApp destacado e contextualizado |
 | AC11 RF07 | Rede falha ou envio duplo | Não inventa protocolo; preserva campos, retry idempotente, alternativa WhatsApp |
 | AC12 RF08 | WhatsApp não abre no navegador interno | Link alternativo/cópia da mensagem, sem afirmar envio; telefone oficial validado |
 | AC13 RF09/10/16 | FAQ/depoimento não aprovado | Não aparece no site; história sem credenciais inventadas; privacidade/direitos disponíveis |
@@ -56,3 +59,8 @@ Gate de lançamento: P0 e testes AC01–21 aprovados (módulos condicionais test
 - [ ] Revisar métricas e operação em 30–60 dias; decidir V2 por evidências.
 
 ---
+
+## Critérios complementares D22
+
+- AC22: em Home, detalhe, comparação e agenda, CTA abre WhatsApp com contexto de pacote/data editável, sem formulário obrigatório, sem envio automático e sem alegar lead criado/reserva. Alternativa acessível de copiar mensagem e formulário opcional.
+- AC23: lead recebido por WhatsApp pode ser registrado manualmente por admin autorizado, com origem e notas mínimas, sem conversa interna; conversão manual revalida conflitos. Clique isolado não cria lead.

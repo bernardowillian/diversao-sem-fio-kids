@@ -1,6 +1,9 @@
 # Regras de negócio e catálogo
 
-> Extratos do [documento mestre v1.0](../planejamento/documento-mestre.md), preservados para consulta temática. O documento mestre e as decisões posteriores são as referências normativas; hipóteses e pendências não são regras comerciais aprovadas. 
+> Diretriz vigente (D22): WhatsApp é o canal principal de contato, orçamento e negociação. CTAs de orçamento levam diretamente à conversa com mensagem contextualizada e editável, sem exigir cadastro, formulário ou gravação de lead; não enviar mensagens automaticamente. Formulário registrado permanece alternativa opcional para quem preferir retorno da equipe, com WhatsApp destacado antes e depois. O painel organiza leads de formulário e permite registro manual de contatos recebidos pelo WhatsApp, notas/status e conversão manual em evento; não é chat, CRM complexo, checkout nem negociação dentro do site. Clique no WhatsApp não prova envio ou contratação. Não incluir PII de crianças, telefone do responsável ou observações privadas em URLs/analytics. O número da empresa precisa ser validado. Disponibilidade é indicativa; confirmação humana.
+
+
+> Extratos do [documento mestre vigente](../planejamento/documento-mestre.md), preservados para consulta temática. O documento mestre e as decisões posteriores são as referências normativas; hipóteses e pendências não são regras comerciais aprovadas. 
 
 ## 5. Análise crítica das funcionalidades e catálogo de referência
 
@@ -77,7 +80,7 @@ Todos os valores abaixo vêm da p. 25, sujeitos a confirmação. Capacidade, equ
 | Vitrine com comparação | MVP | Capacidade, tutoras e duração são diferenciais objetivos. Comparar 2–3 pacotes, não 7 simultaneamente no celular |
 | Recomendador | V2 (ou MVP ampliado se testes indicarem) | Regra determinística simples, sem IA; sugerir o menor pacote compatível e alternativas por atividade. Não forçar upgrade |
 | Agenda pública | MVP | Reduz dúvidas de data, desde que atualizada. Mostrar estado desconhecido e “sujeito à confirmação” |
-| Formulário + WhatsApp | MVP | Registro reduz perda de lead; canal direto preserva escolha. Não enviar mensagens automaticamente |
+| WhatsApp prioritário + formulário opcional | MVP | Registro reduz perda de lead; canal direto preserva escolha. Não enviar mensagens automaticamente |
 | Galeria de álbuns | MVP fotos; vídeos V2 | Fotos próprias autorizadas; não usar banco de imagens como trabalho realizado |
 | Depoimentos | Módulo MVP condicional | Esconder seção sem registros autorizados, não preencher com ficção |
 | Personalização de experiência | V2 consulta, não carrinho | Combinar interesses e avulsos sem prometer soma de preços ou disponibilidade |
@@ -98,7 +101,7 @@ Todos os valores abaixo vêm da p. 25, sujeitos a confirmação. Capacidade, equ
 - RB03: alterações no catálogo não modificam orçamento enviado ou evento confirmado; registrar snapshot do pacote, valor acordado e condições no evento. Valores do PDF não representam preço final até validação.
 - RB04: solicitação não é reserva, não bloqueia automaticamente; resposta da equipe é necessária. Formulário não coleta nome da criança, data de nascimento, escola, documentos, foto ou diagnóstico. Faixa etária agregada opcional; instruir não incluir dados de crianças em observações.
 - RB05: lead: novo → em atendimento → proposta enviada → convertido/encerrado (sem contratação); cancelar/arquivar com motivo. Um lead pode originar evento após confirmação; deduplicar envio por chave de idempotência, sem mesclar pessoas por nome.
-- RB06: WhatsApp por URL validada e mensagem editável. Fluxo direto não cria lead até registro manual; fluxo formulário confirma registro antes de abrir WhatsApp. Link não comprova envio. Não incluir contato do responsável ou dados privados em analytics/UTM.
+- RB06: WhatsApp por URL validada e mensagem editável. Fluxo direto não cria lead até registro manual; fluxo de formulário opcional confirma registro antes de exibir protocolo; WhatsApp direto permanece disponível sem registro. Link não comprova envio. Não incluir contato do responsável ou dados privados em analytics/UTM.
 
 ### 8.2 Agenda pública x privada
 

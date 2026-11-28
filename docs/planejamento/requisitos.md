@@ -1,6 +1,9 @@
 # Requisitos funcionais e não funcionais
 
-> Extratos do [documento mestre v1.0](../planejamento/documento-mestre.md), preservados para consulta temática. O documento mestre e as decisões posteriores são as referências normativas; hipóteses e pendências não são regras comerciais aprovadas. 
+> Diretriz vigente (D22): WhatsApp é o canal principal de contato, orçamento e negociação. CTAs de orçamento levam diretamente à conversa com mensagem contextualizada e editável, sem exigir cadastro, formulário ou gravação de lead; não enviar mensagens automaticamente. Formulário registrado permanece alternativa opcional para quem preferir retorno da equipe, com WhatsApp destacado antes e depois. O painel organiza leads de formulário e permite registro manual de contatos recebidos pelo WhatsApp, notas/status e conversão manual em evento; não é chat, CRM complexo, checkout nem negociação dentro do site. Clique no WhatsApp não prova envio ou contratação. Não incluir PII de crianças, telefone do responsável ou observações privadas em URLs/analytics. O número da empresa precisa ser validado. Disponibilidade é indicativa; confirmação humana.
+
+
+> Extratos do [documento mestre vigente](../planejamento/documento-mestre.md), preservados para consulta temática. O documento mestre e as decisões posteriores são as referências normativas; hipóteses e pendências não são regras comerciais aprovadas. 
 
 ## 6. Requisitos funcionais
 
@@ -14,8 +17,8 @@ P0 = indispensável para MVP; P1 = V2; P2 = futuro/opcional. A aceitação detal
 | RF04 | P0 | Comparar até 3 tradicionais selecionados, diferenças explícitas, sem inferência de inclusão |
 | RF05 | P0 | Galeria por categoria/álbum, miniaturas, ampliação acessível e somente mídias aprovadas |
 | RF06 | P0 | Agenda pública mensal, legenda textual, estados disponível/limitada/indisponível/a consultar, data selecionável |
-| RF07 | P0 | Formulário de orçamento com origem, pacote e data preenchíveis, validação servidor, protocolo após gravação |
-| RF08 | P0 | WhatsApp direto e contextualizado, link para Instagram, alternativa de copiar mensagem |
+| RF07 | P0 | Formulário alternativo de orçamento com origem, pacote e data preenchíveis, validação servidor, protocolo após gravação |
+| RF08 | P0 | WhatsApp prioritário direto e contextualizado sem formulário obrigatório, link para Instagram, alternativa de copiar mensagem |
 | RF09 | P0 | Quem Somos, FAQ, contato, privacidade e canal de remoção/solicitação de direitos |
 | RF10 | P0 | Depoimentos e eventos públicos opcionais, publicados apenas quando autorizados |
 | RF11 | P0 | Login privado, recuperação e autenticação multifator administrativa |
@@ -24,7 +27,7 @@ P0 = indispensável para MVP; P1 = V2; P2 = futuro/opcional. A aceitação detal
 | RF14 | P0 | Cadastro/edição/ordenação/ativação de pacotes, serviços, atividades e preço, prévia de publicação |
 | RF15 | P0 | Upload, categorização, álbuns, metadados, autorizações, publicação e retirada de mídias |
 | RF16 | P0 | Gestão de conteúdo (hero, equipe, FAQ, depoimentos, contatos e redes) sem HTML livre |
-| RF17 | P0 | Gestão de leads, status, notas, filtros, vínculo com evento e abertura de WhatsApp |
+| RF17 | P0 | Gestão de leads de formulário ou registro manual de atendimento externo, status, notas, filtros, vínculo com evento e abertura de WhatsApp |
 | RF18 | P0 | Configurações de agenda, equipe/capacidade, conta, preço global, dados da empresa |
 | RF19 | P0 | Auditoria mínima de ações críticas, exclusão/retirada controlada, backup e restauração |
 | RF20 | P0 | Notificação administrativa de novo lead (e-mail sem PII desnecessária) e fallback no dashboard |

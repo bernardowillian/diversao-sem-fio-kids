@@ -1,6 +1,6 @@
 # Inventário de telas — 28/11/2026
 
-21/42 pranchas produzidas e aprovadas visualmente pelo solicitante; 10/42 importadas no Figma conforme confirmação. As 11 do lote público foram aprovadas, mas a importação ainda não foi confirmada. As 21 restantes são planejadas. A numeração identifica pranchas, não rotas exclusivas. Rotas seguem o sitemap do documento mestre; estados e modais não exigem rotas novas. Nenhuma tela foi implementada em produção.
+35/42 pranchas produzidas e aprovadas visualmente pelo solicitante; 10/42 importadas no Figma conforme confirmação. Importação dos lotes 02 e 03 não confirmada. Sete mobile planejadas. Nenhuma tela foi implementada em produção.
 
 | Nº | Tela | Referência HTML | Rota / estado | Status |
 |---|---|---|---|---|
@@ -25,20 +25,20 @@
 | 19 | Contato | [HTML](referencias-html/publico/19_Contato_Desktop.html) | `/contato` | Aprovada |
 | 20 | Privacidade e direitos de imagem | [HTML](referencias-html/publico/20_Privacidade_Direitos_Imagem_Desktop.html) | `/privacidade; /direitos-e-imagem (rota ou âncora)` | Aprovada |
 | 21 | Página 404 | [HTML](referencias-html/publico/21_Pagina_404_Desktop.html) | `/404` | Aprovada |
-| 22 | Login | — | `/admin/login` | Planejada |
-| 23 | Recuperação de senha | — | `/admin/recuperar` | Planejada |
-| 24 | MFA | — | `/admin/mfa` | Planejada |
-| 25 | Agenda administrativa | — | `/admin/agenda` | Planejada |
-| 26 | Cadastro e edição de evento | — | `/admin/eventos/[id] (novo/edição)` | Planejada |
-| 27 | Gestão do catálogo | — | `/admin/catalogo` | Planejada |
-| 28 | Editor de pacote | — | `/admin/catalogo/[id]` | Planejada |
-| 29 | Gestão de atividades | — | `/admin/atividades` | Planejada |
-| 30 | Biblioteca de mídia | — | `/admin/galeria` | Planejada |
-| 31 | Upload de imagens | — | `/admin/galeria (estado/modal)` | Planejada |
-| 32 | Gestão de orçamentos | — | `/admin/orcamentos` | Planejada |
-| 33 | Detalhe de orçamento | — | `/admin/orcamentos/[id]` | Planejada |
-| 34 | Gestão de conteúdo | — | `/admin/conteudo` | Planejada |
-| 35 | Configurações | — | `/admin/configuracoes` | Planejada |
+| 22 | Login | [HTML](referencias-html/administrativo/22_Admin_Login_Desktop.html) | `/admin/login` | Aprovada |
+| 23 | Recuperação de senha | [HTML](referencias-html/administrativo/23_Admin_Recuperar_Senha_Desktop.html) | `/admin/recuperar` | Aprovada |
+| 24 | MFA | [HTML](referencias-html/administrativo/24_Admin_MFA_Desktop.html) | `/admin/mfa` | Aprovada |
+| 25 | Agenda administrativa | [HTML](referencias-html/administrativo/25_Admin_Agenda_Desktop.html) | `/admin/agenda` | Aprovada |
+| 26 | Cadastro e edição de evento | [HTML](referencias-html/administrativo/26_Admin_Editor_Evento_Desktop.html) | `/admin/eventos/[id] (novo/edição)` | Aprovada |
+| 27 | Gestão do catálogo | [HTML](referencias-html/administrativo/27_Admin_Catalogo_Desktop.html) | `/admin/catalogo` | Aprovada |
+| 28 | Editor de pacote | [HTML](referencias-html/administrativo/28_Admin_Editor_Pacote_Desktop.html) | `/admin/catalogo/[id]` | Aprovada |
+| 29 | Gestão de atividades | [HTML](referencias-html/administrativo/29_Admin_Atividades_Desktop.html) | `/admin/atividades` | Aprovada |
+| 30 | Biblioteca de mídia | [HTML](referencias-html/administrativo/30_Admin_Biblioteca_Midia_Desktop.html) | `/admin/galeria` | Aprovada |
+| 31 | Upload de imagens | [HTML](referencias-html/administrativo/31_Admin_Upload_Midia_Desktop.html) | `/admin/galeria (estado/modal)` | Aprovada |
+| 32 | Gestão de orçamentos | [HTML](referencias-html/administrativo/32_Admin_Orcamentos_Desktop.html) | `/admin/orcamentos` | Aprovada |
+| 33 | Detalhe de orçamento | [HTML](referencias-html/administrativo/33_Admin_Detalhe_Orcamento_Desktop.html) | `/admin/orcamentos/[id]` | Aprovada |
+| 34 | Gestão de conteúdo | [HTML](referencias-html/administrativo/34_Admin_Conteudo_Desktop.html) | `/admin/conteudo` | Aprovada |
+| 35 | Configurações | [HTML](referencias-html/administrativo/35_Admin_Configuracoes_Desktop.html) | `/admin/configuracoes` | Aprovada |
 | 36 | Catálogo Mobile | — | `/pacotes` | Planejada |
 | 37 | Detalhe de pacote Mobile | — | `/pacotes/[slug]` | Planejada |
 | 38 | Comparação Mobile | — | `/pacotes (estado)` | Planejada |
@@ -46,6 +46,10 @@
 | 40 | Galeria Mobile | — | `/galeria` | Planejada |
 | 41 | Dashboard administrativo Mobile | — | `/admin` | Planejada |
 | 42 | Editor de evento Mobile | — | `/admin/eventos/[id]` | Planejada |
+
+## Ajustes de implementação (D22)
+
+Diretriz vigente (D22): WhatsApp é o canal principal de contato, orçamento e negociação. CTAs de orçamento levam diretamente à conversa com mensagem contextualizada e editável, sem exigir cadastro, formulário ou gravação de lead; não enviar mensagens automaticamente. Formulário registrado permanece alternativa opcional para quem preferir retorno da equipe, com WhatsApp destacado antes e depois. O painel organiza leads de formulário e permite registro manual de contatos recebidos pelo WhatsApp, notas/status e conversão manual em evento; não é chat, CRM complexo, checkout nem negociação dentro do site. Clique no WhatsApp não prova envio ou contratação. Não incluir PII de crianças, telefone do responsável ou observações privadas em URLs/analytics. O número da empresa precisa ser validado. Disponibilidade é indicativa; confirmação humana. As pranchas 01–35 são preservadas como referência inicial; CTAs e hierarquia de 01–05, 07–08, 11–19 devem ser reconciliados com a prioridade WhatsApp; telas 32–33 devem admitir registro manual de lead, sem negociação interna. A 05/17/18 continua representando o fluxo alternativo de formulário.
 
 ## Cobertura posterior em código
 

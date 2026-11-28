@@ -5,22 +5,26 @@ Atualizado: 28/11/2026. Estado inicial; **não há site implementado**.
 | Entrega | Estado | Evidência |
 |---|---|---|
 | Documento mestre e briefing | Elaborados | docs/planejamento/documento-mestre.md e docs/design/prompt-design-original.md |
-| Direção visual | Aprovada pelo solicitante | Pranchas 01–21 |
+| Direção visual | Aprovada pelo solicitante | Pranchas 01–35 |
 | Lote 01 | 10/10 aprovadas, importadas no Figma | Confirmação do solicitante na conversa |
 | Lote 02 | 11/11 aprovadas, importação não confirmada | Confirmação do solicitante |
-| Lote 03 | 0/14 | Pranchas 22–35 pendentes |
+| Lote 03 | 14/14 aprovadas, importação não confirmada | HTMLs 22–35 versionados; aprovação na conversa |
 | Lote 04 | 0/7 | Pranchas 36–42 pendentes |
 | Estrutura inicial | Criada nesta etapa | Repositório e arquivos versionados |
 | Frontend, backend, banco, integrações, testes, deploy | Não iniciados | Nenhuma aplicação criada |
 
-Design: 21/42 pranchas produzidas e aprovadas visualmente pelo solicitante (50%). Figma: 10/42 confirmadas. Aceitação comercial pela proprietária ainda pendente, conforme [documento mestre](../planejamento/documento-mestre.md) seção 24. Não confundir aprovação visual com liberação comercial ou testes funcionais.
+Design: 35/42 pranchas produzidas e aprovadas visualmente pelo solicitante (83,3%). Figma: 10/42 confirmadas. Aceitação comercial pela proprietária ainda pendente, conforme [documento mestre](../planejamento/documento-mestre.md) seção 24. Não confundir aprovação visual com liberação comercial ou testes funcionais.
 
 ## Atualização de infraestrutura e documentação — 28/11/2026
 
 Repositório privado confirmado. Diretriz de custo mínimo registrada; Supabase como banco e backend gerenciado quando adequado. Domínio de um ano será presente do solicitante. Hospedagem comercial pendente de teste; Vercel Hobby não é adequada ao uso comercial. Documentação afetada deve ser reconciliada em cada entrega; ver [infraestrutura e custos](../arquitetura/infraestrutura-e-custos.md) e decisões D18–D21. Nenhuma infraestrutura provisionada, nenhum teste funcional executado.
 
+## Lote 03 e ajuste de produto
+
+14 HTMLs originais aprovados e versionados; renderização e overflow conferidos na entrega visual anterior, importação não verificada. Diretriz vigente (D22): WhatsApp é o canal principal de contato, orçamento e negociação. CTAs de orçamento levam diretamente à conversa com mensagem contextualizada e editável, sem exigir cadastro, formulário ou gravação de lead; não enviar mensagens automaticamente. Formulário registrado permanece alternativa opcional para quem preferir retorno da equipe, com WhatsApp destacado antes e depois. O painel organiza leads de formulário e permite registro manual de contatos recebidos pelo WhatsApp, notas/status e conversão manual em evento; não é chat, CRM complexo, checkout nem negociação dentro do site. Clique no WhatsApp não prova envio ou contratação. Não incluir PII de crianças, telefone do responsável ou observações privadas em URLs/analytics. O número da empresa precisa ser validado. Disponibilidade é indicativa; confirmação humana. Hospedagem final do frontend adiada para etapa final; design é evolutivo. Nenhuma aplicação implementada.
+
 ## Próxima tarefa
-Gerar 14 HTMLs administrativos (22–35) consistentes com 06, 09, 10 e briefing. Depois 7 mobile (36–42). Atualizar [inventário](../design/inventario-de-telas.md), referências e decisões após aprovação. Não iniciar Codex de implementação antes de autorização.
+Gerar 7 HTMLs mobile (36–42) consistentes com pranchas aprovadas e WhatsApp prioritário. Atualizar [inventário](../design/inventario-de-telas.md), referências e decisões após aprovação. Não iniciar Codex de implementação antes de autorização.
 
 ## Modelo para registrar cada entrega
 - Data / escopo / RF-RNF-RB-AC relacionados:

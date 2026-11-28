@@ -1,6 +1,9 @@
 # Design system — referência visual e implementação
 
-> Extratos do [documento mestre v1.0](../planejamento/documento-mestre.md), preservados para consulta temática. O documento mestre e as decisões posteriores são as referências normativas; hipóteses e pendências não são regras comerciais aprovadas. A estratégia aprovada em 28/11/2026 dispensa biblioteca avançada nativa no Figma; os componentes e tokens serão implementados em código quando autorizado. O conceito visual das 21 pranchas foi aprovado pelo solicitante. Logo original, fotos e licenças continuam pendentes.
+> Diretriz vigente (D22): WhatsApp é o canal principal de contato, orçamento e negociação. CTAs de orçamento levam diretamente à conversa com mensagem contextualizada e editável, sem exigir cadastro, formulário ou gravação de lead; não enviar mensagens automaticamente. Formulário registrado permanece alternativa opcional para quem preferir retorno da equipe, com WhatsApp destacado antes e depois. O painel organiza leads de formulário e permite registro manual de contatos recebidos pelo WhatsApp, notas/status e conversão manual em evento; não é chat, CRM complexo, checkout nem negociação dentro do site. Clique no WhatsApp não prova envio ou contratação. Não incluir PII de crianças, telefone do responsável ou observações privadas em URLs/analytics. O número da empresa precisa ser validado. Disponibilidade é indicativa; confirmação humana.
+
+
+> Extratos do [documento mestre vigente](../planejamento/documento-mestre.md), preservados para consulta temática. O documento mestre e as decisões posteriores são as referências normativas; hipóteses e pendências não são regras comerciais aprovadas. A estratégia aprovada em 28/11/2026 dispensa biblioteca avançada nativa no Figma; os componentes e tokens serão implementados em código quando autorizado. O conceito visual das 21 pranchas foi aprovado pelo solicitante. Logo original, fotos e licenças continuam pendentes.
 
 ## 15. Direção criativa — alternativas e recomendação
 

@@ -1,10 +1,13 @@
 # Sitemap, jornadas e fluxos do sistema
 
-> Extratos do [documento mestre v1.0](../planejamento/documento-mestre.md), preservados para consulta temática. O documento mestre e as decisões posteriores são as referências normativas; hipóteses e pendências não são regras comerciais aprovadas. Os sete fluxos do [briefing original](prompt-design-original.md) servem de especificação; não é necessário conectá-los integralmente no Figma. Testá-los no sistema real.
+> Diretriz vigente (D22): WhatsApp é o canal principal de contato, orçamento e negociação. CTAs de orçamento levam diretamente à conversa com mensagem contextualizada e editável, sem exigir cadastro, formulário ou gravação de lead; não enviar mensagens automaticamente. Formulário registrado permanece alternativa opcional para quem preferir retorno da equipe, com WhatsApp destacado antes e depois. O painel organiza leads de formulário e permite registro manual de contatos recebidos pelo WhatsApp, notas/status e conversão manual em evento; não é chat, CRM complexo, checkout nem negociação dentro do site. Clique no WhatsApp não prova envio ou contratação. Não incluir PII de crianças, telefone do responsável ou observações privadas em URLs/analytics. O número da empresa precisa ser validado. Disponibilidade é indicativa; confirmação humana.
+
+
+> Extratos do [documento mestre vigente](../planejamento/documento-mestre.md), preservados para consulta temática. O documento mestre e as decisões posteriores são as referências normativas; hipóteses e pendências não são regras comerciais aprovadas. Os sete fluxos do [briefing original](prompt-design-original.md) servem de especificação; não é necessário conectá-los integralmente no Figma. Testá-los no sistema real.
 
 ## 9. Sitemap e arquitetura de informação
 
-Menu recomendado: **Início · Quem somos · Experiências · Pacotes · Galeria · Agenda · Contato**. CTA “Solicitar orçamento”. FAQ e privacidade no rodapé; no mobile menu recolhido + CTA principal visível. Experiências na home com âncora, porque duplicaria catálogo em página própria; “Quem somos” inicialmente âncora, com página própria apenas se houver equipe/história suficiente. Header usa links consistentes em todas as páginas.
+Menu recomendado: **Início · Quem somos · Experiências · Pacotes · Galeria · Agenda · Contato**. CTA “Solicitar orçamento pelo WhatsApp”. FAQ e privacidade no rodapé; no mobile menu recolhido + CTA principal visível. Experiências na home com âncora, porque duplicaria catálogo em página própria; “Quem somos” inicialmente âncora, com página própria apenas se houver equipe/história suficiente. Header usa links consistentes em todas as páginas.
 
 | Rota | Conteúdo / indexação |
 |---|---|
@@ -48,13 +51,13 @@ Mobile-first: testar navegador interno do Instagram, navegação voltar, autofil
 
 ## 11. Fluxos públicos e administrativos
 
-**A. Descoberta:** Instagram → Home → Pacotes → filtro → detalhe ou comparação → orçamento com pacote → envio → protocolo → WhatsApp opcional → atendimento. Alternativa: contato direto, sem obrigar a escolher pacote.
+**A. Descoberta:** Instagram → Home → Pacotes → filtro → detalhe ou comparação → WhatsApp contextualizado → atendimento. Alternativa: formulário opcional → gravação → protocolo → WhatsApp. Alternativa: contato direto, sem obrigar a escolher pacote.
 
-**B. Data primeiro:** Agenda → mês → dia → estado e nota → escolher pacote (opcional) → formulário pré-preenchido → confirmação humana. Se indisponível: outra data ou contato; se falha: estado a consultar, sem calendário fictício.
+**B. Data primeiro:** Agenda → mês → dia → estado e nota → escolher pacote (opcional) → WhatsApp contextualizado (ou formulário opcional) → confirmação humana. Se indisponível: outra data ou contato; se falha: estado a consultar, sem calendário fictício.
 
 **C. Galeria:** Home → galeria → filtro → álbum → modal de mídia → fechar (foco retorna ao item) → “Conhecer pacotes”. Imagens indisponíveis: placeholder neutro e texto, nunca imagem simulando evento real.
 
-**D. Administração:** login → MFA → dashboard → atalhos. Novo lead → revisar → atendimento WhatsApp → registrar proposta → converter → formulário de evento → verificar capacidade → confirmar ou resolver conflito → agenda pública recalculada. Ações cancelamento e edição seguem RB08–12. Sem conversão automática por clique.
+**D. Administração:** login → MFA → dashboard → atalhos. Novo lead (formulário ou registro manual de contato WhatsApp) → revisar → atendimento WhatsApp → registrar proposta → converter → formulário de evento → verificar capacidade → confirmar ou resolver conflito → agenda pública recalculada. Ações cancelamento e edição seguem RB08–12. Sem conversão automática por clique.
 
 **E. Conteúdo:** catálogo → editar rascunho → prévia → publicar → atualização/cache → mensagem de sucesso. Galeria → upload privado → registrar origem/autorização → validar → publicar; retirar → confirmar → remover público/cache → auditoria. Erro de upload mantém rascunho e permite repetir.
 
@@ -62,8 +65,8 @@ Mobile-first: testar navegador interno do Instagram, navegação voltar, autofil
 
 ### 12.1 Ordem da home (recomendada)
 
-1. **Header:** logo original, menu, CTA orçamento; sticky compacto após rolagem apenas se não ocupar área excessiva; mobile drawer acessível, fechar por botão/Esc e foco retido.
-2. **Hero:** H1 “Diversão para as crianças. Tranquilidade para os pais.” Apoio sugerido “Recreação infantil, brincadeiras e oficinas para transformar sua festa em momentos de imaginação e alegria.” CTA “Solicitar orçamento” e secundário “Conhecer pacotes”. Foto principal e até duas secundárias autorizadas em colagem; rabisco do plugue conduz à imagem, decoração atrás. Sem vídeo automático, sem texto sobre rosto, sem esconder CTA abaixo de colagem no mobile.
+1. **Header:** logo original, menu, CTA orçamento pelo WhatsApp; sticky compacto após rolagem apenas se não ocupar área excessiva; mobile drawer acessível, fechar por botão/Esc e foco retido.
+2. **Hero:** H1 “Diversão para as crianças. Tranquilidade para os pais.” Apoio sugerido “Recreação infantil, brincadeiras e oficinas para transformar sua festa em momentos de imaginação e alegria.” CTA “Solicitar orçamento pelo WhatsApp” e secundário “Conhecer pacotes”. Foto principal e até duas secundárias autorizadas em colagem; rabisco do plugue conduz à imagem, decoração atrás. Sem vídeo automático, sem texto sobre rosto, sem esconder CTA abaixo de colagem no mobile.
 3. **Faixa de valor:** três pontos qualitativos baseados no portfólio: atividades criativas, pacotes por tamanho de festa, tutoras conforme pacote. Não inventar números de eventos, certificações ou garantias.
 4. **Experiências:** 5 categorias agrupadas (arte/oficinas; gincanas e brincadeiras; música e imaginação; beleza divertida; espaços e festas temáticas). Cada card com foto/ícone, uma frase e link ao catálogo filtrado. Pintura facial aparece como avulso, não automaticamente em tradicionais.
 5. **Pacotes:** mostrar três amostras representativas (Mini, Intermediário, Completo), rotuladas por capacidade, não “mais vendido”; CTA “Ver todos os pacotes” e destaque de festas temáticas/avulsos. Cards mantêm nome, capacidade, tutoras, duração, preço quando habilitado e detalhe. Se dados desatualizados, consulta.
@@ -85,7 +88,7 @@ Mobile-first: testar navegador interno do Instagram, navegação voltar, autofil
 | Detalhe avulso | Nome, foto, duração/condições confirmadas, preço quando aprovado, contato | Não mostrar campos de capacidade/tutoras inexistentes como 0; não combinar valores automaticamente |
 | Galeria | Título “Memórias de muita diversão”, chips, álbuns com capa, mosaico | Grid CSS com DOM em ordem de leitura; modal com Esc, setas, legendas, foco restaurado; carregar sob demanda; vídeo V2 sem autoplay |
 | Agenda | Mês atual, navegação mês anterior/próximo, legenda, 7 colunas, painel dia selecionado, CTA | Mobile mês inteiro sem scroll lateral; nomes abreviados de dias, célula com texto/ícone e rótulo acessível; lista alternativa de datas; foco/teclado. Data sem informação = a consultar |
-| Orçamento | Contexto, instrução, pacote/data pré-preenchidos, formulário, aviso LGPD e CTA | Uma coluna mobile; desktop largura 640–720; manter valores em erro; confirmação só após gravar; WhatsApp alternativo |
+| Orçamento | Contexto, instrução, pacote/data pré-preenchidos, formulário, aviso LGPD e CTA | Uma coluna mobile; desktop largura 640–720; manter valores em erro; confirmação só após gravar; WhatsApp prioritário |
 | Contato | WhatsApp, Instagram, cidade/área/horários se confirmados, política de privacidade | Links com rótulos claros, copiar contato, sem mapa ou endereço não fornecido |
 | Privacidade/direitos | Aviso em linguagem simples, finalidades, compartilhamento, direitos, contato, retirada de mídia | Tipografia de leitura, índice de seções; sem linguagem contratual não aprovada |
 | 404 / falhas | “Ops! Esse caminho saiu da brincadeira.” + voltar à home/pacotes/contato | Ilustração leve, não impedir navegação. Erro real com mensagem e tentar de novo |
@@ -136,7 +139,7 @@ DESKTOP                                  MOBILE
 [Agenda: chamada / Consultar]          [3 passos verticais]
 [Confiança / depoimentos*]             [Consultar agenda]
 [FAQ]                                   [Confiança* / FAQ]
-[CTA orçamento + WhatsApp]             [CTA final]
+[CTA orçamento pelo WhatsApp + WhatsApp]             [CTA final]
 [Rodapé]                                [Rodapé em grupos]
 ```
 
@@ -149,7 +152,7 @@ CATÁLOGO                      DETALHE
 [Header / breadcrumb]         [Header / breadcrumb]
 [H1 + explicação]             [H1 nome do pacote]
 [Tradicional | Temática...]   [Foto] [Capacidade/Tutoras/Duração]
-[Quantidade*] [Limpar]        [Preço* / Consultar] [CTA orçamento]
+[Quantidade*] [Limpar]        [Preço* / Consultar] [CTA orçamento pelo WhatsApp]
 [Card] [Card] [Card]           [Condições visíveis]
 [Card] [Card] ...              [Atividades por categoria]
 [Comparação: 2 selecionados]  [Gincanas / fotos aprovadas]
@@ -185,7 +188,7 @@ AGENDA                           ORÇAMENTO
 [Consultar esta data]            [Piscina?*] [Observações*]
 [Atualizado em...]               [Aviso privacidade]
 [Contato alternativa]            [Enviar solicitação]
-                                 [WhatsApp alternativa]
+                                 [WhatsApp prioritário]
                                  [Sucesso/protocolo OU erro]
 ```
 
