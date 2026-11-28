@@ -3,7 +3,28 @@
 > Diretriz vigente (D22): WhatsApp é o canal principal de contato, orçamento e negociação. CTAs de orçamento levam diretamente à conversa com mensagem contextualizada e editável, sem exigir cadastro, formulário ou gravação de lead; não enviar mensagens automaticamente. Formulário registrado permanece alternativa opcional para quem preferir retorno da equipe, com WhatsApp destacado antes e depois. O painel organiza leads de formulário e permite registro manual de contatos recebidos pelo WhatsApp, notas/status e conversão manual em evento; não é chat, CRM complexo, checkout nem negociação dentro do site. Clique no WhatsApp não prova envio ou contratação. Não incluir PII de crianças, telefone do responsável ou observações privadas em URLs/analytics. O número da empresa precisa ser validado. Disponibilidade é indicativa; confirmação humana.
 
 
-> Extratos do [documento mestre vigente](../planejamento/documento-mestre.md), preservados para consulta temática. O documento mestre e as decisões posteriores são as referências normativas; hipóteses e pendências não são regras comerciais aprovadas. Nenhuma dependência instalada, infraestrutura configurada ou implementação iniciada; decidir versões e custos com base em evidências na etapa técnica.
+> Extratos do [documento mestre vigente](../planejamento/documento-mestre.md), preservados para consulta temática. O documento mestre e as decisões posteriores são as referências normativas; hipóteses e pendências não são regras comerciais aprovadas.
+
+## Fundação local C01-T01
+
+| Camada | Versões fixadas ou usadas | Finalidade |
+|---|---|---|
+| Runtime e gerenciador | Node.js 24.15.0 LTS, npm 12.2.3 | Versões verificadas localmente. A série Node 24 é aceita a partir de 24.15.0 |
+| Aplicação | Next.js 16.4.6, React e React DOM 19.3.1 | App Router em `src/app` e página raiz pré-renderizada |
+| Tipagem | TypeScript 6.0.3, `@types/node` 24.19.4, `@types/react` 19.3.3 e `@types/react-dom` 19.3.0 | Verificação estrita e tipos do framework |
+| Estilos | Tailwind CSS e `@tailwindcss/postcss` 4.3.5, PostCSS 8.5.34 | Integração v4 com detecção limitada a `src/` |
+| Lint | ESLint 10.16.0, `@eslint/js` 10.0.1, plugin Next 16.4.6, TypeScript ESLint 8.74.0 e React Hooks 7.1.1 | Regras compatíveis de JavaScript, TypeScript, Next.js e React Hooks |
+| Teste e CI | `node:test` do Node 24, checkout v6, setup-node v6 | Smoke test HTTP sem executor adicional. CI com instalação, lint, tipos, build e teste local no runner |
+
+O lockfile fixa as dependências transitivas. TypeScript 6 respeita a faixa declarada pelo analisador TypeScript ESLint (`<6.1`). A série 9 do ESLint acusou descontinuação na instalação, e plugins do preset completo do Next.js declaram suporte até a série 9. Por isso, a configuração usa o plugin oficial do Next.js diretamente com as regras compatíveis. A fonte de sistema dispensa download de fontes no build.
+
+Os scripts `dev` e `build` usam webpack porque o Turbopack encerrou o processo PostCSS antes de conectar no Windows, inclusive fora do sandbox. A opção `agentRules: false` preserva o `AGENTS.md` mantido pelo projeto, pois o Next.js tenta acrescentar regras na primeira execução. Consulte o [modo webpack no Next.js 16](https://nextjs.org/docs/app/guides/upgrading/version-16#opting-out-of-turbopack).
+
+A primeira resolução do lockfile retornou `EALLOWREMOTE` para um tarball opcional do Tailwind no próprio registro. A geração pontual usou `--allow-remote=all`, seguida da conferência de todas as origens e integridades. O `npm ci` passou com a política padrão, que permanece vigente no repositório e na CI.
+
+Fontes técnicas consultadas: [Node.js LTS](https://nodejs.org/en/about/previous-releases), [suporte do Next.js](https://nextjs.org/support-policy), [instalação do App Router](https://nextjs.org/docs/app/getting-started/installation), [versões do React](https://react.dev/versions), [TypeScript 6](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html), [Tailwind com Next.js](https://tailwindcss.com/docs/installation/framework-guides/nextjs) e metadados oficiais do registro npm.
+
+Consulte o [setup local](../../README.md#desenvolvimento-local) para os comandos e o [controle](../desenvolvimento/controle-de-desenvolvimento.md) para as evidências.
 
 ## 18. Arquitetura técnica
 
@@ -23,9 +44,11 @@
 | Observabilidade | Logs provedor, Sentry, uptime externo | Logs estruturados sem PII, alerta de falha de envio e uptime; Sentry opcional com scrubbing; painel de custos |
 | Analytics | Agregado próprio, Plausible/Matomo, GA4 | Preferir métricas agregadas minimizadas, sem identificadores de criança, sem pixel publicitário inicial; validar base legal e cookies antes de ativar terceiros |
 
-**Stack principal [R]:** Next.js (App Router), React, TypeScript, Tailwind CSS + tokens CSS, biblioteca acessível de primitives quando útil, CSS/SVG + Motion seletivo, Supabase (PostgreSQL/Auth/Storage/Edge Functions), GitHub com CI e ambientes dev/preview/produção; provedor de hospedagem comercial a validar, priorizando menor custo. Definir versões suportadas na implementação após consultar documentação/changelogs oficiais; não fixar versão imaginada. Um repositório modular, sem microserviços. Nada será implementado nesta etapa.
+**Fundação local [C]:** a C01-T01 usa Next.js App Router com React, TypeScript estrito e Tailwind CSS. A rota `/` serve uma página temporária com `noindex`. A CI de qualidade está configurada e o aceite da entrega está pendente. Veja as [versões e decisões técnicas](#fundação-local-c01-t01) e o [controle de desenvolvimento](../desenvolvimento/controle-de-desenvolvimento.md).
 
-### 18.2 Fluxo de arquitetura
+**Arquitetura de produto [R]:** tokens CSS, componentes próprios, CSS/SVG com Motion seletivo, Supabase (PostgreSQL/Auth/Storage/Edge Functions) e ambientes dev/preview/produção. Hospedagem comercial a validar na etapa final. Um repositório modular, sem microserviços.
+
+### 18.2 Fluxo de arquitetura previsto para o produto
 
 ```text
 Visitante (Instagram / busca)

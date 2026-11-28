@@ -10,11 +10,12 @@ Atualizado em 28/11/2026. Referência: [documento mestre](../planejamento/docume
 | Estrutura documental | Repositório, fontes, 42 HTMLs, AGENTS | Estrutura inicial |
 | Admin complementar | HTMLs 22–35 | Aprovado e versionado; importação não confirmada |
 | Mobile prioritário | HTMLs 36–42 | Aprovado e versionado; importação não confirmada |
-| Handoff | Inventário final, pendências e plano de prompts | Design inicial concluído; primeiro prompt [C01-T01](../prompts/ciclo-01-fundacao.md) preparado, execução pendente |
-| Implementação autorizada | Fundação, frontend público, dados/auth, leads, agenda, gestão, integrações | Pendente; validar hospedagem comercial gratuita, quotas, backups e recuperação antes da produção |
+| Handoff | Inventário final, pendências e plano de prompts | Design inicial concluído |
+| Fundação local | [C01-T01](../prompts/ciclo-01-fundacao.md) | Implementada localmente. Revisão técnica, homologação e merge pendentes |
+| Implementação de produto | Design system, frontend público, dados/auth, leads, agenda, gestão e integrações | Pendente. Cada tarefa exige autorização |
 | QA e publicação | Testes, conteúdo aprovado, backups, segurança, treinamento e deploy | Pendente |
 
-Não iniciar implementação antes de fechar as referências e receber autorização. Figma não exige Auto Layout, variáveis avançadas nem protótipo conectado. Validações de responsividade, acessibilidade, segurança e fluxos reais são critérios de código, não dispensadas.
+O design inicial está aprovado. Cada tarefa de implementação exige autorização explícita. Figma não exige Auto Layout, variáveis avançadas nem protótipo conectado. Validações de responsividade, acessibilidade, segurança e fluxos reais são critérios de código, não dispensadas.
 
 Diretriz vigente (D22): WhatsApp é o canal principal de contato, orçamento e negociação. CTAs de orçamento levam diretamente à conversa com mensagem contextualizada e editável, sem exigir cadastro, formulário ou gravação de lead; não enviar mensagens automaticamente. Formulário registrado permanece alternativa opcional para quem preferir retorno da equipe, com WhatsApp destacado antes e depois. O painel organiza leads de formulário e permite registro manual de contatos recebidos pelo WhatsApp, notas/status e conversão manual em evento; não é chat, CRM complexo, checkout nem negociação dentro do site. Clique no WhatsApp não prova envio ou contratação. Não incluir PII de crianças, telefone do responsável ou observações privadas em URLs/analytics. O número da empresa precisa ser validado. Disponibilidade é indicativa; confirmação humana.
 

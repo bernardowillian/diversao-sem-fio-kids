@@ -1,6 +1,6 @@
 # Diversão Sem Fio Kids
 
-Vitrine digital de recreação infantil e painel de gestão. Design inicial aprovado; em preparação para a engenharia de prompts e desenvolvimento. Nenhuma aplicação de produção implementada.
+Vitrine digital de recreação infantil e painel de gestão. O design inicial está aprovado e a fundação local C01-T01 está disponível para revisão. A rota `/` exibe a página temporária de desenvolvimento.
 
 ## Comece aqui
 
@@ -30,6 +30,35 @@ Este repositório está privado (confirmado em 28/11/2026). Mesmo assim, não in
 
 Priorizar serviços gratuitos compatíveis com uso comercial; Supabase para banco e serviços gerenciados, domínio pago por um ano, hospedagem comercial a validar. Ver [infraestrutura e custos](docs/arquitetura/infraestrutura-e-custos.md). Atualizar documentos afetados em cada entrega; não deixar instruções vigentes contraditórias.
 
+## Desenvolvimento local
+
+Pré-requisitos: Node.js 24 LTS (24.15.0 ou patch posterior da série 24), npm 12.2.3 e acesso ao registro npm para a instalação. A CI usa a versão do Node em [`.node-version`](.node-version). A página local dispensa arquivo `.env`, banco, conta ou serviço externo.
+
+Se o seu Node vier com outra versão do npm, use `npm install --global npm@12.2.3` para alinhar o gerenciador antes da instalação.
+
+Na raiz do repositório:
+
+```sh
+node --version
+npm --version
+npm ci
+npm run dev
+```
+
+Abra [a página local](http://127.0.0.1:3000/) e confira o título “Diversão Sem Fio Kids” e a indicação “Ambiente de desenvolvimento”. Encerre o servidor com Ctrl+C. Se a porta 3000 estiver ocupada, use `npm run dev -- --port 3001` e ajuste o endereço.
+
+| Comando | Finalidade |
+|---|---|
+| `npm run lint` | ESLint com regras Next.js, React e TypeScript |
+| `npm run typecheck` | Gera tipos do App Router e verifica TypeScript estrito |
+| `npm run build` | Gera o build otimizado em `.next/` |
+| `npm start` | Serve o build local em `127.0.0.1:3000` depois de `npm run build` |
+| `npm test` | Testa `/` por HTTP com um servidor dev ou start em execução em outro terminal |
+
+Em caso de falha de instalação, confira as versões acima e o acesso ao registro com `npm ping`. No PowerShell, se a execução de scripts bloquear o atalho `npm.ps1`, use `npm.cmd` nos mesmos comandos. Se o teste não conectar, confirme o endereço e a porta conforme [instruções de teste](tests/README.md). Execute as checagens de build e tipos após encerrar o servidor de desenvolvimento.
+
+Consulte a [arquitetura técnica](docs/arquitetura/arquitetura-tecnica.md) para as versões dos pacotes e o [controle de desenvolvimento](docs/desenvolvimento/controle-de-desenvolvimento.md) para as evidências da entrega.
+
 ## Próxima etapa
 
-Preparar a engenharia de prompts por ciclos com critérios de aceitação e autorização explícita antes de iniciar implementação incremental com Codex. Consultar [handoff de desenvolvimento](docs/design/handoff-desenvolvimento.md).
+A C01-T01 teve aceite preliminar para encaminhamento à revisão técnica. A homologação do proprietário e a autorização explícita do merge seguem o [handoff de desenvolvimento](docs/design/handoff-desenvolvimento.md).
