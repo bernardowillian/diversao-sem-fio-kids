@@ -1,6 +1,6 @@
 # Arquitetura técnica proposta
 
-> Extratos do [documento mestre v1.0](../planejamento/documento-mestre.md), preservados para consulta temática. O documento mestre e as decisões posteriores são as referências normativas; hipóteses e pendências não são regras comerciais aprovadas. Nenhuma dependência instalada, infraestrutura configurada ou implementação iniciada; decidir versões e custos com base em evidências na etapa técnica.
+> Extratos do [documento mestre vigente](../planejamento/documento-mestre.md), preservados para consulta temática. O documento mestre e as decisões posteriores são as referências normativas; hipóteses e pendências não são regras comerciais aprovadas. Nenhuma dependência instalada, infraestrutura configurada ou implementação iniciada; decidir versões e custos com base em evidências na etapa técnica.
 
 ## 18. Arquitetura técnica
 
@@ -10,17 +10,17 @@
 |---|---|---|
 | Frontend | React SPA; Next.js; Astro | Next.js + React + TypeScript: páginas públicas pré-renderizadas e admin interativo numa base; SPA pura exige atenção extra a SEO, Astro é ótima alternativa para vitrine quase estática, mas agenda/painel favorecem integração Next |
 | Estilos | Tailwind; CSS Modules; biblioteca visual completa | Tailwind + tokens CSS + componentes próprios/acessíveis; CSS Modules também válido. Evitar template visual infantil pronto |
-| Backend | Next Route Handlers/server; API separada Node/Nest; Supabase Edge | Camada servidor Next para validação e leads + Postgres transacional para conflitos. Sem microserviços; Edge somente necessidade isolada |
+| Backend | Next Route Handlers/server; API separada Node/Nest; Supabase Edge | Camada servidor Next e/ou Supabase Edge Functions para validação e leads; Postgres transacional para conflitos. Sem servidor dedicado ou microserviços; definir responsabilidades sem duplicação |
 | Dados | PostgreSQL; Firebase/Firestore; SQLite | PostgreSQL relacional (Supabase) por atividades N:N, eventos intervalares, integridade e RLS. Firestore exigiria denormalização/conflitos mais complexos; SQLite local não é ideal para múltiplos acessos em serverless |
 | Auth | Supabase Auth; Auth.js + provedor; solução própria | Supabase Auth, convite administrativo, MFA e recuperação, sem autenticação própria |
 | Mídia | Supabase Storage; S3/R2; Cloudinary | Storage com buckets privados, versões web otimizadas e acesso controlado; Cloudinary/R2 podem ser avaliados se volumes justificarem; vídeos V2 com serviço de streaming ou arquivos curtos otimizados |
 | CMS | WordPress/Strapi/Sanity/Directus; admin próprio | Admin próprio mínimo sobre o mesmo banco, porque agenda, leads e aprovação de mídias são fluxos específicos. CMS headless acelera edição editorial, mas adiciona conta, custo e integração; WordPress pode ser opção de vitrine simplificada sem agenda customizada |
 | Animações | CSS/SVG, Motion, GSAP, Lottie | CSS/SVG primeiro, Motion pontual; GSAP para coreografias complexas e Lottie apenas se aprovado, não acumular bibliotecas |
-| Hospedagem/CDN | Vercel Pro, Cloudflare/Workers, VPS | Vercel Pro + CDN gerenciada para Next; Cloudflare pode reduzir custo com avaliação de compatibilidade; VPS exige updates, segurança e backups operacionais |
+| Hospedagem/CDN | Cloudflare Workers/Static Assets, Netlify Free, Vercel Pro | Avaliar opções gratuitas adequadas ao uso comercial primeiro; Vercel Pro como alternativa paga. Validar compatibilidade Next.js, cotas e termos. Vercel Hobby não permite uso comercial; VPS não prevista |
 | Observabilidade | Logs provedor, Sentry, uptime externo | Logs estruturados sem PII, alerta de falha de envio e uptime; Sentry opcional com scrubbing; painel de custos |
 | Analytics | Agregado próprio, Plausible/Matomo, GA4 | Preferir métricas agregadas minimizadas, sem identificadores de criança, sem pixel publicitário inicial; validar base legal e cookies antes de ativar terceiros |
 
-**Stack principal [R]:** Next.js (App Router), React, TypeScript, Tailwind CSS + tokens CSS, biblioteca acessível de primitives quando útil, CSS/SVG + Motion seletivo, Supabase (PostgreSQL/Auth/Storage), Vercel Pro, GitHub com CI e ambientes dev/preview/produção. Definir versões suportadas na implementação após consultar documentação/changelogs oficiais; não fixar versão imaginada. Um repositório modular, sem microserviços. Nada será implementado nesta etapa.
+**Stack principal [R]:** Next.js (App Router), React, TypeScript, Tailwind CSS + tokens CSS, biblioteca acessível de primitives quando útil, CSS/SVG + Motion seletivo, Supabase (PostgreSQL/Auth/Storage/Edge Functions), GitHub com CI e ambientes dev/preview/produção; provedor de hospedagem comercial a validar, priorizando menor custo. Definir versões suportadas na implementação após consultar documentação/changelogs oficiais; não fixar versão imaginada. Um repositório modular, sem microserviços. Nada será implementado nesta etapa.
 
 ### 18.2 Fluxo de arquitetura
 
@@ -48,4 +48,8 @@ Páginas estáveis pré-renderizadas/ISR conforme política de cache; agenda e l
 
 **SEO e qualidade:** sitemap XML só publicado, metadados e OG para cada pacote sem preço oculto, LocalBusiness/Service quando dados reais permitirem, sem avaliações fabricadas, canonical, 301 em slugs renomeados, Search Console e robots (admin noindex não substitui segurança). Imagens com width/height, prioridade apenas hero, lazy abaixo da dobra. Testar mobile em rede limitada, Lighthouse e métricas reais. Monitorar erros de formulário, conflito, publicação, cache e recuperação. Eventos analytics `view_package`, `compare_start`, `date_select`, `quote_submit_success`, `whatsapp_click` com identificadores de catálogo e estado genérico, nunca nome, telefone, observação, dia de festa identificável ou payload inteiro.
 
-**Operação:** ambientes isolados, sem replicar PII real para preview; variáveis e segredos gerenciados, acesso por proprietário, contas de infraestrutura em nome da empresa, MFA, migrações versionadas, revisão/CI, política de atualização de dependências. Backups diários do banco conforme plano, cópias de arquivos separadas (backup de banco não cobre objetos), criptografia e teste de recuperação. Definir retenção e destino com proprietária; excluir dados também de cópias ao expirar o ciclo, respeitando obrigações. Monitorar gastos e alertas. Rever custo antes de acrescentar vídeo/ambiente pago adicional.
+**Operação:** ambientes isolados, sem replicar PII real para preview; variáveis e segredos gerenciados, acesso por proprietário, contas de infraestrutura em nome da empresa, MFA, migrações versionadas, revisão/CI, política de atualização de dependências. Backups diários do banco conforme plano; no Free, exportações seguras externas programadas e verificadas. Cópias de arquivos separadas (backup de banco não cobre objetos), criptografia e teste de recuperação. Definir retenção e destino com proprietária; excluir dados também de cópias ao expirar o ciclo, respeitando obrigações. Monitorar gastos e alertas. Rever custo antes de acrescentar vídeo/ambiente pago adicional.
+
+## Diretriz vigente de infraestrutura
+
+Ver [infraestrutura e custos](infraestrutura-e-custos.md): opções gratuitas primeiro, provedor comercial pendente, Supabase Free no desenvolvimento e produção condicionada aos gates. Nenhum servidor separado previsto. Confirmar termos e testes antes do deploy.

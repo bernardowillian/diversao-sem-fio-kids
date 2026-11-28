@@ -11,7 +11,7 @@ Atualizado em 28/11/2026. Referência: [documento mestre](../planejamento/docume
 | Admin complementar | HTMLs 22–35 | Pendente; próxima tarefa |
 | Mobile prioritário | HTMLs 36–42 | Pendente |
 | Handoff | Revisão, inventário final, pendências e plano de prompts | Pendente |
-| Implementação autorizada | Fundação, frontend público, dados/auth, leads, agenda, gestão, integrações | Pendente |
+| Implementação autorizada | Fundação, frontend público, dados/auth, leads, agenda, gestão, integrações | Pendente; validar hospedagem comercial gratuita, quotas, backups e recuperação antes da produção |
 | QA e publicação | Testes, conteúdo aprovado, backups, segurança, treinamento e deploy | Pendente |
 
 Não iniciar implementação antes de fechar as referências e receber autorização. Figma não exige Auto Layout, variáveis avançadas nem protótipo conectado. Validações de responsividade, acessibilidade, segurança e fluxos reais são critérios de código, não dispensadas.
@@ -69,15 +69,15 @@ Com 25–30h produtivas/semana de uma pessoa, ordem de grandeza de 15–31 seman
 
 ### 22.2 Infraestrutura recorrente
 
-Valores oficiais consultados em 27/11/2026: Vercel Pro anunciado a US$20/mês; Supabase Pro a partir de US$25/mês. Vercel Hobby não deve ser assumido como hospedagem comercial adequada; verificar termos. Supabase Free tem pausa por inatividade e limites; usar em protótipo/dev, não contar com ele para operação crítica. Supabase Pro informa backup diário do banco por 7 dias; arquivos precisam de estratégia separada. Planos, impostos, câmbio, consumo e assentos podem variar.
+**Diretriz vigente (28/11/2026):** custo recorrente mínimo, domínio próprio pago por um ano pelo solicitante e serviços gratuitos quando adequados ao uso comercial e aos requisitos de qualidade. Supabase mantém-se como escolha de banco/Auth/Storage; Edge Functions e PostgreSQL podem concentrar lógica de backend sem servidor dedicado. Hospedagem final pendente de avaliação: Cloudflare Workers/Static Assets primeiro, Netlify Free como alternativa e Vercel Pro se necessário. Vercel Hobby é restrita a uso pessoal não comercial. Supabase Free é adequado para desenvolvimento e candidato para produção inicial apenas após avaliação de pausa, quotas, backups externos, restauração e risco operacional.
 
-| Componente | Cenário recomendado | Premissa mensal/anual |
-|---|---|---|
-| Vercel Pro | 1 projeto comercial, base | US$20/mês, revisar assentos/uso excedente |
-| Supabase Pro | 1 projeto produção, base | US$25/mês, adicionais por compute/ambiente/uso |
-| Domínio | Registro em nome da empresa | R$ 40–100/ano como provisão, cotar registrador/TLD |
-| E-mail transacional, monitoramento, analytics | Básico com quotas ou plano econômico | R$ 0–100/mês estimados, sem compromisso com fornecedor |
-| Backup de arquivos/armazenamento extra | Pequeno acervo otimizado | R$ 0–80/mês estimados, testar volume e egress |
-| Manutenção | 4–8h/mês inicialmente | Negociar; com taxa hipotética acima, R$ 320–1.200/mês, sem novos recursos |
+| Cenário | Base mensal USD, sem extras |
+|---|---:|
+| Desenvolvimento local/Free | US$ 0 |
+| Hospedagem comercial gratuita compatível + Supabase Free, condicionada aos gates | US$ 0 |
+| Hospedagem gratuita + Supabase Pro | US$ 25 |
+| Vercel Pro + Supabase Free, condicionada aos gates | US$ 20 |
+| Vercel Pro + Supabase Pro | US$ 45 |
 
-**Base de plataformas:** US$45/mês, excluindo extras. Para planejamento e não como cotação cambial, câmbio hipotético R$ 6/US$ → R$270/mês; somando domínio rateado, monitoramento/e-mail e backup, provisão aproximadamente R$275–460/mês antes de impostos e manutenção. Reservar R$300–550/mês como envelope operacional inicial [H], revisar com uso real. Vídeos podem elevar banda/armazenamento; segundo ambiente pago, mais assentos, imagens transformadas e incidentes alteram custos. Alternativa mais econômica: site estático comercial em hospedagem de baixo custo + CMS simples e WhatsApp, mas exigiria adiar agenda transacional e gestão integrada. Não escolher fornecedor antes de aprovar custo, titularidade, região e contratos de dados.
+Domínio, impostos, câmbio, e-mail, backups, consumo e assentos não incluídos. Não há compromisso de custo zero em produção. Validar cotas, termos, titularidade, compatibilidade, recuperação e segurança antes de lançar. Ver [infraestrutura e custos](../arquitetura/infraestrutura-e-custos.md) para limites, fontes oficiais e gatilhos de upgrade. Nenhum serviço contratado.
+

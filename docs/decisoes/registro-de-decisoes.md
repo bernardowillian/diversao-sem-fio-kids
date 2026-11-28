@@ -1,6 +1,6 @@
 # Registro de decisões
 
-Data de referência: 28/11/2026. Histórico inicial. O documento mestre v1.0 permanece preservado; este registro atualiza o processo e o estado, não aprova pendências comerciais.
+Data de referência: 28/11/2026. Histórico inicial. O documento mestre é versionado no Git; versão vigente v1.1. Este registro atualiza o processo e o estado, não aprova pendências comerciais.
 
 | ID | Decisão | Estado |
 |---|---|---|
@@ -11,7 +11,11 @@ Data de referência: 28/11/2026. Histórico inicial. O documento mestre v1.0 per
 | D14 | GitHub será fonte principal de documentação compartilhada entre ChatGPT e Codex. HTMLs em docs/design/referencias-html, separados da aplicação. Fontes do projeto ChatGPT complementam o repositório | Aprovada |
 | D15 | Pranchas 01–21 aprovadas visualmente; importação 01–10 confirmada; 11–21 não confirmadas | Aprovada visualmente pelo solicitante |
 | D16 | Estrutura inicial na branch main de repositório vazio; diretórios de implementação apenas reservados; sem código ou infraestrutura | Decisão operacional para cumprir pedido de estruturação |
-| D17 | O repositório é público; não copiar PDF com fotos, screenshots com menores, evidências de autorização ou dados privados. Manter documentação de projeto e mockups sem pessoas identificáveis; revisar visibilidade antes de adicionar materiais sensíveis | Medida de segurança |
+| D17 | Repositório era público na estruturação inicial. Tornou-se privado em 28/11/2026, conforme verificação; restrições a segredos, fotos identificáveis de menores, dados privados e evidências de autorização continuam | Atualizada |
+| D18 | Priorizar menor custo recorrente possível, domínio próprio pago por um ano como presente do solicitante; não contratar serviços sem autorização | Diretriz aprovada |
+| D19 | Supabase mantém-se como banco; aproveitar Auth, Storage, Edge Functions e Postgres transacional; evitar servidor dedicado. Free em desenvolvimento; produção Free condicionada à avaliação de riscos e gates | Banco definido; distribuição de backend e plano de produção a validar |
+| D20 | Hospedagem comercial a definir: avaliar primeiro Cloudflare Free, Netlify Free alternativa, Vercel Pro se necessário. Vercel Hobby não admite uso comercial. Ver infraestrutura-e-custos.md | Proposta técnica, pendente de validação |
+| D21 | Em cada entrega, atualizar todos os documentos afetados e reconciliar referências antigas; histórico preservado pelo Git, instruções vigentes não contraditórias | Diretriz aprovada |
 
 ## Próximos registros
 Acrescentar data, contexto, alternativas, decisão, responsável, consequência e evidência. Não modificar silenciosamente requisitos ou aprovações.

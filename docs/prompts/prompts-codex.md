@@ -9,10 +9,10 @@ Status: planejamento; prompts de implementação não autorizados nem executados
 - Layout fluido mobile-first e testes 320/390/768/1024/1440+; sem copiar posições absolutas. Componentes reutilizáveis, tokens semânticos, acessibilidade e motion reduzido.
 - Regras de negócio, privacidade, segurança e integrações específicas.
 - Estados, erros e validação; testes automatizados e manuais pertinentes.
-- Saída: resumo, arquivos modificados, testes de fato executados, pendências; atualizar controle e decisões.
+- Saída: resumo, arquivos modificados, testes de fato executados, pendências; atualizar controle, decisões e todos os documentos afetados, substituindo referências desatualizadas e verificando consistência.
 
 ## Ordem proposta para futuras tarefas (não executar agora)
-1. Fundação e arquitetura do repositório; confirmar versões e ambientes.
+1. Fundação e arquitetura do repositório; confirmar versões e ambientes, avaliar hospedagem comercial gratuita e limites do Supabase conforme [infraestrutura e custos](../arquitetura/infraestrutura-e-custos.md). Não provisionar recursos pagos sem autorização.
 2. Design system em código e shell público/admin.
 3. Site público e catálogo/galeria/agenda/orçamento (inicialmente dados de teste explícitos).
 4. Banco, auth/MFA, RLS, dados e serviços privados.

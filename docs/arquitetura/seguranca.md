@@ -1,6 +1,6 @@
 # Segurança, privacidade e riscos
 
-> Extratos do [documento mestre v1.0](../planejamento/documento-mestre.md), preservados para consulta temática. O documento mestre e as decisões posteriores são as referências normativas; hipóteses e pendências não são regras comerciais aprovadas. Repositório público: não versionar fotos de menores, dados de clientes, segredos, documentos de autorização ou backups. O texto de privacidade exige revisão antes de publicação.
+> Extratos do [documento mestre vigente](../planejamento/documento-mestre.md), preservados para consulta temática. O documento mestre e as decisões posteriores são as referências normativas; hipóteses e pendências não são regras comerciais aprovadas. Repositório privado (confirmado em 28/11/2026): não versionar fotos de menores, dados de clientes, segredos, documentos de autorização ou backups. O texto de privacidade exige revisão antes de publicação.
 
 ## 23. Riscos, segurança, privacidade e mitigação
 
@@ -57,3 +57,5 @@ Classificação: **B** bloqueia publicação funcional/comercial relacionada; **
 | O | Necessidade de segundo admin, calendário externo, vídeos, relatórios e campanhas? | V2 |
 
 **Workshop recomendado:** primeiro validar catálogo, condições de segurança e operação de agenda; depois direitos de imagens e conteúdo; em seguida revisar wireframes, conceito artístico e custos. Registrar resposta, data, responsável e decisão. Não publicar conteúdo pendente como fato. Se faltar autorização de fotos, usar ilustrações e materiais sem identificação; se faltar política de agenda, mostrar consulta.
+
+No plano gratuito do Supabase, backups automáticos não estão incluídos. Validar cópias externas criptografadas do banco e mídia e restauração antes do lançamento; ver [infraestrutura e custos](infraestrutura-e-custos.md). Não reduzir MFA/RLS/autorização para economizar.

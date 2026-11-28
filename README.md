@@ -22,7 +22,11 @@ Site público com catálogo, comparação, galeria, agenda indicativa e solicita
 
 ## Segurança
 
-Este repositório é público. Não inclua segredos, dados de clientes, fotografias identificáveis de menores, evidências de autorização, backups ou informações operacionais privadas. Consulte as pendências do documento mestre antes de publicar o site.
+Este repositório está privado (confirmado em 28/11/2026). Mesmo assim, não inclua segredos, dados de clientes, fotografias identificáveis de menores, evidências de autorização, backups ou informações operacionais privadas. Consulte as pendências do documento mestre antes de publicar o site.
+
+## Diretriz de custo e documentação
+
+Priorizar serviços gratuitos compatíveis com uso comercial; Supabase para banco e serviços gerenciados, domínio pago por um ano, hospedagem comercial a validar. Ver [infraestrutura e custos](docs/arquitetura/infraestrutura-e-custos.md). Atualizar documentos afetados em cada entrega; não deixar instruções vigentes contraditórias.
 
 ## Próxima etapa
 

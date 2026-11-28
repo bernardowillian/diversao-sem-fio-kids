@@ -1,7 +1,9 @@
 # DIVERSÃO SEM FIO KIDS
 ## Documento mestre de produto, experiência, design e tecnologia
 
-**Versão 1.0 — 27/11/2026 | Planejamento para validação | Português brasileiro**
+**Versão 1.1 — 28/11/2026 | Planejamento para validação | Português brasileiro**
+
+Atualização v1.1: prioridade de baixo custo, arquitetura de hospedagem a validar e estratégia de backup; Figma como referência visual conforme decisões D11–D15. Ver registro de decisões.
 
 **Escopo:** site institucional e vitrine digital, agenda consultiva, captação de orçamentos e painel de gestão. Este documento não contém implementação, SQL ou layout definitivo. É uma proposta de trabalho para orientar o design, o desenvolvimento e a aprovação pela proprietária.
 
@@ -614,17 +616,17 @@ Raios 8 (inputs), 12 (botões), 16/24 (cards), 32 (containers), pill só chips. 
 |---|---|---|
 | Frontend | React SPA; Next.js; Astro | Next.js + React + TypeScript: páginas públicas pré-renderizadas e admin interativo numa base; SPA pura exige atenção extra a SEO, Astro é ótima alternativa para vitrine quase estática, mas agenda/painel favorecem integração Next |
 | Estilos | Tailwind; CSS Modules; biblioteca visual completa | Tailwind + tokens CSS + componentes próprios/acessíveis; CSS Modules também válido. Evitar template visual infantil pronto |
-| Backend | Next Route Handlers/server; API separada Node/Nest; Supabase Edge | Camada servidor Next para validação e leads + Postgres transacional para conflitos. Sem microserviços; Edge somente necessidade isolada |
+| Backend | Next Route Handlers/server; API separada Node/Nest; Supabase Edge | Camada servidor Next e/ou Supabase Edge Functions para validação e leads; Postgres transacional para conflitos. Sem servidor dedicado ou microserviços; definir responsabilidades sem duplicação |
 | Dados | PostgreSQL; Firebase/Firestore; SQLite | PostgreSQL relacional (Supabase) por atividades N:N, eventos intervalares, integridade e RLS. Firestore exigiria denormalização/conflitos mais complexos; SQLite local não é ideal para múltiplos acessos em serverless |
 | Auth | Supabase Auth; Auth.js + provedor; solução própria | Supabase Auth, convite administrativo, MFA e recuperação, sem autenticação própria |
 | Mídia | Supabase Storage; S3/R2; Cloudinary | Storage com buckets privados, versões web otimizadas e acesso controlado; Cloudinary/R2 podem ser avaliados se volumes justificarem; vídeos V2 com serviço de streaming ou arquivos curtos otimizados |
 | CMS | WordPress/Strapi/Sanity/Directus; admin próprio | Admin próprio mínimo sobre o mesmo banco, porque agenda, leads e aprovação de mídias são fluxos específicos. CMS headless acelera edição editorial, mas adiciona conta, custo e integração; WordPress pode ser opção de vitrine simplificada sem agenda customizada |
 | Animações | CSS/SVG, Motion, GSAP, Lottie | CSS/SVG primeiro, Motion pontual; GSAP para coreografias complexas e Lottie apenas se aprovado, não acumular bibliotecas |
-| Hospedagem/CDN | Vercel Pro, Cloudflare/Workers, VPS | Vercel Pro + CDN gerenciada para Next; Cloudflare pode reduzir custo com avaliação de compatibilidade; VPS exige updates, segurança e backups operacionais |
+| Hospedagem/CDN | Cloudflare Workers/Static Assets, Netlify Free, Vercel Pro | Avaliar opções gratuitas adequadas ao uso comercial primeiro; Vercel Pro como alternativa paga. Validar compatibilidade Next.js, cotas e termos. Vercel Hobby não permite uso comercial; VPS não prevista |
 | Observabilidade | Logs provedor, Sentry, uptime externo | Logs estruturados sem PII, alerta de falha de envio e uptime; Sentry opcional com scrubbing; painel de custos |
 | Analytics | Agregado próprio, Plausible/Matomo, GA4 | Preferir métricas agregadas minimizadas, sem identificadores de criança, sem pixel publicitário inicial; validar base legal e cookies antes de ativar terceiros |
 
-**Stack principal [R]:** Next.js (App Router), React, TypeScript, Tailwind CSS + tokens CSS, biblioteca acessível de primitives quando útil, CSS/SVG + Motion seletivo, Supabase (PostgreSQL/Auth/Storage), Vercel Pro, GitHub com CI e ambientes dev/preview/produção. Definir versões suportadas na implementação após consultar documentação/changelogs oficiais; não fixar versão imaginada. Um repositório modular, sem microserviços. Nada será implementado nesta etapa.
+**Stack principal [R]:** Next.js (App Router), React, TypeScript, Tailwind CSS + tokens CSS, biblioteca acessível de primitives quando útil, CSS/SVG + Motion seletivo, Supabase (PostgreSQL/Auth/Storage/Edge Functions), GitHub com CI e ambientes dev/preview/produção; provedor de hospedagem comercial a validar, priorizando menor custo. Definir versões suportadas na implementação após consultar documentação/changelogs oficiais; não fixar versão imaginada. Um repositório modular, sem microserviços. Nada será implementado nesta etapa.
 
 ### 18.2 Fluxo de arquitetura
 
@@ -652,7 +654,7 @@ Páginas estáveis pré-renderizadas/ISR conforme política de cache; agenda e l
 
 **SEO e qualidade:** sitemap XML só publicado, metadados e OG para cada pacote sem preço oculto, LocalBusiness/Service quando dados reais permitirem, sem avaliações fabricadas, canonical, 301 em slugs renomeados, Search Console e robots (admin noindex não substitui segurança). Imagens com width/height, prioridade apenas hero, lazy abaixo da dobra. Testar mobile em rede limitada, Lighthouse e métricas reais. Monitorar erros de formulário, conflito, publicação, cache e recuperação. Eventos analytics `view_package`, `compare_start`, `date_select`, `quote_submit_success`, `whatsapp_click` com identificadores de catálogo e estado genérico, nunca nome, telefone, observação, dia de festa identificável ou payload inteiro.
 
-**Operação:** ambientes isolados, sem replicar PII real para preview; variáveis e segredos gerenciados, acesso por proprietário, contas de infraestrutura em nome da empresa, MFA, migrações versionadas, revisão/CI, política de atualização de dependências. Backups diários do banco conforme plano, cópias de arquivos separadas (backup de banco não cobre objetos), criptografia e teste de recuperação. Definir retenção e destino com proprietária; excluir dados também de cópias ao expirar o ciclo, respeitando obrigações. Monitorar gastos e alertas. Rever custo antes de acrescentar vídeo/ambiente pago adicional.
+**Operação:** ambientes isolados, sem replicar PII real para preview; variáveis e segredos gerenciados, acesso por proprietário, contas de infraestrutura em nome da empresa, MFA, migrações versionadas, revisão/CI, política de atualização de dependências. Backups diários do banco conforme plano; no Free, exportações seguras externas programadas e verificadas. Cópias de arquivos separadas (backup de banco não cobre objetos), criptografia e teste de recuperação. Definir retenção e destino com proprietária; excluir dados também de cópias ao expirar o ciclo, respeitando obrigações. Monitorar gastos e alertas. Rever custo antes de acrescentar vídeo/ambiente pago adicional.
 
 ## 19. Modelagem inicial do banco de dados (conceitual, sem SQL)
 
@@ -749,18 +751,17 @@ Com 25–30h produtivas/semana de uma pessoa, ordem de grandeza de 15–31 seman
 
 ### 22.2 Infraestrutura recorrente
 
-Valores oficiais consultados em 27/11/2026: Vercel Pro anunciado a US$20/mês; Supabase Pro a partir de US$25/mês. Vercel Hobby não deve ser assumido como hospedagem comercial adequada; verificar termos. Supabase Free tem pausa por inatividade e limites; usar em protótipo/dev, não contar com ele para operação crítica. Supabase Pro informa backup diário do banco por 7 dias; arquivos precisam de estratégia separada. Planos, impostos, câmbio, consumo e assentos podem variar.
+**Diretriz vigente (28/11/2026):** custo recorrente mínimo, domínio próprio pago por um ano pelo solicitante e serviços gratuitos quando adequados ao uso comercial e aos requisitos de qualidade. Supabase mantém-se como escolha de banco/Auth/Storage; Edge Functions e PostgreSQL podem concentrar lógica de backend sem servidor dedicado. Hospedagem final pendente de avaliação: Cloudflare Workers/Static Assets primeiro, Netlify Free como alternativa e Vercel Pro se necessário. Vercel Hobby é restrita a uso pessoal não comercial. Supabase Free é adequado para desenvolvimento e candidato para produção inicial apenas após avaliação de pausa, quotas, backups externos, restauração e risco operacional.
 
-| Componente | Cenário recomendado | Premissa mensal/anual |
-|---|---|---|
-| Vercel Pro | 1 projeto comercial, base | US$20/mês, revisar assentos/uso excedente |
-| Supabase Pro | 1 projeto produção, base | US$25/mês, adicionais por compute/ambiente/uso |
-| Domínio | Registro em nome da empresa | R$ 40–100/ano como provisão, cotar registrador/TLD |
-| E-mail transacional, monitoramento, analytics | Básico com quotas ou plano econômico | R$ 0–100/mês estimados, sem compromisso com fornecedor |
-| Backup de arquivos/armazenamento extra | Pequeno acervo otimizado | R$ 0–80/mês estimados, testar volume e egress |
-| Manutenção | 4–8h/mês inicialmente | Negociar; com taxa hipotética acima, R$ 320–1.200/mês, sem novos recursos |
+| Cenário | Base mensal USD, sem extras |
+|---|---:|
+| Desenvolvimento local/Free | US$ 0 |
+| Hospedagem comercial gratuita compatível + Supabase Free, condicionada aos gates | US$ 0 |
+| Hospedagem gratuita + Supabase Pro | US$ 25 |
+| Vercel Pro + Supabase Free, condicionada aos gates | US$ 20 |
+| Vercel Pro + Supabase Pro | US$ 45 |
 
-**Base de plataformas:** US$45/mês, excluindo extras. Para planejamento e não como cotação cambial, câmbio hipotético R$ 6/US$ → R$270/mês; somando domínio rateado, monitoramento/e-mail e backup, provisão aproximadamente R$275–460/mês antes de impostos e manutenção. Reservar R$300–550/mês como envelope operacional inicial [H], revisar com uso real. Vídeos podem elevar banda/armazenamento; segundo ambiente pago, mais assentos, imagens transformadas e incidentes alteram custos. Alternativa mais econômica: site estático comercial em hospedagem de baixo custo + CMS simples e WhatsApp, mas exigiria adiar agenda transacional e gestão integrada. Não escolher fornecedor antes de aprovar custo, titularidade, região e contratos de dados.
+Domínio, impostos, câmbio, e-mail, backups, consumo e assentos não incluídos. Não há compromisso de custo zero em produção. Validar cotas, termos, titularidade, compatibilidade, recuperação e segurança antes de lançar. Ver [infraestrutura e custos](../arquitetura/infraestrutura-e-custos.md) para limites, fontes oficiais e gatilhos de upgrade. Nenhum serviço contratado.
 
 ## 23. Riscos, segurança, privacidade e mitigação
 
@@ -889,4 +890,4 @@ Referências públicas consultadas em 27/11/2026 (para critérios técnicos e le
 
 ## Anexo B — Registro de decisões propostas
 
-D01: vitrine, não e-commerce. D02: mobile-first e WhatsApp com formulário opcional. D03: agenda indicativa e confirmação humana. D04: scrapbook com disciplina de grid. D05: logo preservado, ação coral escuro acessível. D06: conteúdo publicado só após aprovação; preço oculto default. D07: painel próprio mínimo, Next/Supabase/Vercel. D08: sem feed automático, vídeo e mascote no MVP. D09: mídia de menores com política específica e retirada; sem analytics invasivo. D10: catálogo explícito, não cumulativo. Todas sujeitas à validação; nenhuma alteração foi realizada no Figma nem em serviços de infraestrutura. Este é o documento de referência para o design e não substitui validação comercial, jurídica ou técnica durante o desenvolvimento.
+D01: vitrine, não e-commerce. D02: mobile-first e WhatsApp com formulário opcional. D03: agenda indicativa e confirmação humana. D04: scrapbook com disciplina de grid. D05: logo preservado, ação coral escuro acessível. D06: conteúdo publicado só após aprovação; preço oculto default. D07: painel próprio mínimo, Next/Supabase; hospedagem comercial a validar conforme diretriz de menor custo (D18–D20). D08: sem feed automático, vídeo e mascote no MVP. D09: mídia de menores com política específica e retirada; sem analytics invasivo. D10: catálogo explícito, não cumulativo. Todas sujeitas à validação; nenhuma alteração foi realizada no Figma nem em serviços de infraestrutura. Este é o documento de referência para o design e não substitui validação comercial, jurídica ou técnica durante o desenvolvimento.
