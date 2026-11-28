@@ -10,7 +10,7 @@ Atualizado em 28/11/2026. Referência: [documento mestre](../planejamento/docume
 | Estrutura documental | Repositório, fontes, 42 HTMLs, AGENTS | Estrutura inicial |
 | Admin complementar | HTMLs 22–35 | Aprovado e versionado; importação não confirmada |
 | Mobile prioritário | HTMLs 36–42 | Aprovado e versionado; importação não confirmada |
-| Handoff | Inventário final, pendências e plano de prompts | Design inicial concluído; engenharia de prompts é próxima etapa |
+| Handoff | Inventário final, pendências e plano de prompts | Design inicial concluído; primeiro prompt [C01-T01](../prompts/ciclo-01-fundacao.md) preparado, execução pendente |
 | Implementação autorizada | Fundação, frontend público, dados/auth, leads, agenda, gestão, integrações | Pendente; validar hospedagem comercial gratuita, quotas, backups e recuperação antes da produção |
 | QA e publicação | Testes, conteúdo aprovado, backups, segurança, treinamento e deploy | Pendente |
 

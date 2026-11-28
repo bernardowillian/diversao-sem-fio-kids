@@ -28,7 +28,7 @@ Repositório privado confirmado. Diretriz de custo mínimo registrada; Supabase 
 Sete referências mobile aprovadas pelo solicitante; preservadas no GitHub. Renderização e verificação de overflow em 390/320 px registradas na entrega visual anterior; nenhuma importação Figma adicional confirmada, nenhum teste funcional executado. Referências são evolutivas e não equivalem a aprovação comercial ou aplicação funcional.
 
 ## Próxima tarefa
-Planejar ciclos de desenvolvimento, prompts específicos para Codex e critérios de aceite; consultar [handoff](../design/handoff-desenvolvimento.md). Não iniciar implementação sem autorização explícita.
+C01-T01 — [Fundação técnica e configuração local](../prompts/ciclo-01-fundacao.md): prompt preparado em 28/11/2026; execução e aceite pendentes. O solicitante encaminhará a tarefa ao Codex. Nenhum código ou infraestrutura foi criado. Revisar evidências antes de avançar para design system em código; consultar [handoff](../design/handoff-desenvolvimento.md).
 
 ## Modelo para registrar cada entrega
 - Data / escopo / RF-RNF-RB-AC relacionados:
