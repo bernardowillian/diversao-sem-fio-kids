@@ -30,3 +30,11 @@ Data: 28/11/2026. 42 pranchas estáticas aprovadas visualmente pelo solicitante 
 9. Hospedagem e publicação: avaliar custos, termos, compatibilidade, backups, domínio e go/no-go.
 
 Dividir em tarefas pequenas com requisitos, dependências e critérios de aceitação. Autorização para produzir o design não é autorização para provisionar serviços ou iniciar código. Nenhum ciclo de implementação iniciado.
+
+## Fluxo obrigatório de Pull Requests (D27)
+
+- Codex implementa exclusivamente a tarefa autorizada em branch própria, a partir da main atualizada, preservando alterações locais existentes. Usar uma branch por tarefa (ex.: feat/c01-t01-fundacao); se já existir trabalho da tarefa, reutilizar a branch e o PR, sem duplicar ou descartar mudanças.
+- Nunca fazer push direto de implementação para main, merge, auto-merge, force push, deploy ou contratação. Codex deve commitar, publicar a branch e abrir PR com base main, usando a autenticação disponível; se bloqueado, reportar erro e passos para concluir manualmente, sem pedir segredos na conversa.
+- PR deve conter ID da tarefa, escopo, arquivos/decisões, resultados reais de testes, critérios atendidos ou pendentes, riscos, passos de homologação local e link. Atualizar documentação afetada no mesmo PR. Não declarar homologação ou merge antes dos fatos.
+- Solicitante encaminha relatório e link do PR ao ChatGPT. ChatGPT revisa diff real, checagens, escopo, segurança, documentação e pendências. Correções retornam ao Codex no mesmo PR. Solicitante testa e homologa. Somente após autorização explícita do solicitante, ChatGPT pode verificar novamente estado, SHA revisado, checagens e conflitos e executar merge se apto; não contornar proteção ou ignorar bloqueios. Se o PR mudou após revisão/homologação, reavaliar alterações antes do merge.
+- Próxima tarefa só após merge verificado e controle atualizado. Modelo e esforço recomendados informados por tarefa: Sol Médio por padrão, Luna/Baixo para tarefas simples quando disponível; aumentar esforço ou usar Astra apenas quando complexidade justificar. Sem economizar à custa de testes e segurança.

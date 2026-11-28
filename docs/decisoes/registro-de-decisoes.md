@@ -20,8 +20,9 @@ Data de referência: 28/11/2026. Histórico inicial. O documento mestre é versi
 | D23 | Referências visuais podem evoluir na implementação; atualizar documentação, registrar mudança e validar impacto sem sobrescrever originais silenciosamente | Aprovada |
 | D24 | Definir hospedagem do frontend na etapa final, após implementação local e antes de publicar; manter portabilidade | Aprovada |
 | D25 | Pranchas administrativas 22–35 aprovadas e versionadas, importação Figma não confirmada | Aprovada visualmente |
-
 | D26 | Pranchas mobile 36–42 aprovadas em 28/11/2026 e versionadas. Design inicial 42/42 aprovado pelo solicitante; importação Figma 01–10 confirmada, demais não confirmadas. Referências evolutivas; validação comercial e testes reais pendentes | Aprovada visualmente |
+
+| D27 | Implementação exclusivamente via branch e Pull Request por tarefa; Codex implementa/testa/documenta e abre PR, ChatGPT revisa, solicitante homologa e autoriza explicitamente, ChatGPT verifica e realiza merge. Correções no mesmo PR; não avançar com bloqueios. Modelo/esforço recomendados por tarefa para equilibrar custo e qualidade | Aprovada |
 
 ## Próximos registros
 Acrescentar data, contexto, alternativas, decisão, responsável, consequência e evidência. Não modificar silenciosamente requisitos ou aprovações.

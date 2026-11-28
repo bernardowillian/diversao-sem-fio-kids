@@ -28,7 +28,7 @@ Repositório privado confirmado. Diretriz de custo mínimo registrada; Supabase 
 Sete referências mobile aprovadas pelo solicitante; preservadas no GitHub. Renderização e verificação de overflow em 390/320 px registradas na entrega visual anterior; nenhuma importação Figma adicional confirmada, nenhum teste funcional executado. Referências são evolutivas e não equivalem a aprovação comercial ou aplicação funcional.
 
 ## Próxima tarefa
-C01-T01 — [Fundação técnica e configuração local](../prompts/ciclo-01-fundacao.md): prompt preparado em 28/11/2026; execução e aceite pendentes. O solicitante encaminhará a tarefa ao Codex. Nenhum código ou infraestrutura foi criado. Revisar evidências antes de avançar para design system em código; consultar [handoff](../design/handoff-desenvolvimento.md).
+C01-T01 — [Fundação técnica e configuração local](../prompts/ciclo-01-fundacao.md): prompt encaminhado ao Codex em 28/11/2026, com GPT-6.2 Sol Médio recomendado. Execução ainda não verificada; PR, revisão técnica, homologação e merge pendentes. Nenhum código ou infraestrutura foi confirmado na main. Revisar evidências antes de avançar para design system em código; consultar [handoff](../design/handoff-desenvolvimento.md).
 
 ## Modelo para registrar cada entrega
 - Data / escopo / RF-RNF-RB-AC relacionados:
@@ -36,3 +36,5 @@ C01-T01 — [Fundação técnica e configuração local](../prompts/ciclo-01-fun
 - Resultado e evidências:
 - Testes realmente executados:
 - Pendências, riscos, próxima ação:
+
+Fluxo D27: Codex cria PR, ChatGPT revisa, solicitante homologa e autoriza merge, ChatGPT verifica e integra. Nenhuma etapa deve ser registrada como homologada antes da confirmação real.

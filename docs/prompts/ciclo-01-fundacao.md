@@ -1,6 +1,6 @@
 # C01-T01 — Fundação técnica e configuração local
 
-Status: prompt preparado em 28/11/2026; execução e aceite pendentes. Executar somente quando o solicitante encaminhar esta tarefa ao Codex. Escopo autorizado por esta tarefa: fundação local, sem funcionalidades de negócio ou infraestrutura remota.
+Status: prompt encaminhado pelo solicitante ao Codex em 28/11/2026; implementação, revisão e homologação ainda não verificadas. Modelo recomendado: GPT-6.2 Sol, raciocínio Médio. Executar somente quando o solicitante encaminhar esta tarefa ao Codex. Escopo autorizado por esta tarefa: fundação local, sem funcionalidades de negócio ou infraestrutura remota.
 
 ## Prompt para Codex
 
@@ -12,7 +12,11 @@ Leia integralmente AGENTS.md, docs/design/handoff-desenvolvimento.md, docs/arqui
 
 Inspecione git status, árvore, branch, histórico recente, ferramentas e versões locais antes de editar. A base documental original contém src/README.md, supabase/README.md, tests/README.md e nenhum package.json; se o estado atual divergir, preserve trabalho existente e ajuste o plano sem sobrescrever. Apresente plano breve e prossiga dentro do escopo. Se houver conflito de escopo ou requisito que não possa ser resolvido pelas fontes vigentes, registre-o e não invente decisões.
 
-### 2. Implementação
+### 2. Branch e Pull Request obrigatórios
+
+Trabalhe em feat/c01-t01-fundacao (ou reutilize a branch já criada para esta tarefa). Sincronize main e preserve mudanças locais; se já houver trabalho em main, preserve-o em branch própria sem descartar mudanças ou reescrever histórico. Nunca faça push direto para main. Ao terminar, commite, publique a branch e abra PR para main com título `C01-T01 — Fundação técnica e configuração local`. Inclua escopo, versões, testes reais, F01–F05, riscos, pendências e passos de homologação. Se autenticação ou permissão impedir publicação/PR, informe o erro e passos manuais; não solicite segredos. Não faça merge, auto-merge, force push ou deploy. O ChatGPT revisará o PR; o solicitante homologará e autorizará explicitamente o merge. Correções ficam no mesmo PR.
+
+### 3. Implementação
 
 - Criar a aplicação na raiz existente com Next.js App Router, React, TypeScript estrito e Tailwind CSS (integração compatível com a versão escolhida), usando src/app. Não criar repositório ou projeto aninhado; não substituir README, AGENTS, docs ou os 42 HTMLs. Se usar scaffolding, gerar em diretório temporário e integrar seletivamente.
 - Verificar versões estáveis, suportadas e mutuamente compatíveis na documentação oficial e no ambiente disponível (Node LTS, Next, React, TS, Tailwind). Não presumir versões. Preferir npm se ainda não houver gerenciador definido; fixar versão/intervalos de runtime compatíveis, registrar versões efetivamente usadas e manter um único lockfile versionado. Não instalar pacotes desnecessários.
@@ -21,20 +25,21 @@ Inspecione git status, árvore, branch, histórico recente, ferramentas e versõ
 - Manter .gitignore abrangente, excluir .env reais, artefatos de build e logs; .env.example somente nomes/comentários de variáveis quando realmente necessárias. Nenhum token ou segredo. Não instalar SDKs de Supabase sem necessidade da tarefa, criar projetos Supabase, migrações, contas, serviços pagos ou configuração de deploy. Preparar arquitetura portátil; hospedagem comercial será decidida ao final.
 - Documentar setup local (pré-requisitos, instalação limpa, comandos, portas, diagnóstico básico) no README sem apagar o conteúdo de produto; atualizar src/README.md e tests/README.md se o conteúdo reservado ficar desatualizado. Atualizar arquitetura técnica, controle, registro de decisões e demais documentos afetados com decisões reais, não suposições. Registrar alterações de versões e alternativas justificadas. Preservar referências estáticas.
 
-### 3. Diretrizes permanentes
+### 4. Diretrizes permanentes
 
 RNF01–04, RNF07–08, RNF11–13 aplicam-se à fundação na medida do escopo; AC17, AC19, AC20 e AC21 apenas parcialmente, sem declarar aceite funcional completo. Futuras tarefas implementarão WhatsApp prioritário (D22), formulário alternativo, agenda indicativa, confirmação humana, autorização de mídia e administração protegida. Sem checkout ou chat interno. Mobile-first (320, 390, 768, 1024, 1440+), WCAG 2.2 AA como alvo, sem copiar posições absolutas das pranchas. Dados de teste explicitamente fictícios. Nenhuma publicação comercial nesta tarefa.
 
-### 4. Critérios de aceite específicos C01-T01
+### 5. Critérios de aceite específicos C01-T01
 
 - F01: instalação reproduzível via lockfile (npm ci se npm adotado), dependências justificadas, versões registradas e documentação de setup correta.
 - F02: lint, typecheck, testes e build executados e aprovados; servidor local inicia e / responde com a página temporária sem erros de console relevantes. Executar smoke test HTTP e, se navegador disponível, verificar 320/390/768/1024/1440px sem overflow; se indisponível, declarar pendência, não simular evidência.
 - F03: CI configurada para checagens; se não puder executar remotamente, indicar que apenas checagens locais foram executadas. Sem deploy.
 - F04: diff não altera nenhum dos 42 HTMLs aprovados, não inclui credenciais, dados pessoais, serviços remotos ou funcionalidades fora do escopo. Verificar git diff, arquivos novos e ignorados.
 - F05: README, documentação técnica e controle refletem o que realmente foi implementado, decisões e pendências. Não marcar ciclos futuros como concluídos.
+- F06: branch de tarefa publicada e PR aberto para main com evidências e link; sem merge. Se publicação bloqueada, registrar impedimento; critério permanece pendente.
 
 Se não for possível executar algum comando por restrição de ambiente, explicitar comando, erro real, impacto e passos para reprodução; não afirmar sucesso. Corrigir falhas dentro do escopo. Não avançar para C02 nem criar outra tarefa automaticamente.
 
-### 5. Entrega ao solicitante
+### 6. Entrega ao solicitante
 
-Informe resumo, estrutura criada, versões, arquivos modificados, comandos para rodar localmente, resultados reais de cada verificação (aprovada/falhou/não executada), pendências e riscos. Mostre como verificar a página no navegador. Atualize controle e decisões na mesma alteração. Entregue diff para revisão em branch de trabalho/PR se ambiente permitir; não fazer merge em main, deploy ou contratação por conta própria. Aguarde validação do solicitante antes do próximo ciclo.
+Informe resumo, estrutura criada, versões, arquivos modificados, comandos para rodar localmente, resultados reais de cada verificação (aprovada/falhou/não executada), pendências e riscos. Mostre como verificar a página no navegador. Atualize controle e decisões na mesma alteração. Entregue link do PR, branch, SHA do último commit e status das checagens. O controle deve indicar implementação proposta e revisão/homologação/merge pendentes, não tarefa homologada. Não fazer merge em main, deploy ou contratação por conta própria. Aguarde validação do solicitante antes do próximo ciclo.
