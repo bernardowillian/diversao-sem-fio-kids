@@ -38,7 +38,6 @@ Dividir em tarefas menores e revisar dependências após design final. Não usar
 | ID | Tarefa | Estado |
 |---|---|---|
 | C01-T01 | [Fundação técnica e configuração local](ciclo-01-fundacao.md) | Concluída; homologada e integrada |
-
 | C02-T01 | [Fundamentos visuais do Design System](c02-t01-design-foundations.md) | Preparado; execução pendente |
 
 ## Divisão do C02 (proposta)
