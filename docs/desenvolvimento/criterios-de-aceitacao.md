@@ -3,11 +3,11 @@
 > Diretriz vigente (D22): WhatsApp é o canal principal de contato, orçamento e negociação. CTAs de orçamento levam diretamente à conversa com mensagem contextualizada e editável, sem exigir cadastro, formulário ou gravação de lead; não enviar mensagens automaticamente. Formulário registrado permanece alternativa opcional para quem preferir retorno da equipe, com WhatsApp destacado antes e depois. O painel organiza leads de formulário e permite registro manual de contatos recebidos pelo WhatsApp, notas/status e conversão manual em evento; não é chat, CRM complexo, checkout nem negociação dentro do site. Clique no WhatsApp não prova envio ou contratação. Não incluir PII de crianças, telefone do responsável ou observações privadas em URLs/analytics. O número da empresa precisa ser validado. Disponibilidade é indicativa; confirmação humana.
 
 
-> Extratos do [documento mestre vigente](../planejamento/documento-mestre.md), preservados para consulta temática. O documento mestre e as decisões posteriores são as referências normativas; hipóteses e pendências não são regras comerciais aprovadas. O checklist original inclui montagem nativa no Figma e protótipo completo; a decisão posterior simplifica apenas essas exigências de design. Nenhum AC foi executado no sistema. Os critérios funcionais, de responsividade, acessibilidade, segurança e lançamento permanecem.
+> Extratos do [documento mestre vigente](../planejamento/documento-mestre.md), preservados para consulta temática. O documento mestre e as decisões posteriores são as referências normativas; hipóteses e pendências não são regras comerciais aprovadas. O checklist original inclui montagem nativa no Figma e protótipo completo; a decisão posterior simplifica apenas essas exigências de design. Os critérios funcionais, de responsividade, acessibilidade, segurança e lançamento permanecem.
 
 ## 25. Critérios de aceitação (MVP)
 
-Testes de aceite devem ser reproduzíveis; evidências com dados fictícios e sem fotos reais de menores em ambiente de teste. Nenhum requisito abaixo é considerado executado nesta fase.
+Testes de aceite devem ser reproduzíveis; evidências com dados fictícios e sem fotos reais de menores em ambiente de teste. A C01-T01 usa os [critérios F01–F06](../prompts/ciclo-01-fundacao.md#5-critérios-de-aceite-específicos-c01-t01). AC17, AC19, AC20 e AC21 orientam parcialmente as checagens de base. Os aceites do MVP permanecem pendentes. As [evidências locais](controle-de-desenvolvimento.md) cobrem somente a fundação.
 
 | ID / requisitos | Dado / quando | Então |
 |---|---|---|

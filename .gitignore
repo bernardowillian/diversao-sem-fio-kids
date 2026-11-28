@@ -6,6 +6,7 @@ dist/
 coverage/
 .vercel/
 *.tsbuildinfo
+/next-env.d.ts
 
 # Segredos e configurações locais
 .env
@@ -25,5 +26,6 @@ backups/
 
 # Logs e sistema
 *.log
+.eslintcache
 .DS_Store
 Thumbs.db

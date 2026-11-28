@@ -1,6 +1,6 @@
 # Controle de desenvolvimento
 
-Atualizado: 28/11/2026. Design inicial aprovado e versionado; **não há site implementado**.
+Atualizado em 28/11/2026. Design inicial aprovado e versionado. Fundação local C01-T01 com aceite preliminar para encaminhamento à revisão técnica. Homologação e merge pendentes.
 
 | Entrega | Estado | Evidência |
 |---|---|---|
@@ -11,24 +11,45 @@ Atualizado: 28/11/2026. Design inicial aprovado e versionado; **não há site im
 | Lote 03 | 14/14 aprovadas, importação não confirmada | HTMLs 22–35 versionados; aprovação na conversa |
 | Lote 04 | 7/7 aprovadas, importação não confirmada | HTMLs 36–42 versionados; aprovação na conversa |
 | Estrutura inicial | Criada nesta etapa | Repositório e arquivos versionados |
-| Frontend, backend, banco, integrações, testes, deploy | Não iniciados | Nenhuma aplicação criada |
+| Fundação local C01-T01 | Implementada localmente. Revisão técnica, homologação e merge pendentes | Rota temporária, lockfile, checagens e CI configurada |
+| Frontend de produto, backend, banco, integrações e deploy | Pendentes | Entregas de ciclos futuros |
 
 Design: 42/42 produzidas, aprovadas e versionadas (100%). Figma: 10/42 confirmadas. Aceitação comercial pela proprietária ainda pendente, conforme [documento mestre](../planejamento/documento-mestre.md) seção 24. Não confundir aprovação visual com liberação comercial ou testes funcionais.
 
-## Atualização de infraestrutura e documentação — 28/11/2026
+## Histórico de planejamento e design
+
+### Atualização de infraestrutura e documentação — 28/11/2026
 
 Repositório privado confirmado. Diretriz de custo mínimo registrada; Supabase como banco e backend gerenciado quando adequado. Domínio de um ano será presente do solicitante. Hospedagem comercial pendente de teste; Vercel Hobby não é adequada ao uso comercial. Documentação afetada deve ser reconciliada em cada entrega; ver [infraestrutura e custos](../arquitetura/infraestrutura-e-custos.md) e decisões D18–D21. Nenhuma infraestrutura provisionada, nenhum teste funcional executado.
 
-## Lote 03 e ajuste de produto
+### Lote 03 e ajuste de produto
 
 14 HTMLs originais aprovados e versionados; renderização e overflow conferidos na entrega visual anterior, importação não verificada. Diretriz vigente (D22): WhatsApp é o canal principal de contato, orçamento e negociação. CTAs de orçamento levam diretamente à conversa com mensagem contextualizada e editável, sem exigir cadastro, formulário ou gravação de lead; não enviar mensagens automaticamente. Formulário registrado permanece alternativa opcional para quem preferir retorno da equipe, com WhatsApp destacado antes e depois. O painel organiza leads de formulário e permite registro manual de contatos recebidos pelo WhatsApp, notas/status e conversão manual em evento; não é chat, CRM complexo, checkout nem negociação dentro do site. Clique no WhatsApp não prova envio ou contratação. Não incluir PII de crianças, telefone do responsável ou observações privadas em URLs/analytics. O número da empresa precisa ser validado. Disponibilidade é indicativa; confirmação humana. Hospedagem final do frontend adiada para etapa final; design é evolutivo. Nenhuma aplicação implementada.
 
-## Lote 04 e fechamento do design inicial — 28/11/2026
+### Lote 04 e fechamento do design inicial — 28/11/2026
 
 Sete referências mobile aprovadas pelo solicitante; preservadas no GitHub. Renderização e verificação de overflow em 390/320 px registradas na entrega visual anterior; nenhuma importação Figma adicional confirmada, nenhum teste funcional executado. Referências são evolutivas e não equivalem a aprovação comercial ou aplicação funcional.
 
-## Próxima tarefa
-C01-T01 — [Fundação técnica e configuração local](../prompts/ciclo-01-fundacao.md): prompt encaminhado ao Codex em 28/11/2026, com GPT-6.2 Sol Médio recomendado. Execução ainda não verificada; PR, revisão técnica, homologação e merge pendentes. Nenhum código ou infraestrutura foi confirmado na main. Revisar evidências antes de avançar para design system em código; consultar [handoff](../design/handoff-desenvolvimento.md).
+## C01-T01 — Fundação técnica e configuração local
+
+Entrega de 28/11/2026 na branch `codex/c01-t01-fundacao`, atualizada até `5cd6091` por fast-forward. A reaplicação do trabalho local exigiu conciliar cinco documentos: registro de decisões, controle, handoff e os dois arquivos de prompts. D27 preserva o fluxo de Pull Requests e D28 registra a fundação técnica. Escopo e critérios F01–F06 no [prompt da tarefa](../prompts/ciclo-01-fundacao.md). RNF01–04, RNF07–08 e RNF11–13 aplicados à base local, com cobertura parcial de AC17, AC19, AC20 e AC21. Nenhum RF, RB ou aceite funcional do MVP foi concluído.
+
+| Verificação | Resultado observado |
+|---|---|
+| F01 · `npm ci` | Passou com Node.js 24.15.0 e npm 12.2.3 no Windows. 196 pacotes instalados e 203 auditados pelo npm, com 0 vulnerabilidades conhecidas reportadas na execução. O lockfile tem integridade e origem do registro oficial nos 249 tarballs |
+| F02 · `npm run lint`, `npm run typecheck`, `npm run build` | Passaram. ESLint sem avisos, tipos gerados e checados em modo estrito, build webpack pré-renderizou `/` |
+| F02 · `npm start`, `npm run test` e smoke HTTP | Dois testes passaram contra o build local. `/` e `/favicon.ico` responderam HTTP 200. O smoke validou título, idioma, semântica, aviso temporário, diretiva de indexação, tipo e assinatura do ícone. Na entrega inicial, o servidor de desenvolvimento também respondeu HTTP 200 |
+| F02 · Chrome headless 158.0.8127.88 | Build revalidado em 320, 390, 768, 1024 e 1440 px sem rolagem horizontal nem erros de console. O favicon local corrigiu o HTTP 404 da entrega inicial. Na validação inicial também foram verificados os estilos Tailwind, a ausência de animação e o anel de foco de 3 px com offset de 2 px por emulação |
+| F03 · CI | Workflow de instalação, lint, tipos, build e smoke HTTP preparado com acesso de leitura e sem deploy. A sintaxe do bloco Bash foi verificada com `bash -n`. Consulte as checagens na [aba Actions](https://github.com/bernardowillian/diversao-sem-fio-kids/actions?query=branch%3Acodex%2Fc01-t01-fundacao) |
+| F04 · Escopo e diff | 42 HTMLs do design preservados. Revisados arquivos alterados, novos e ignorados, sem credenciais, dados pessoais adicionados ou configuração de serviço. `.next/`, `node_modules/`, `next-env.d.ts` e cache de tipos ficam fora do diff |
+| F05 · Documentação | Setup, testes, versões, decisões D27 e D28, inventário, roadmap e critérios reconciliados. Links locais e âncoras dos documentos alterados verificados |
+| F06 · Publicação e Pull Request | O [Pull Request da branch](https://github.com/bernardowillian/diversao-sem-fio-kids/pulls?q=is%3Apr+head%3Acodex%2Fc01-t01-fundacao) registra a publicação, os resultados e os passos de homologação. Revisão técnica, homologação e merge seguem D27 |
+
+Arquivos de código e configuração: `src/app/{layout.tsx,page.tsx,globals.css,favicon.ico}`, `tests/fundacao.test.mjs`, `package.json`, `package-lock.json`, `.node-version`, `.editorconfig`, `.gitignore`, `.env.example`, `eslint.config.mjs`, `next.config.mjs`, `postcss.config.mjs`, `tsconfig.json` e `.github/workflows/ci.yml`. Documentação revisada: README principal, de `src/` e de `tests/`, arquitetura técnica, infraestrutura e custos, decisões, controle, critérios, roadmap, handoff, inventário, documento mestre, requisitos e registro de prompts.
+
+Durante a validação, o Turbopack falhou ao conectar ao processo de PostCSS no Windows. Houve também uma tentativa encapsulada de webpack que saiu com erro genérico de compilação. A execução final de `npm run build` passou com webpack e acesso fora do sandbox. O smoke HTTP recebeu `EACCES` no sandbox para 127.0.0.1 e passou fora dele. O uso de Chrome headless cobre somente a página temporária. Instagram em aparelho real, auditoria completa WCAG e validação do MVP ficam para as telas e fluxos correspondentes.
+
+Revalidação do complemento: após encerrar o servidor de desenvolvimento que mantinha um binário em uso (`EPERM`), `npm ci`, lint, tipos, build, `npm run test`, smoke HTTP e `git diff --check` passaram. Pendências: revisão técnica, homologação pelo proprietário e autorização explícita para merge. Consulte o [setup local](../../README.md#desenvolvimento-local) para reproduzir os testes e a [arquitetura técnica](../arquitetura/arquitetura-tecnica.md#fundação-local-c01-t01) para versões e alternativas. A próxima tarefa depende de autorização explícita.
 
 ## Modelo para registrar cada entrega
 - Data / escopo / RF-RNF-RB-AC relacionados:

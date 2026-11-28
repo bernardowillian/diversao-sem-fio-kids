@@ -17,9 +17,9 @@ Data: 28/11/2026. 42 pranchas estáticas aprovadas visualmente pelo solicitante 
 - Supabase como banco e serviços gerenciados conforme arquitetura; desenvolvimento local primeiro, custo mínimo, portabilidade e definição da hospedagem comercial na etapa final. Nenhum serviço pago sem autorização.
 - Conteúdo real, número de WhatsApp, preços, políticas comerciais, logo, fotos autorizadas, regras de agenda e privacidade ainda precisam de validação antes de publicar. Não inventar informações; não incluir dados privados ou fotos identificáveis de menores no repositório.
 
-## Ciclos propostos para engenharia de prompts (não executados)
+## Sequência de implementação
 
-1. Fundação e configuração: inspecionar repo, confirmar versões suportadas, estrutura, ambiente local e ferramentas de qualidade.
+1. Fundação e configuração local C01-T01, implementada e aguardando aceite. Evidências no [controle de desenvolvimento](../desenvolvimento/controle-de-desenvolvimento.md).
 2. Design system em código: tokens, tipografia, componentes, shells, acessibilidade e motion.
 3. Vitrine pública: home, catálogo, detalhes, comparação, galeria, agenda indicativa, WhatsApp e formulário opcional; dados fictícios explícitos enquanto necessário.
 4. Banco e Supabase: modelo, migrações, dados, RLS, políticas e contratos.
@@ -29,7 +29,7 @@ Data: 28/11/2026. 42 pranchas estáticas aprovadas visualmente pelo solicitante 
 8. Testes, segurança, desempenho e validação comercial.
 9. Hospedagem e publicação: avaliar custos, termos, compatibilidade, backups, domínio e go/no-go.
 
-Dividir em tarefas pequenas com requisitos, dependências e critérios de aceitação. Autorização para produzir o design não é autorização para provisionar serviços ou iniciar código. Nenhum ciclo de implementação iniciado.
+Dividir em tarefas pequenas com requisitos, dependências e critérios de aceitação. Cada nova tarefa de implementação e cada provisionamento dependem de autorização.
 
 ## Fluxo obrigatório de Pull Requests (D27)
 

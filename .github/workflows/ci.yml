@@ -1,0 +1,40 @@
+name: Qualidade
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: Configurar npm
+        run: npm install --global npm@12.2.3
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Testar por HTTP
+        run: |
+          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 > next-start.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          if ! curl --fail --silent --retry 15 --retry-connrefused --retry-delay 1 --output /dev/null http://127.0.0.1:3000/; then
+            cat next-start.log
+            exit 1
+          fi
+          npm test

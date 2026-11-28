@@ -1,6 +1,6 @@
 # C01-T01 — Fundação técnica e configuração local
 
-Status: prompt encaminhado pelo solicitante ao Codex em 28/11/2026; implementação, revisão e homologação ainda não verificadas. Modelo recomendado: GPT-6.2 Sol, raciocínio Médio. Executar somente quando o solicitante encaminhar esta tarefa ao Codex. Escopo autorizado por esta tarefa: fundação local, sem funcionalidades de negócio ou infraestrutura remota.
+Status: implementação local com aceite preliminar para encaminhamento à revisão técnica. Revisão, homologação e merge pendentes. Modelo recomendado: GPT-6.2 Sol, raciocínio Médio. Consulte as [evidências](../desenvolvimento/controle-de-desenvolvimento.md).
 
 ## Prompt para Codex
 
@@ -14,7 +14,7 @@ Inspecione git status, árvore, branch, histórico recente, ferramentas e versõ
 
 ### 2. Branch e Pull Request obrigatórios
 
-Trabalhe em feat/c01-t01-fundacao (ou reutilize a branch já criada para esta tarefa). Sincronize main e preserve mudanças locais; se já houver trabalho em main, preserve-o em branch própria sem descartar mudanças ou reescrever histórico. Nunca faça push direto para main. Ao terminar, commite, publique a branch e abra PR para main com título `C01-T01 — Fundação técnica e configuração local`. Inclua escopo, versões, testes reais, F01–F05, riscos, pendências e passos de homologação. Se autenticação ou permissão impedir publicação/PR, informe o erro e passos manuais; não solicite segredos. Não faça merge, auto-merge, force push ou deploy. O ChatGPT revisará o PR; o solicitante homologará e autorizará explicitamente o merge. Correções ficam no mesmo PR.
+Reutilize a branch existente codex/c01-t01-fundacao. Sincronize main e preserve mudanças locais; se já houver trabalho em main, preserve-o em branch própria sem descartar mudanças ou reescrever histórico. Nunca faça push direto para main. Ao terminar, commite, publique a branch e abra PR para main com título `C01-T01 — Fundação técnica e configuração local`. Inclua escopo, versões, testes reais, F01–F06, riscos, pendências e passos de homologação. Se autenticação ou permissão impedir publicação/PR, informe o erro e passos manuais; não solicite segredos. Não faça merge, auto-merge, force push ou deploy. O ChatGPT revisará o PR; o solicitante homologará e autorizará explicitamente o merge. Correções ficam no mesmo PR.
 
 ### 3. Implementação
 

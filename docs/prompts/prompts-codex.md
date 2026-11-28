@@ -1,6 +1,6 @@
 # Engenharia de prompts — Codex
 
-Status: primeiro prompt encaminhado ao Codex; execução e aceite ainda não verificados. Os quatro lotes de design foram aprovados e versionados (42/42). O primeiro prompt executável está preparado; ver [handoff](../design/handoff-desenvolvimento.md). O [AGENTS.md](../../AGENTS.md) contém regras permanentes. O [briefing de design original](../design/prompt-design-original.md) é referência histórica, não prompt de código.
+Os quatro lotes de design foram aprovados e versionados (42/42). A fundação C01-T01 foi autorizada e está em revisão. Consulte o [handoff](../design/handoff-desenvolvimento.md) e o [AGENTS.md](../../AGENTS.md). O [briefing de design original](../design/prompt-design-original.md) é referência histórica.
 
 ## Padrão de prompt por tarefa
 - Objetivo, escopo e o que não implementar.
@@ -23,8 +23,8 @@ Ajustes de design durante implementação são esperados; documentar decisões e
 - Solicitante encaminha relatório e link do PR ao ChatGPT. ChatGPT revisa diff real, checagens, escopo, segurança, documentação e pendências. Correções retornam ao Codex no mesmo PR. Solicitante testa e homologa. Somente após autorização explícita do solicitante, ChatGPT pode verificar novamente estado, SHA revisado, checagens e conflitos e executar merge se apto; não contornar proteção ou ignorar bloqueios. Se o PR mudou após revisão/homologação, reavaliar alterações antes do merge.
 - Próxima tarefa só após merge verificado e controle atualizado. Modelo e esforço recomendados informados por tarefa: Sol Médio por padrão, Luna/Baixo para tarefas simples quando disponível; aumentar esforço ou usar Astra apenas quando complexidade justificar. Sem economizar à custa de testes e segurança.
 
-## Ordem proposta para futuras tarefas (não executar agora)
-1. Fundação e arquitetura do repositório; confirmar versões e ambientes locais, limites do Supabase e portabilidade; avaliar hospedagem comercial na etapa final conforme [infraestrutura e custos](../arquitetura/infraestrutura-e-custos.md). Não provisionar recursos pagos sem autorização.
+## Ordem proposta
+1. Fundação local C01-T01 implementada. Versões na [arquitetura técnica](../arquitetura/arquitetura-tecnica.md). Limites dos serviços e hospedagem comercial serão reavaliados nas etapas correspondentes.
 2. Design system em código e shell público/admin.
 3. Site público e catálogo/galeria/agenda/orçamento (inicialmente dados de teste explícitos).
 4. Banco, auth/MFA, RLS, dados e serviços privados.
@@ -37,6 +37,6 @@ Dividir em tarefas menores e revisar dependências após design final. Não usar
 
 | ID | Tarefa | Estado |
 |---|---|---|
-| C01-T01 | [Fundação técnica e configuração local](ciclo-01-fundacao.md) | Encaminhado; revisão, homologação e merge pendentes |
+| C01-T01 | [Fundação técnica e configuração local](ciclo-01-fundacao.md) | Implementada localmente. Revisão técnica, homologação e merge pendentes |
 
 A sequência detalhada dos próximos ciclos seguirá o handoff, sendo refinada após a revisão da fundação. Não executar tarefas posteriores automaticamente.
