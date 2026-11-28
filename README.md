@@ -1,6 +1,6 @@
 # Diversão Sem Fio Kids
 
-Vitrine digital de recreação infantil e painel de gestão. Projeto em fase de planejamento e design; nenhuma aplicação de produção implementada.
+Vitrine digital de recreação infantil e painel de gestão. Design inicial aprovado; em preparação para a engenharia de prompts e desenvolvimento. Nenhuma aplicação de produção implementada.
 
 ## Comece aqui
 
@@ -12,9 +12,9 @@ Vitrine digital de recreação infantil e painel de gestão. Projeto em fase de 
 - [Controle de desenvolvimento](docs/desenvolvimento/controle-de-desenvolvimento.md)
 - [Registro de decisões](docs/decisoes/registro-de-decisoes.md)
 
-## Status inicial
+## Status atual
 
-42 de 42 pranchas produzidas; 35 aprovadas e versionadas, 7 mobile (36–42) aguardam aprovação. As 35 pranchas foram aprovadas pelo solicitante para referência visual; 10 primeiras importadas no Figma, demais importações não confirmadas. Aprovação de design não equivale à validação comercial pela proprietária. HTMLs são mockups estáticos, não código de produção.
+42 de 42 pranchas produzidas, aprovadas pelo solicitante para referência visual e versionadas. 10 primeiras importadas no Figma, demais importações não confirmadas. Aprovação de design não equivale à validação comercial pela proprietária. HTMLs são mockups estáticos, não código de produção.
 
 ## Escopo
 
@@ -32,4 +32,4 @@ Priorizar serviços gratuitos compatíveis com uso comercial; Supabase para banc
 
 ## Próxima etapa
 
-Revisar e aprovar pranchas mobile 36–42 e versioná-las, revisar documentação e só então iniciar implementação incremental com Codex.
+Preparar a engenharia de prompts por ciclos com critérios de aceitação e autorização explícita antes de iniciar implementação incremental com Codex. Consultar [handoff de desenvolvimento](docs/design/handoff-desenvolvimento.md).

@@ -1,6 +1,6 @@
 # Inventário de telas — 28/11/2026
 
-42/42 pranchas produzidas, 35/42 aprovadas visualmente pelo solicitante e versionadas; 10/42 importadas no Figma conforme confirmação. Importação dos lotes 02 e 03 não confirmada. Sete mobile (36–42) produzidas e aguardando aprovação; ainda não versionadas. Nenhuma tela foi implementada em produção.
+42/42 pranchas produzidas, aprovadas visualmente pelo solicitante e versionadas; 10/42 importadas no Figma conforme confirmação. Importação dos lotes 02–04 não confirmada. Nenhuma tela foi implementada em produção.
 
 | Nº | Tela | Referência HTML | Rota / estado | Status |
 |---|---|---|---|---|
@@ -39,13 +39,13 @@
 | 33 | Detalhe de orçamento | [HTML](referencias-html/administrativo/33_Admin_Detalhe_Orcamento_Desktop.html) | `/admin/orcamentos/[id]` | Aprovada |
 | 34 | Gestão de conteúdo | [HTML](referencias-html/administrativo/34_Admin_Conteudo_Desktop.html) | `/admin/conteudo` | Aprovada |
 | 35 | Configurações | [HTML](referencias-html/administrativo/35_Admin_Configuracoes_Desktop.html) | `/admin/configuracoes` | Aprovada |
-| 36 | Catálogo Mobile | — | `/pacotes` | Produzida; aprovação pendente |
-| 37 | Detalhe de pacote Mobile | — | `/pacotes/[slug]` | Produzida; aprovação pendente |
-| 38 | Comparação Mobile | — | `/pacotes (estado)` | Produzida; aprovação pendente |
-| 39 | Agenda Mobile | — | `/agenda` | Produzida; aprovação pendente |
-| 40 | Galeria Mobile | — | `/galeria` | Produzida; aprovação pendente |
-| 41 | Dashboard administrativo Mobile | — | `/admin` | Produzida; aprovação pendente |
-| 42 | Editor de evento Mobile | — | `/admin/eventos/[id]` | Produzida; aprovação pendente |
+| 36 | Catálogo Mobile | [HTML](referencias-html/mobile/36_Catalogo_Mobile.html) | `/pacotes` | Aprovada |
+| 37 | Detalhe de pacote Mobile | [HTML](referencias-html/mobile/37_Detalhe_Pacote_Mobile.html) | `/pacotes/[slug]` | Aprovada |
+| 38 | Comparação Mobile | [HTML](referencias-html/mobile/38_Comparacao_Mobile.html) | `/pacotes (estado)` | Aprovada |
+| 39 | Agenda Mobile | [HTML](referencias-html/mobile/39_Agenda_Mobile.html) | `/agenda` | Aprovada |
+| 40 | Galeria Mobile | [HTML](referencias-html/mobile/40_Galeria_Mobile.html) | `/galeria` | Aprovada |
+| 41 | Dashboard administrativo Mobile | [HTML](referencias-html/mobile/41_Admin_Dashboard_Mobile.html) | `/admin` | Aprovada |
+| 42 | Editor de evento Mobile | [HTML](referencias-html/mobile/42_Admin_Editor_Evento_Mobile.html) | `/admin/eventos/[id]` | Aprovada |
 
 ## Ajustes de implementação (D22)
 

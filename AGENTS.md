@@ -1,12 +1,13 @@
 # AGENTS.md — Diversão Sem Fio Kids
 
 ## Escopo e fonte de verdade
-Este repositório está em fase de design. Não iniciar código, instalar dependências, provisionar serviços, alterar infraestrutura ou publicar sem tarefa explícita. Trabalhe em pt-BR.
+O design inicial está aprovado e versionado (42/42 pranchas); o repositório está em preparação para engenharia de prompts e desenvolvimento. Não iniciar código, instalar dependências, provisionar serviços, alterar infraestrutura ou publicar sem tarefa explícita. Trabalhe em pt-BR.
 Antes de cada tarefa, leia:
 - [Documento mestre](docs/planejamento/documento-mestre.md): escopo P0/P1/P2, catálogo, regras e critérios. Preserve distinção [C]/[R]/[H]/[V].
 - [Registro de decisões](docs/decisoes/registro-de-decisoes.md): decisões posteriores prevalecem sobre instruções antigas de processo; não substituem validação comercial.
 - [Controle de desenvolvimento](docs/desenvolvimento/controle-de-desenvolvimento.md): estado real do projeto.
 - [Inventário](docs/design/inventario-de-telas.md), [design system](docs/design/design-system.md), [fluxos](docs/design/fluxos-do-sistema.md) e [referências HTML](docs/design/referencias-html/README.md).
+- [Handoff de desenvolvimento](docs/design/handoff-desenvolvimento.md): referências aprovadas, limites e próximos ciclos.
 - [Critérios de aceitação](docs/desenvolvimento/criterios-de-aceitacao.md) e [segurança](docs/arquitetura/seguranca.md).
 
 ## Design e implementação quando autorizada

@@ -16,11 +16,12 @@ Data de referência: 28/11/2026. Histórico inicial. O documento mestre é versi
 | D19 | Supabase mantém-se como banco; aproveitar Auth, Storage, Edge Functions e Postgres transacional; evitar servidor dedicado. Free em desenvolvimento; produção Free condicionada à avaliação de riscos e gates | Banco definido; distribuição de backend e plano de produção a validar |
 | D20 | Hospedagem comercial a definir: avaliar primeiro Cloudflare Free, Netlify Free alternativa, Vercel Pro se necessário. Vercel Hobby não admite uso comercial. Ver infraestrutura-e-custos.md | Proposta técnica, pendente de validação |
 | D21 | Em cada entrega, atualizar todos os documentos afetados e reconciliar referências antigas; histórico preservado pelo Git, instruções vigentes não contraditórias | Diretriz aprovada |
-
 | D22 | WhatsApp prioritário para orçamento e negociação; formulário registrado como alternativa opcional. Painel organiza solicitações e registra contatos manualmente; sem chat interno, checkout ou reserva automática | Aprovada (formulário alternativo preservado como proposta de implementação) |
 | D23 | Referências visuais podem evoluir na implementação; atualizar documentação, registrar mudança e validar impacto sem sobrescrever originais silenciosamente | Aprovada |
 | D24 | Definir hospedagem do frontend na etapa final, após implementação local e antes de publicar; manter portabilidade | Aprovada |
 | D25 | Pranchas administrativas 22–35 aprovadas e versionadas, importação Figma não confirmada | Aprovada visualmente |
+
+| D26 | Pranchas mobile 36–42 aprovadas em 28/11/2026 e versionadas. Design inicial 42/42 aprovado pelo solicitante; importação Figma 01–10 confirmada, demais não confirmadas. Referências evolutivas; validação comercial e testes reais pendentes | Aprovada visualmente |
 
 ## Próximos registros
 Acrescentar data, contexto, alternativas, decisão, responsável, consequência e evidência. Não modificar silenciosamente requisitos ou aprovações.

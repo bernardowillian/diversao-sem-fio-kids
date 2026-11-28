@@ -1,6 +1,6 @@
 # Engenharia de prompts — Codex
 
-Status: planejamento; prompts de implementação não autorizados nem executados. A versão final será preparada após completar os lotes de design. O [AGENTS.md](../../AGENTS.md) contém regras permanentes. O [briefing de design original](../design/prompt-design-original.md) é referência histórica, não prompt de código.
+Status: planejamento; prompts de implementação não autorizados nem executados. Os quatro lotes de design foram aprovados e versionados (42/42). A próxima etapa é preparar prompts executáveis por ciclo; ver [handoff](../design/handoff-desenvolvimento.md). O [AGENTS.md](../../AGENTS.md) contém regras permanentes. O [briefing de design original](../design/prompt-design-original.md) é referência histórica, não prompt de código.
 
 ## Padrão de prompt por tarefa
 - Objetivo, escopo e o que não implementar.
