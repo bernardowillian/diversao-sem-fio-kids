@@ -9,7 +9,7 @@ Atualizado em 28/11/2026. Referência: [documento mestre](../planejamento/docume
 | Público complementar | HTMLs 11–21 | Aprovado; importação não confirmada |
 | Estrutura documental | Repositório, fontes, 35 HTMLs, AGENTS | Estrutura inicial |
 | Admin complementar | HTMLs 22–35 | Aprovado e versionado; importação não confirmada |
-| Mobile prioritário | HTMLs 36–42 | Pendente; próxima tarefa |
+| Mobile prioritário | HTMLs 36–42 | Produzidos; aprovação e versionamento pendentes |
 | Handoff | Revisão, inventário final, pendências e plano de prompts | Pendente |
 | Implementação autorizada | Fundação, frontend público, dados/auth, leads, agenda, gestão, integrações | Pendente; validar hospedagem comercial gratuita, quotas, backups e recuperação antes da produção |
 | QA e publicação | Testes, conteúdo aprovado, backups, segurança, treinamento e deploy | Pendente |

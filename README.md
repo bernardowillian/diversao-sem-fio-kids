@@ -14,7 +14,7 @@ Vitrine digital de recreação infantil e painel de gestão. Projeto em fase de 
 
 ## Status inicial
 
-35 de 42 pranchas aprovadas pelo solicitante para referência visual; 10 primeiras importadas no Figma, demais importações não confirmadas. Aprovação de design não equivale à validação comercial pela proprietária. HTMLs são mockups estáticos, não código de produção.
+42 de 42 pranchas produzidas; 35 aprovadas e versionadas, 7 mobile (36–42) aguardam aprovação. As 35 pranchas foram aprovadas pelo solicitante para referência visual; 10 primeiras importadas no Figma, demais importações não confirmadas. Aprovação de design não equivale à validação comercial pela proprietária. HTMLs são mockups estáticos, não código de produção.
 
 ## Escopo
 
@@ -32,4 +32,4 @@ Priorizar serviços gratuitos compatíveis com uso comercial; Supabase para banc
 
 ## Próxima etapa
 
-Concluir pranchas mobile 36–42, revisar documentação e só então iniciar implementação incremental com Codex.
+Revisar e aprovar pranchas mobile 36–42 e versioná-las, revisar documentação e só então iniciar implementação incremental com Codex.

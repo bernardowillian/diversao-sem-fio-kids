@@ -1,6 +1,6 @@
 # Inventário de telas — 28/11/2026
 
-35/42 pranchas produzidas e aprovadas visualmente pelo solicitante; 10/42 importadas no Figma conforme confirmação. Importação dos lotes 02 e 03 não confirmada. Sete mobile planejadas. Nenhuma tela foi implementada em produção.
+42/42 pranchas produzidas, 35/42 aprovadas visualmente pelo solicitante e versionadas; 10/42 importadas no Figma conforme confirmação. Importação dos lotes 02 e 03 não confirmada. Sete mobile (36–42) produzidas e aguardando aprovação; ainda não versionadas. Nenhuma tela foi implementada em produção.
 
 | Nº | Tela | Referência HTML | Rota / estado | Status |
 |---|---|---|---|---|
@@ -39,13 +39,13 @@
 | 33 | Detalhe de orçamento | [HTML](referencias-html/administrativo/33_Admin_Detalhe_Orcamento_Desktop.html) | `/admin/orcamentos/[id]` | Aprovada |
 | 34 | Gestão de conteúdo | [HTML](referencias-html/administrativo/34_Admin_Conteudo_Desktop.html) | `/admin/conteudo` | Aprovada |
 | 35 | Configurações | [HTML](referencias-html/administrativo/35_Admin_Configuracoes_Desktop.html) | `/admin/configuracoes` | Aprovada |
-| 36 | Catálogo Mobile | — | `/pacotes` | Planejada |
-| 37 | Detalhe de pacote Mobile | — | `/pacotes/[slug]` | Planejada |
-| 38 | Comparação Mobile | — | `/pacotes (estado)` | Planejada |
-| 39 | Agenda Mobile | — | `/agenda` | Planejada |
-| 40 | Galeria Mobile | — | `/galeria` | Planejada |
-| 41 | Dashboard administrativo Mobile | — | `/admin` | Planejada |
-| 42 | Editor de evento Mobile | — | `/admin/eventos/[id]` | Planejada |
+| 36 | Catálogo Mobile | — | `/pacotes` | Produzida; aprovação pendente |
+| 37 | Detalhe de pacote Mobile | — | `/pacotes/[slug]` | Produzida; aprovação pendente |
+| 38 | Comparação Mobile | — | `/pacotes (estado)` | Produzida; aprovação pendente |
+| 39 | Agenda Mobile | — | `/agenda` | Produzida; aprovação pendente |
+| 40 | Galeria Mobile | — | `/galeria` | Produzida; aprovação pendente |
+| 41 | Dashboard administrativo Mobile | — | `/admin` | Produzida; aprovação pendente |
+| 42 | Editor de evento Mobile | — | `/admin/eventos/[id]` | Produzida; aprovação pendente |
 
 ## Ajustes de implementação (D22)
 
