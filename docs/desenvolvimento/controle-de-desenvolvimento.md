@@ -57,7 +57,7 @@ Revalidação do complemento: após encerrar o servidor de desenvolvimento que m
 - [CI do PR](https://github.com/bernardowillian/diversao-sem-fio-kids/actions/runs/46201762121) aprovada no Ubuntu, 2 testes HTTP aprovados, 0 falhas.
 - Solicitante homologou os seis itens do checklist local e autorizou explicitamente o merge. GitHub confirmou integração em main no commit `ce88f96db4997f254c9aad492fb1429681785984`, via merge commit.
 - F01–F06 aceitos no escopo da fundação. Sem deploy ou provisionamento. Critérios do MVP, auditoria WCAG e segurança de produção continuam pendentes. Avaliar pinning de Actions por SHA e cache no hardening.
-- Próxima etapa: preparar C02 — Design System em código; nenhuma implementação C02 iniciada.
+- Próxima etapa: [C02-T01 — Fundamentos visuais do Design System](../prompts/c02-t01-design-foundations.md), prompt preparado; nenhuma implementação C02 iniciada. CI de encerramento C01 na main [aprovada](https://github.com/bernardowillian/diversao-sem-fio-kids/actions/runs/46202401459).
 
 ## Modelo para registrar cada entrega
 - Data / escopo / RF-RNF-RB-AC relacionados:

@@ -86,3 +86,7 @@ Com 25–30h produtivas/semana de uma pessoa, ordem de grandeza de 15–31 seman
 
 Domínio, impostos, câmbio, e-mail, backups, consumo e assentos não incluídos. Não há compromisso de custo zero em produção. Validar cotas, termos, titularidade, compatibilidade, recuperação e segurança antes de lançar. Ver [infraestrutura e custos](../arquitetura/infraestrutura-e-custos.md) para limites, fontes oficiais e gatilhos de upgrade. Nenhum serviço contratado.
 
+
+## Ciclo 02 — Design System em código
+
+C02-T01 [Fundamentos visuais](../prompts/c02-t01-design-foundations.md): prompt preparado; implementação pendente. C02-T02 componentes reutilizáveis, formulários e estados; C02-T03 estruturas pública e administrativa: planejadas, dependentes da homologação anterior.

@@ -39,4 +39,12 @@ Dividir em tarefas menores e revisar dependências após design final. Não usar
 |---|---|---|
 | C01-T01 | [Fundação técnica e configuração local](ciclo-01-fundacao.md) | Concluída; homologada e integrada |
 
+| C02-T01 | [Fundamentos visuais do Design System](c02-t01-design-foundations.md) | Preparado; execução pendente |
+
+## Divisão do C02 (proposta)
+
+- C02-T01: tokens, tipografia, estilos fundamentais e prévia local.
+- C02-T02: componentes reutilizáveis, formulários e estados.
+- C02-T03: estruturas de navegação pública e administrativa.
+
 A sequência detalhada dos próximos ciclos seguirá o handoff, sendo refinada a partir da fundação concluída. Não executar tarefas posteriores automaticamente.
