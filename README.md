@@ -1,6 +1,6 @@
 # Diversão Sem Fio Kids
 
-Vitrine digital de recreação infantil e painel de gestão. O design inicial está aprovado e a fundação local C01-T01 está disponível para revisão. A rota `/` exibe a página temporária de desenvolvimento.
+Vitrine digital de recreação infantil e painel de gestão. O design inicial está aprovado e a fundação local C01-T01 foi homologada e integrada à main. A rota `/` exibe a página temporária de desenvolvimento.
 
 ## Comece aqui
 
@@ -61,4 +61,4 @@ Consulte a [arquitetura técnica](docs/arquitetura/arquitetura-tecnica.md) para 
 
 ## Próxima etapa
 
-A C01-T01 teve aceite preliminar para encaminhamento à revisão técnica. A homologação do proprietário e a autorização explícita do merge seguem o [handoff de desenvolvimento](docs/design/handoff-desenvolvimento.md).
+C01-T01 concluída. Próxima etapa: preparar o Ciclo 02 — Design System em código. Consultar o [handoff de desenvolvimento](docs/design/handoff-desenvolvimento.md).

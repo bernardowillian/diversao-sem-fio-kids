@@ -1,7 +1,7 @@
 # AGENTS.md — Diversão Sem Fio Kids
 
 ## Escopo e fonte de verdade
-O design inicial está aprovado e versionado (42/42 pranchas); o repositório está em preparação para engenharia de prompts e desenvolvimento. Não iniciar código, instalar dependências, provisionar serviços, alterar infraestrutura ou publicar sem tarefa explícita. Trabalhe em pt-BR.
+O design inicial está aprovado e versionado (42/42 pranchas); a fundação C01-T01 foi homologada e integrada à main; desenvolvimento incremental por tarefa. Não iniciar código, instalar dependências, provisionar serviços, alterar infraestrutura ou publicar sem tarefa explícita. Trabalhe em pt-BR.
 Antes de cada tarefa, leia:
 - [Documento mestre](docs/planejamento/documento-mestre.md): escopo P0/P1/P2, catálogo, regras e critérios. Preserve distinção [C]/[R]/[H]/[V].
 - [Registro de decisões](docs/decisoes/registro-de-decisoes.md): decisões posteriores prevalecem sobre instruções antigas de processo; não substituem validação comercial.

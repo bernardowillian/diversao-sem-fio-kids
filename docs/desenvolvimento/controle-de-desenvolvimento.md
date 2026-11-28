@@ -1,6 +1,6 @@
 # Controle de desenvolvimento
 
-Atualizado em 28/11/2026. Design inicial aprovado e versionado. Fundação local C01-T01 com aceite preliminar para encaminhamento à revisão técnica. Homologação e merge pendentes.
+Atualizado em 28/11/2026. Design inicial aprovado e versionado. Fundação local C01-T01 concluída, revisada, homologada e integrada à main.
 
 | Entrega | Estado | Evidência |
 |---|---|---|
@@ -11,7 +11,7 @@ Atualizado em 28/11/2026. Design inicial aprovado e versionado. Fundação local
 | Lote 03 | 14/14 aprovadas, importação não confirmada | HTMLs 22–35 versionados; aprovação na conversa |
 | Lote 04 | 7/7 aprovadas, importação não confirmada | HTMLs 36–42 versionados; aprovação na conversa |
 | Estrutura inicial | Criada nesta etapa | Repositório e arquivos versionados |
-| Fundação local C01-T01 | Implementada localmente. Revisão técnica, homologação e merge pendentes | Rota temporária, lockfile, checagens e CI configurada |
+| Fundação local C01-T01 | Concluída e integrada à main | Rota temporária, lockfile, checagens e CI configurada |
 | Frontend de produto, backend, banco, integrações e deploy | Pendentes | Entregas de ciclos futuros |
 
 Design: 42/42 produzidas, aprovadas e versionadas (100%). Figma: 10/42 confirmadas. Aceitação comercial pela proprietária ainda pendente, conforme [documento mestre](../planejamento/documento-mestre.md) seção 24. Não confundir aprovação visual com liberação comercial ou testes funcionais.
@@ -43,13 +43,21 @@ Entrega de 28/11/2026 na branch `codex/c01-t01-fundacao`, atualizada até `5cd60
 | F03 · CI | Workflow de instalação, lint, tipos, build e smoke HTTP preparado com acesso de leitura e sem deploy. A sintaxe do bloco Bash foi verificada com `bash -n`. Consulte as checagens na [aba Actions](https://github.com/bernardowillian/diversao-sem-fio-kids/actions?query=branch%3Acodex%2Fc01-t01-fundacao) |
 | F04 · Escopo e diff | 42 HTMLs do design preservados. Revisados arquivos alterados, novos e ignorados, sem credenciais, dados pessoais adicionados ou configuração de serviço. `.next/`, `node_modules/`, `next-env.d.ts` e cache de tipos ficam fora do diff |
 | F05 · Documentação | Setup, testes, versões, decisões D27 e D28, inventário, roadmap e critérios reconciliados. Links locais e âncoras dos documentos alterados verificados |
-| F06 · Publicação e Pull Request | O [Pull Request da branch](https://github.com/bernardowillian/diversao-sem-fio-kids/pulls?q=is%3Apr+head%3Acodex%2Fc01-t01-fundacao) registra a publicação, os resultados e os passos de homologação. Revisão técnica, homologação e merge seguem D27 |
+| F06 · Publicação e Pull Request | O [Pull Request da branch](https://github.com/bernardowillian/diversao-sem-fio-kids/pulls?q=is%3Apr+head%3Acodex%2Fc01-t01-fundacao) registra a publicação, os resultados e os passos de homologação. Revisão técnica, homologação e merge concluídos conforme D27 |
 
 Arquivos de código e configuração: `src/app/{layout.tsx,page.tsx,globals.css,favicon.ico}`, `tests/fundacao.test.mjs`, `package.json`, `package-lock.json`, `.node-version`, `.editorconfig`, `.gitignore`, `.env.example`, `eslint.config.mjs`, `next.config.mjs`, `postcss.config.mjs`, `tsconfig.json` e `.github/workflows/ci.yml`. Documentação revisada: README principal, de `src/` e de `tests/`, arquitetura técnica, infraestrutura e custos, decisões, controle, critérios, roadmap, handoff, inventário, documento mestre, requisitos e registro de prompts.
 
 Durante a validação, o Turbopack falhou ao conectar ao processo de PostCSS no Windows. Houve também uma tentativa encapsulada de webpack que saiu com erro genérico de compilação. A execução final de `npm run build` passou com webpack e acesso fora do sandbox. O smoke HTTP recebeu `EACCES` no sandbox para 127.0.0.1 e passou fora dele. O uso de Chrome headless cobre somente a página temporária. Instagram em aparelho real, auditoria completa WCAG e validação do MVP ficam para as telas e fluxos correspondentes.
 
-Revalidação do complemento: após encerrar o servidor de desenvolvimento que mantinha um binário em uso (`EPERM`), `npm ci`, lint, tipos, build, `npm run test`, smoke HTTP e `git diff --check` passaram. Pendências: revisão técnica, homologação pelo proprietário e autorização explícita para merge. Consulte o [setup local](../../README.md#desenvolvimento-local) para reproduzir os testes e a [arquitetura técnica](../arquitetura/arquitetura-tecnica.md#fundação-local-c01-t01) para versões e alternativas. A próxima tarefa depende de autorização explícita.
+Revalidação do complemento: após encerrar o servidor de desenvolvimento que mantinha um binário em uso (`EPERM`), `npm ci`, lint, tipos, build, `npm run test`, smoke HTTP e `git diff --check` passaram. Naquela etapa, revisão técnica, homologação e autorização de merge estavam pendentes; concluídas conforme registro abaixo. Consulte o [setup local](../../README.md#desenvolvimento-local) para reproduzir os testes e a [arquitetura técnica](../arquitetura/arquitetura-tecnica.md#fundação-local-c01-t01) para versões e alternativas. A próxima tarefa depende de autorização explícita.
+
+## Fechamento C01-T01 — 28/11/2026
+
+- [PR #1](https://github.com/bernardowillian/diversao-sem-fio-kids/pull/1) revisado sem bloqueios ([parecer](https://github.com/bernardowillian/diversao-sem-fio-kids/pull/1#pullrequestreview-6100554189)); commit revisado 70722eccd94b293fadd885e9334c8e1eee57d5b1. Confirmados código, lockfile, hashes dos 42 HTMLs e logs CI; testes de navegador reportados pelo Codex, não reexecutados pelo ChatGPT.
+- [CI do PR](https://github.com/bernardowillian/diversao-sem-fio-kids/actions/runs/46201762121) aprovada no Ubuntu, 2 testes HTTP aprovados, 0 falhas.
+- Solicitante homologou os seis itens do checklist local e autorizou explicitamente o merge. GitHub confirmou integração em main no commit `ce88f96db4997f254c9aad492fb1429681785984`, via merge commit.
+- F01–F06 aceitos no escopo da fundação. Sem deploy ou provisionamento. Critérios do MVP, auditoria WCAG e segurança de produção continuam pendentes. Avaliar pinning de Actions por SHA e cache no hardening.
+- Próxima etapa: preparar C02 — Design System em código; nenhuma implementação C02 iniciada.
 
 ## Modelo para registrar cada entrega
 - Data / escopo / RF-RNF-RB-AC relacionados:

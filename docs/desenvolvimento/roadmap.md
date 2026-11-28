@@ -11,7 +11,7 @@ Atualizado em 28/11/2026. Referência: [documento mestre](../planejamento/docume
 | Admin complementar | HTMLs 22–35 | Aprovado e versionado; importação não confirmada |
 | Mobile prioritário | HTMLs 36–42 | Aprovado e versionado; importação não confirmada |
 | Handoff | Inventário final, pendências e plano de prompts | Design inicial concluído |
-| Fundação local | [C01-T01](../prompts/ciclo-01-fundacao.md) | Implementada localmente. Revisão técnica, homologação e merge pendentes |
+| Fundação local | [C01-T01](../prompts/ciclo-01-fundacao.md) | Concluída, homologada e integrada à main |
 | Implementação de produto | Design system, frontend público, dados/auth, leads, agenda, gestão e integrações | Pendente. Cada tarefa exige autorização |
 | QA e publicação | Testes, conteúdo aprovado, backups, segurança, treinamento e deploy | Pendente |
 

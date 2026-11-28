@@ -1,6 +1,6 @@
 # Engenharia de prompts — Codex
 
-Os quatro lotes de design foram aprovados e versionados (42/42). A fundação C01-T01 foi autorizada e está em revisão. Consulte o [handoff](../design/handoff-desenvolvimento.md) e o [AGENTS.md](../../AGENTS.md). O [briefing de design original](../design/prompt-design-original.md) é referência histórica.
+Os quatro lotes de design foram aprovados e versionados (42/42). A fundação C01-T01 foi homologada e integrada à main. Consulte o [handoff](../design/handoff-desenvolvimento.md) e o [AGENTS.md](../../AGENTS.md). O [briefing de design original](../design/prompt-design-original.md) é referência histórica.
 
 ## Padrão de prompt por tarefa
 - Objetivo, escopo e o que não implementar.
@@ -37,6 +37,6 @@ Dividir em tarefas menores e revisar dependências após design final. Não usar
 
 | ID | Tarefa | Estado |
 |---|---|---|
-| C01-T01 | [Fundação técnica e configuração local](ciclo-01-fundacao.md) | Implementada localmente. Revisão técnica, homologação e merge pendentes |
+| C01-T01 | [Fundação técnica e configuração local](ciclo-01-fundacao.md) | Concluída; homologada e integrada |
 
-A sequência detalhada dos próximos ciclos seguirá o handoff, sendo refinada após a revisão da fundação. Não executar tarefas posteriores automaticamente.
+A sequência detalhada dos próximos ciclos seguirá o handoff, sendo refinada a partir da fundação concluída. Não executar tarefas posteriores automaticamente.

@@ -1,6 +1,6 @@
 # C01-T01 — Fundação técnica e configuração local
 
-Status: implementação local com aceite preliminar para encaminhamento à revisão técnica. Revisão, homologação e merge pendentes. Modelo recomendado: GPT-6.2 Sol, raciocínio Médio. Consulte as [evidências](../desenvolvimento/controle-de-desenvolvimento.md).
+Status: concluída, homologada e integrada à main em 28/11/2026. Instruções históricas; não executar novamente. Modelo recomendado: GPT-6.2 Sol, raciocínio Médio. Consulte as [evidências](../desenvolvimento/controle-de-desenvolvimento.md).
 
 ## Prompt para Codex
 

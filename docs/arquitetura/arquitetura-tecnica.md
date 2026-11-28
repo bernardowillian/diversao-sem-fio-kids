@@ -44,7 +44,7 @@ Consulte o [setup local](../../README.md#desenvolvimento-local) para os comandos
 | Observabilidade | Logs provedor, Sentry, uptime externo | Logs estruturados sem PII, alerta de falha de envio e uptime; Sentry opcional com scrubbing; painel de custos |
 | Analytics | Agregado próprio, Plausible/Matomo, GA4 | Preferir métricas agregadas minimizadas, sem identificadores de criança, sem pixel publicitário inicial; validar base legal e cookies antes de ativar terceiros |
 
-**Fundação local [C]:** a C01-T01 usa Next.js App Router com React, TypeScript estrito e Tailwind CSS. A rota `/` serve uma página temporária com `noindex`. A CI de qualidade está configurada e o aceite da entrega está pendente. Veja as [versões e decisões técnicas](#fundação-local-c01-t01) e o [controle de desenvolvimento](../desenvolvimento/controle-de-desenvolvimento.md).
+**Fundação local [C]:** a C01-T01 usa Next.js App Router com React, TypeScript estrito e Tailwind CSS. A rota `/` serve uma página temporária com `noindex`. A CI do PR #1 foi aprovada e a fundação foi homologada e integrada à main em 28/11/2026. Veja as [versões e decisões técnicas](#fundação-local-c01-t01) e o [controle de desenvolvimento](../desenvolvimento/controle-de-desenvolvimento.md).
 
 **Arquitetura de produto [R]:** tokens CSS, componentes próprios, CSS/SVG com Motion seletivo, Supabase (PostgreSQL/Auth/Storage/Edge Functions) e ambientes dev/preview/produção. Hospedagem comercial a validar na etapa final. Um repositório modular, sem microserviços.
 

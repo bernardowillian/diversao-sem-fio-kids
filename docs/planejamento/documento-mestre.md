@@ -6,7 +6,7 @@
 
 **Versão 1.2 — 28/11/2026 | Planejamento para validação | Português brasileiro**
 
-**Estado de implementação [C]:** fundação local C01-T01 em revisão. A rota `/` exibe uma página temporária. Os requisitos de produto e as validações comerciais permanecem pendentes. Veja o [controle de desenvolvimento](../desenvolvimento/controle-de-desenvolvimento.md).
+**Estado de implementação [C]:** fundação local C01-T01 homologada e integrada à main. A rota `/` exibe uma página temporária. Os requisitos de produto e as validações comerciais permanecem pendentes. Veja o [controle de desenvolvimento](../desenvolvimento/controle-de-desenvolvimento.md).
 
 Atualização v1.2: WhatsApp prioritário, design evolutivo e hospedagem final adiada (D22–D25). Atualização v1.1: prioridade de baixo custo, arquitetura de hospedagem a validar e estratégia de backup; Figma como referência visual conforme decisões D11–D15. Ver registro de decisões.
 
@@ -631,7 +631,7 @@ Raios 8 (inputs), 12 (botões), 16/24 (cards), 32 (containers), pill só chips. 
 | Observabilidade | Logs provedor, Sentry, uptime externo | Logs estruturados sem PII, alerta de falha de envio e uptime; Sentry opcional com scrubbing; painel de custos |
 | Analytics | Agregado próprio, Plausible/Matomo, GA4 | Preferir métricas agregadas minimizadas, sem identificadores de criança, sem pixel publicitário inicial; validar base legal e cookies antes de ativar terceiros |
 
-**Fundação local [C]:** a C01-T01 usa Next.js App Router com React, TypeScript estrito e Tailwind CSS. A rota `/` serve uma página temporária com `noindex`. A CI de qualidade está configurada e o aceite da entrega está pendente. Veja as [versões e decisões técnicas](../arquitetura/arquitetura-tecnica.md#fundação-local-c01-t01) e as [evidências](../desenvolvimento/controle-de-desenvolvimento.md).
+**Fundação local [C]:** a C01-T01 usa Next.js App Router com React, TypeScript estrito e Tailwind CSS. A rota `/` serve uma página temporária com `noindex`. A CI do PR #1 foi aprovada e a fundação foi homologada e integrada à main em 28/11/2026. Veja as [versões e decisões técnicas](../arquitetura/arquitetura-tecnica.md#fundação-local-c01-t01) e as [evidências](../desenvolvimento/controle-de-desenvolvimento.md).
 
 **Arquitetura de produto [R]:** tokens CSS, componentes próprios, CSS/SVG com Motion seletivo, Supabase (PostgreSQL/Auth/Storage/Edge Functions) e ambientes dev/preview/produção. Hospedagem comercial a validar na etapa final. Um repositório modular, sem microserviços.
 
