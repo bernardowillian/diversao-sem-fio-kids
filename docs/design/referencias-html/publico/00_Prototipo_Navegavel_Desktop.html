@@ -108,7 +108,7 @@
   const esc=s=>s.replace(/</g,"\\u003c");
   function go(page,params={}){const q=new URLSearchParams(params);const h="#"+page+(q.toString()?"?"+q:"");if(location.hash===h)render();else location.hash=h;menu.hidden=true;toggle.setAttribute("aria-expanded","false")}
   function render(){let raw=location.hash.slice(1)||"inicio";let [id,q=""]=raw.split("?");if(!Object.hasOwn(pages,id))id="404";const params=Object.fromEntries(new URLSearchParams(q));current=id;document.title="Diversão Sem Fio Kids · "+pages[id].title;document.getElementById("current").textContent=pages[id].title;
-    const config=esc(JSON.stringify({page:id,params,state}));const script="<scr"+"ipt>("+source+")("+config+");</scr"+"ipt>";frame.srcdoc=pages[id].html.replace(/<\/body\s*>/i,script+"</body>");Array.from(menu.querySelectorAll("button[data-page]")).forEach(b=>b.setAttribute("aria-current",b.dataset.page===id?"page":"false"));
+    const config=esc(JSON.stringify({page:id,params,state}));const script="<scr"+"ipt>("+source+")("+config+");</scr"+"ipt>";frame.srcdoc=pages[id].html.replace(/<\/body\s*>/i,()=>script+"</body>");Array.from(menu.querySelectorAll("button[data-page]")).forEach(b=>b.setAttribute("aria-current",b.dataset.page===id?"page":"false"));
   }
   Object.entries(pages).forEach(([id,p])=>{const b=document.createElement("button");b.type="button";b.dataset.page=id;b.textContent=p.title;b.addEventListener("click",()=>go(id));menu.querySelector(".screen-list").append(b)});
   toggle.addEventListener("click",()=>{menu.hidden=!menu.hidden;toggle.setAttribute("aria-expanded",String(!menu.hidden))});
