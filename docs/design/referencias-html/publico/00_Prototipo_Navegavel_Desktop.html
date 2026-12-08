@@ -46,7 +46,7 @@
     ["arte-e-oficinas","gincanas","música-e-imaginação","beleza-divertida","festas-temáticas"].forEach((cl,i)=>route(".card-"+cl,i===4?"pacotes":"galeria",i===4?{section:"tematicas"}:{filter:["Arte e oficinas","Brincadeiras","Música","Beleza"][i]}));
     const faq=[["quanto-tempo-duram-os-pacotes","Os pacotes tradicionais duram 3h; confira as condições dos temáticos no catálogo."],["quantas-crianças-cada-pacote-atende","Os pacotes tradicionais atendem de até 8 a até 40 crianças, conforme a opção."],["a-festa-na-piscina-precisa-de-piscina-no-local","Sim. A festa na piscina requer piscina no local; confirme as condições com a equipe."]];
     faq.forEach(([cl,answer])=>each(".box-"+cl,el=>{if(el.dataset.open){delete el.dataset.open;el.style.height="54px";el.style.zIndex="";$(".demo-faq",el)?.remove();const plus=$$(".text",el).find(e=>e.textContent==="−");if(plus)plus.textContent="+";return}$$(".demo-faq").forEach(e=>e.parentElement.click());el.dataset.open="1";el.style.height="98px";el.style.zIndex="4";const a=document.createElement("div");a.className="demo-faq";a.textContent=answer;a.style.cssText="position:absolute;left:24px;top:51px;font:16px Arial,sans-serif;color:#53616D";el.append(a);const plus=$$(".text",el).find(e=>e.textContent==="+");if(plus)plus.textContent="−"}));
-    if(param.section){setTimeout(()=>goTo(textEl(param.section==="quem-somos"?"QUEM SOMOS":"EXPERIÊNCIAS")),70)}
+    if(param.section){setTimeout(()=>goTo($(".screen > .text").find(e=>e.textContent.trim()===(param.section==="quem-somos"?"QUEM SOMOS":"EXPERIÊNCIAS"))),70)}
   }
   if(page==="pacotes"){
     const sectionNames={tradicionais:"Pacotes tradicionais",tematicas:"Festas temáticas",avulsos:"Serviços avulsos"};
