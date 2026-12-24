@@ -12,7 +12,7 @@ Fonte canônica das prioridades de produto e design ainda em evolução (D31, D3
 ## Referências
 
 - Pranchas antigas e referências novas podem evoluir.
-- As telas experimentais (Telas1 e Telas2) não representam requisitos aprovados. Seus textos e funcionalidades são provisórios.
+- As telas experimentais (Telas1 e Telas2) não representam requisitos aprovados. Seus textos e funcionalidades são provisórios. Versões higienizadas e as ilustrações estão no [inventário de materiais](../../materiais/README.md).
 
 ## Experiência desejada
 

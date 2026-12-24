@@ -29,6 +29,7 @@ Leia somente o que a tarefa exigir.
 | Tokens, componentes e animações | [Design system](design/design-system.md) |
 | Sitemap, jornadas e painel | [Fluxos](design/fluxos.md) |
 | Pranchas e rotas | [Inventário de telas](design/inventario-de-telas.md) |
+| Protótipos navegáveis | [Protótipos](design/prototipos-navegaveis/README.md) |
 | Stack e arquitetura | [Arquitetura técnica](arquitetura/tecnica.md) |
 | Modelo de dados | [Dados](arquitetura/dados.md) |
 | Segurança, privacidade e riscos | [Segurança](arquitetura/seguranca.md) |
