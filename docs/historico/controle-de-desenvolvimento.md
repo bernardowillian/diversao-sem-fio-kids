@@ -1,3 +1,5 @@
+> **Documento histórico, não vigente.** Evidências das entregas até a C02-T01, como registradas na época. As pendências de homologação da C02-T01 foram encerradas; ver o acompanhamento. [Índice do histórico](../HISTORY.md) · [Acompanhamento](../ACOMPANHAMENTO.md)
+
 # Controle de desenvolvimento
 
 Atualizado em 28/11/2026. Design inicial aprovado e versionado. Fundação local C01-T01 concluída, revisada, homologada e integrada à main.
@@ -15,7 +17,7 @@ Atualizado em 28/11/2026. Design inicial aprovado e versionado. Fundação local
 | Fundamentos visuais C02-T01 | Implementados em branch | Prévia local e checagens registradas abaixo. Revisão técnica e homologação pendentes |
 | Frontend de produto, backend, banco, integrações e deploy | Pendentes | Entregas de ciclos futuros |
 
-Design: 42/42 produzidas, aprovadas e versionadas (100%). Figma: 10/42 confirmadas. Aceitação comercial pela proprietária ainda pendente, conforme [documento mestre](../planejamento/documento-mestre.md) seção 24. Não confundir aprovação visual com liberação comercial ou testes funcionais.
+Design: 42/42 produzidas, aprovadas e versionadas (100%). Figma: 10/42 confirmadas. Aceitação comercial pela proprietária ainda pendente, conforme [documento mestre](documento-mestre-v1.2.md) seção 24. Não confundir aprovação visual com liberação comercial ou testes funcionais.
 
 ## Histórico de planejamento e design
 
@@ -33,7 +35,7 @@ Sete referências mobile aprovadas pelo solicitante; preservadas no GitHub. Rend
 
 ## C01-T01 — Fundação técnica e configuração local
 
-Entrega de 28/11/2026 na branch `codex/c01-t01-fundacao`, atualizada até `5cd6091` por fast-forward. A reaplicação do trabalho local exigiu conciliar cinco documentos: registro de decisões, controle, handoff e os dois arquivos de prompts. D27 preserva o fluxo de Pull Requests e D28 registra a fundação técnica. Escopo e critérios F01–F06 no [prompt da tarefa](../prompts/ciclo-01-fundacao.md). RNF01–04, RNF07–08 e RNF11–13 aplicados à base local, com cobertura parcial de AC17, AC19, AC20 e AC21. Nenhum RF, RB ou aceite funcional do MVP foi concluído.
+Entrega de 28/11/2026 na branch `codex/c01-t01-fundacao`, atualizada até `5cd6091` por fast-forward. A reaplicação do trabalho local exigiu conciliar cinco documentos: registro de decisões, controle, handoff e os dois arquivos de prompts. D27 preserva o fluxo de Pull Requests e D28 registra a fundação técnica. Escopo e critérios F01–F06 no [prompt da tarefa](prompts/ciclo-01-fundacao.md). RNF01–04, RNF07–08 e RNF11–13 aplicados à base local, com cobertura parcial de AC17, AC19, AC20 e AC21. Nenhum RF, RB ou aceite funcional do MVP foi concluído.
 
 | Verificação | Resultado observado |
 |---|---|
@@ -50,7 +52,7 @@ Arquivos de código e configuração: `src/app/{layout.tsx,page.tsx,globals.css,
 
 Durante a validação, o Turbopack falhou ao conectar ao processo de PostCSS no Windows. Houve também uma tentativa encapsulada de webpack que saiu com erro genérico de compilação. A execução final de `npm run build` passou com webpack e acesso fora do sandbox. O smoke HTTP recebeu `EACCES` no sandbox para 127.0.0.1 e passou fora dele. O uso de Chrome headless cobre somente a página temporária. Instagram em aparelho real, auditoria completa WCAG e validação do MVP ficam para as telas e fluxos correspondentes.
 
-Revalidação do complemento: após encerrar o servidor de desenvolvimento que mantinha um binário em uso (`EPERM`), `npm ci`, lint, tipos, build, `npm run test`, smoke HTTP e `git diff --check` passaram. Naquela etapa, revisão técnica, homologação e autorização de merge estavam pendentes; concluídas conforme registro abaixo. Consulte o [setup local](../../README.md#desenvolvimento-local) para reproduzir os testes e a [arquitetura técnica](../arquitetura/arquitetura-tecnica.md#fundação-local-c01-t01) para versões e alternativas. A próxima tarefa depende de autorização explícita.
+Revalidação do complemento: após encerrar o servidor de desenvolvimento que mantinha um binário em uso (`EPERM`), `npm ci`, lint, tipos, build, `npm run test`, smoke HTTP e `git diff --check` passaram. Naquela etapa, revisão técnica, homologação e autorização de merge estavam pendentes; concluídas conforme registro abaixo. Consulte o [setup local](../../README.md#execução-local) para reproduzir os testes e a [arquitetura técnica](../arquitetura/tecnica.md#fundação-local-c01-t01) para versões e alternativas. A próxima tarefa depende de autorização explícita.
 
 ## Fechamento C01-T01 — 28/11/2026
 
@@ -58,11 +60,11 @@ Revalidação do complemento: após encerrar o servidor de desenvolvimento que m
 - [CI do PR](https://github.com/bernardowillian/diversao-sem-fio-kids/actions/runs/46201762121) aprovada no Ubuntu, 2 testes HTTP aprovados, 0 falhas.
 - Solicitante homologou os seis itens do checklist local e autorizou explicitamente o merge. GitHub confirmou integração em main no commit `ce88f96db4997f254c9aad492fb1429681785984`, via merge commit.
 - F01–F06 aceitos no escopo da fundação. Sem deploy ou provisionamento. Critérios do MVP, auditoria WCAG e segurança de produção continuam pendentes. Avaliar pinning de Actions por SHA e cache no hardening.
-- A [C02-T01 — Fundamentos visuais do Design System](../prompts/c02-t01-design-foundations.md) foi preparada após o encerramento da C01-T01. CI de encerramento C01 na main [aprovada](https://github.com/bernardowillian/diversao-sem-fio-kids/actions/runs/46202401459).
+- A [C02-T01 — Fundamentos visuais do Design System](prompts/c02-t01-design-foundations.md) foi preparada após o encerramento da C01-T01. CI de encerramento C01 na main [aprovada](https://github.com/bernardowillian/diversao-sem-fio-kids/actions/runs/46202401459).
 
 ## C02-T01 — Fundamentos visuais do Design System
 
-Entrega de 28/11/2026 na branch `codex/c02-t01-design-foundations`, a partir de `9a920a9`. A tarefa aplica RNF01–04, RNF06 e RNF11, com cobertura parcial de AC17 e AC18. Os aceites de RF, RB e do MVP seguem pendentes. [Prompt e critérios DS01–DS06](../prompts/c02-t01-design-foundations.md) · [Pull Request da branch](https://github.com/bernardowillian/diversao-sem-fio-kids/pulls?q=is%3Apr+head%3Acodex%2Fc02-t01-design-foundations).
+Entrega de 28/11/2026 na branch `codex/c02-t01-design-foundations`, a partir de `9a920a9`. A tarefa aplica RNF01–04, RNF06 e RNF11, com cobertura parcial de AC17 e AC18. Os aceites de RF, RB e do MVP seguem pendentes. [Prompt e critérios DS01–DS06](prompts/c02-t01-design-foundations.md) · [Pull Request da branch](https://github.com/bernardowillian/diversao-sem-fio-kids/pulls?q=is%3Apr+head%3Acodex%2Fc02-t01-design-foundations).
 
 | Critério | Evidência local |
 |---|---|

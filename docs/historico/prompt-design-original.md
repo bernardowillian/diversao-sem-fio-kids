@@ -1,3 +1,5 @@
+> **Documento histórico, não vigente.** Briefing de design original. [Índice do histórico](../HISTORY.md) · [Acompanhamento](../ACOMPANHAMENTO.md)
+
 # PROMPT INDEPENDENTE — UX/UI DESIGN NO FIGMA
 ## Diversão Sem Fio Kids | Vitrine digital e painel administrativo
 

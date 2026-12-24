@@ -10,4 +10,4 @@ Os [testes do Design System](design-system.test.mjs) leem os tokens CSS para cal
 
 O endereço padrão é `http://127.0.0.1:3000`. Para usar outra porta, inicie o servidor com `-- --port 3001` e configure `TEST_BASE_URL=http://127.0.0.1:3001` no terminal de teste. No PowerShell, use `$env:TEST_BASE_URL = "http://127.0.0.1:3001"`.
 
-Os critérios de produto continuam em [critérios de aceitação](../docs/desenvolvimento/criterios-de-aceitacao.md).
+Os critérios de produto continuam em [requisitos e aceite](../docs/produto/requisitos-e-aceite.md).

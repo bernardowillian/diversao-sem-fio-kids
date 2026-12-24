@@ -1,6 +1,8 @@
+> **Documento histórico, não vigente.** Roadmap e estimativas originais (seções 21 e 22 do documento mestre). Não é cronograma obrigatório. [Índice do histórico](../HISTORY.md) · [Acompanhamento](../ACOMPANHAMENTO.md)
+
 # Roadmap — abordagem vigente
 
-Atualizado em 28/11/2026. Referência: [documento mestre](../planejamento/documento-mestre.md) e [decisões](../decisoes/registro-de-decisoes.md). O processo original foi simplificado pelo solicitante para usar Figma apenas como registro visual.
+Atualizado em 28/11/2026. Referência: [documento mestre](documento-mestre-v1.2.md) e [decisões](../DECISOES.md). O processo original foi simplificado pelo solicitante para usar Figma apenas como registro visual.
 
 | Fase | Entrega | Status |
 |---|---|---|
@@ -11,7 +13,7 @@ Atualizado em 28/11/2026. Referência: [documento mestre](../planejamento/docume
 | Admin complementar | HTMLs 22–35 | Aprovado e versionado; importação não confirmada |
 | Mobile prioritário | HTMLs 36–42 | Aprovado e versionado; importação não confirmada |
 | Handoff | Inventário final, pendências e plano de prompts | Design inicial concluído |
-| Fundação local | [C01-T01](../prompts/ciclo-01-fundacao.md) | Concluída, homologada e integrada à main |
+| Fundação local | [C01-T01](prompts/ciclo-01-fundacao.md) | Concluída, homologada e integrada à main |
 | Implementação de produto | Design system, frontend público, dados/auth, leads, agenda, gestão e integrações | Pendente. Cada tarefa exige autorização |
 | QA e publicação | Testes, conteúdo aprovado, backups, segurança, treinamento e deploy | Pendente |
 
@@ -89,6 +91,6 @@ Domínio, impostos, câmbio, e-mail, backups, consumo e assentos não incluídos
 
 ## Ciclo 02 — Design System em código
 
-A C02-T01 foi implementada em branch e aguarda revisão técnica e homologação. [Fundamentos visuais](../prompts/c02-t01-design-foundations.md).
+A C02-T01 foi implementada em branch e aguarda revisão técnica e homologação. [Fundamentos visuais](prompts/c02-t01-design-foundations.md).
 
 A C02-T02 prevê componentes reutilizáveis, formulários e estados. A C02-T03 prevê as estruturas pública e administrativa. Ambas dependem da homologação da tarefa anterior.

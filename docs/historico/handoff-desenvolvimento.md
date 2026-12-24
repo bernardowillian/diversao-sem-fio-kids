@@ -1,13 +1,15 @@
+> **Documento histórico, não vigente.** Fluxo, papéis e sequência superados pelas D34 e D35. [Índice do histórico](../HISTORY.md) · [Acompanhamento](../ACOMPANHAMENTO.md)
+
 # Handoff de desenvolvimento — design inicial
 
 Data: 28/11/2026. 42 pranchas estáticas aprovadas visualmente pelo solicitante e versionadas (16 desktop públicas, 17 desktop administrativas, 9 mobile). Figma é registro visual; 10 importações confirmadas, demais não verificadas. Aprovação visual não equivale a aprovação comercial, jurídica, implementação ou teste funcional.
 
 ## Referências vigentes
 
-- [Documento mestre](../planejamento/documento-mestre.md) e [decisões](../decisoes/registro-de-decisoes.md): regras, requisitos, prioridades e pendências.
-- [Inventário](inventario-de-telas.md): relaciona as 42 pranchas, rotas e estados; [HTMLs](referencias-html/README.md) são referências estáticas, não código de produção.
-- [Design system](design-system.md), [fluxos](fluxos-do-sistema.md), [animações](animacoes.md).
-- [AGENTS.md](../../AGENTS.md), [critérios de aceitação](../desenvolvimento/criterios-de-aceitacao.md), [infraestrutura e custos](../arquitetura/infraestrutura-e-custos.md), [controle](../desenvolvimento/controle-de-desenvolvimento.md).
+- [Documento mestre](documento-mestre-v1.2.md) e [decisões](../DECISOES.md): regras, requisitos, prioridades e pendências.
+- [Inventário](../design/inventario-de-telas.md): relaciona as 42 pranchas, rotas e estados; [HTMLs](../design/referencias-html/README.md) são referências estáticas, não código de produção.
+- [Design system](../design/design-system.md), [fluxos](../design/fluxos.md), [animações](../design/design-system.md).
+- [AGENTS.md](../../AGENTS.md), [critérios de aceitação](../produto/requisitos-e-aceite.md), [infraestrutura e custos](../arquitetura/infraestrutura-e-custos.md), [controle](controle-de-desenvolvimento.md).
 
 ## Diretrizes para a implementação
 
@@ -19,8 +21,8 @@ Data: 28/11/2026. 42 pranchas estáticas aprovadas visualmente pelo solicitante 
 
 ## Sequência de implementação
 
-1. Fundação e configuração local C01-T01, concluída, homologada e integrada à main. Evidências no [controle de desenvolvimento](../desenvolvimento/controle-de-desenvolvimento.md).
-2. Design system em código. Os fundamentos da C02-T01 têm [prévia local](../../README.md#prévia-do-design-system) e aguardam revisão e homologação. Componentes e estruturas de navegação seguem em tarefas próprias.
+1. Fundação e configuração local C01-T01, concluída, homologada e integrada à main. Evidências no [controle de desenvolvimento](controle-de-desenvolvimento.md).
+2. Design system em código. Os fundamentos da C02-T01 têm [prévia local](../../README.md#execução-local) e aguardam revisão e homologação. Componentes e estruturas de navegação seguem em tarefas próprias.
 3. Vitrine pública: home, catálogo, detalhes, comparação, galeria, agenda indicativa, WhatsApp e formulário opcional; dados fictícios explícitos enquanto necessário.
 4. Banco e Supabase: modelo, migrações, dados, RLS, políticas e contratos.
 5. Autenticação e painel: login/MFA, gestão administrativa, acesso privado.

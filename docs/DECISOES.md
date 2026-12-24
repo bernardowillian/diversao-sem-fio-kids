@@ -1,6 +1,6 @@
 # Registro de decisões
 
-Data de referência: 28/11/2026. Histórico inicial. O documento mestre é versionado no Git; versão vigente v1.2. Este registro atualiza o processo e o estado, não aprova pendências comerciais.
+Fonte canônica das decisões. Decisões posteriores prevalecem sobre as anteriores; as linhas antigas são preservadas e não substituem validação comercial. Menções a ferramentas, papéis e documento mestre em D14 e D27 foram superadas pelas D32 e D34.
 
 | ID | Decisão | Estado |
 |---|---|---|
@@ -21,10 +21,32 @@ Data de referência: 28/11/2026. Histórico inicial. O documento mestre é versi
 | D24 | Definir hospedagem do frontend na etapa final, após implementação local e antes de publicar; manter portabilidade | Aprovada |
 | D25 | Pranchas administrativas 22–35 aprovadas e versionadas, importação Figma não confirmada | Aprovada visualmente |
 | D26 | Pranchas mobile 36–42 aprovadas em 28/11/2026 e versionadas. Design inicial 42/42 aprovado pelo solicitante; importação Figma 01–10 confirmada, demais não confirmadas. Referências evolutivas; validação comercial e testes reais pendentes | Aprovada visualmente |
-
 | D27 | Implementação exclusivamente via branch e Pull Request por tarefa; Codex implementa/testa/documenta e abre PR, ChatGPT revisa, solicitante homologa e autoriza explicitamente, ChatGPT verifica e realiza merge. Correções no mesmo PR; não avançar com bloqueios. Modelo/esforço recomendados por tarefa para equilibrar custo e qualidade | Aprovada |
-| D28 | C01-T01, 28/11/2026. Adotar Node 24 LTS, npm com lockfile único, App Router, TypeScript 6 estrito e Tailwind 4 via PostCSS. Usar o plugin oficial do Next diretamente no ESLint 10 e o executor nativo do Node para smoke HTTP. A rota temporária usa fontes do sistema e é marcada com `noindex`. | Implementada, revisada, homologada e integrada à main em 28/11/2026. [Versões, alternativas e justificativas](../arquitetura/arquitetura-tecnica.md#fundação-local-c01-t01) |
-| D29 | C02-T01, 28/11/2026. Centralizar tokens semânticos em CSS e expor utilitários pelo Tailwind v4. Incorporar Baloo 2 e Nunito Sans em WOFF2 latino local sob SIL OFL 1.1. Restringir a prévia ao modo de desenvolvimento. Aplicar #5F6972 ao texto desabilitado para obter 4,53:1 sobre #E7E7E7. | Implementada em branch, com revisão e homologação pendentes. [Fundamentos do Design System](../design/design-system.md#16-fundamentos-do-design-system-em-código) |
+| D28 | C01-T01, 28/11/2026. Adotar Node 24 LTS, npm com lockfile único, App Router, TypeScript 6 estrito e Tailwind 4 via PostCSS. Usar o plugin oficial do Next diretamente no ESLint 10 e o executor nativo do Node para smoke HTTP. A rota temporária usa fontes do sistema e é marcada com `noindex`. | Implementada, revisada, homologada e integrada à main em 28/11/2026. [Versões, alternativas e justificativas](arquitetura/tecnica.md#fundação-local-c01-t01) |
+| D29 | C02-T01, 28/11/2026. Centralizar tokens semânticos em CSS e expor utilitários pelo Tailwind v4. Incorporar Baloo 2 e Nunito Sans em WOFF2 latino local sob SIL OFL 1.1. Restringir a prévia ao modo de desenvolvimento. Aplicar #5F6972 ao texto desabilitado para obter 4,53:1 sobre #E7E7E7. | Revisada, homologada e integrada à main em 24/12/2026 pela [PR #2](https://github.com/bernardowillian/diversao-sem-fio-kids/pull/2). [Fundamentos do Design System](design/design-system.md#16-fundamentos-do-design-system-em-código) |
+| D30 | 24/12/2026. O mantenedor confirmou possuir autorização da empresa e dos responsáveis pelas crianças para o uso e armazenamento pretendidos dos materiais. Ajusta a restrição de D17 somente para os materiais cobertos, no repositório privado. Dados pessoais desnecessários, credenciais, direitos de terceiros e exposição pública continuam restritos; as provas de autorização não são versionadas | Aprovada. [Inventário de materiais](../materiais/README.md) |
+| D31 | 24/12/2026. Telas1 e Telas2 são referências visuais experimentais; textos e funcionalidades provisórios não são requisitos aprovados | Aprovada |
+| D32 | 24/12/2026. O documento mestre v1.2 passa a histórico. As fontes temáticas indicadas no [portal](README.md) são canônicas | Aprovada. [Histórico](HISTORY.md) |
+| D33 | 24/12/2026. O portfólio pode ter versão otimizada no Git, com o original preservado em armazenamento autorizado. A incorporação dos binários ocorre na ORG-01C | Aprovada; execução pendente |
+| D34 | 24/12/2026. Os papéis de mantenedor, orientador, executor e revisor independem de ferramentas e modelos de IA. Substitui os nomes e a recomendação de modelos de D27; mantém branch e PR por tarefa, sem merge sem autorização explícita | Aprovada. [Manual](../AGENTS.md) |
+| D35 | 24/12/2026. Desenvolvimento incremental, priorizando o frontend público. Não exclui requisitos futuros | Aprovada. [Direção atual](design/direcao-atual.md) |
+| D36 | 24/12/2026. Nerko One 400 é a preferência do mantenedor para títulos na próxima revisão visual. A dupla com Nunito Sans é proposta a validar; D29 continua implementada | Preferência registrada; não implementada |
+
+## Texto de D01–D10
+
+Origem: Anexo B do documento mestre. Todas sujeitas à validação.
+
+- D01: vitrine, não e-commerce.
+- D02: mobile-first e WhatsApp com formulário opcional.
+- D03: agenda indicativa e confirmação humana.
+- D04: scrapbook com disciplina de grid.
+- D05: logo preservado, ação coral escuro acessível.
+- D06: conteúdo publicado só após aprovação; preço oculto default.
+- D07: painel próprio mínimo, Next/Supabase; hospedagem comercial a validar conforme diretriz de menor custo (D18–D20).
+- D08: sem feed automático, vídeo e mascote no MVP.
+- D09: mídia de menores com política específica e retirada; sem analytics invasivo.
+- D10: catálogo explícito, não cumulativo.
 
 ## Próximos registros
+
 Acrescentar data, contexto, alternativas, decisão, responsável, consequência e evidência. Não modificar silenciosamente requisitos ou aprovações.

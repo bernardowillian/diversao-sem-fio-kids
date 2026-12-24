@@ -1,3 +1,5 @@
+> **Documento histórico, não vigente.** Handoff do design inicial. [Índice do histórico](../HISTORY.md) · [Acompanhamento](../ACOMPANHAMENTO.md)
+
 # Diversão Sem Fio Kids — Pranchas conceituais e roteiro de montagem
 
 **Status:** primeira proposta visual estática, para validação da proprietária. Não é um arquivo Figma nativo, protótipo conectado, site implementado ou design system concluído.

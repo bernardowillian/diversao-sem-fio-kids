@@ -1,4 +1,6 @@
-# Inventário de telas — 28/11/2026
+# Inventário de telas
+
+Fonte canônica das 42 pranchas. São referências visuais, não requisitos obrigatórios nem código de produção; ver [direção atual](direcao-atual.md).
 
 42/42 pranchas produzidas, aprovadas visualmente pelo solicitante e versionadas; 10/42 importadas no Figma conforme confirmação. Importação dos lotes 02–04 não confirmada. A rota `/` da C01-T01 exibe uma página temporária de desenvolvimento. A implementação das pranchas 01 e 02 está pendente.
 
@@ -49,8 +51,8 @@
 
 ## Ajustes de implementação (D22)
 
-Diretriz vigente (D22): WhatsApp é o canal principal de contato, orçamento e negociação. CTAs de orçamento levam diretamente à conversa com mensagem contextualizada e editável, sem exigir cadastro, formulário ou gravação de lead; não enviar mensagens automaticamente. Formulário registrado permanece alternativa opcional para quem preferir retorno da equipe, com WhatsApp destacado antes e depois. O painel organiza leads de formulário e permite registro manual de contatos recebidos pelo WhatsApp, notas/status e conversão manual em evento; não é chat, CRM complexo, checkout nem negociação dentro do site. Clique no WhatsApp não prova envio ou contratação. Não incluir PII de crianças, telefone do responsável ou observações privadas em URLs/analytics. O número da empresa precisa ser validado. Disponibilidade é indicativa; confirmação humana. As pranchas 01–35 são preservadas como referência inicial; CTAs e hierarquia de 01–05, 07–08, 11–19 devem ser reconciliados com a prioridade WhatsApp; telas 32–33 devem admitir registro manual de lead, sem negociação interna. A 05/17/18 continua representando o fluxo alternativo de formulário.
+Os HTMLs 01–35 precisam ajustar a hierarquia dos CTAs à [D22](../produto/regras-e-catalogo.md#contato-e-orçamento-d22); as pranchas mobile 36–42 já a consideram. As pranchas 01–35 são preservadas como referência inicial; CTAs e hierarquia de 01–05, 07–08, 11–19 devem ser reconciliados com a prioridade WhatsApp; telas 32–33 devem admitir registro manual de lead, sem negociação interna. A 05/17/18 continua representando o fluxo alternativo de formulário.
 
 ## Cobertura posterior em código
 
-Todos os templates devem ser responsivos de 320 a 1440+ px, mesmo sem prancha mobile própria. Implementar estados de erro, vazio, carregamento, validação, sucesso, indisponibilidade, conflito, retirada de mídia, sessão expirada e permissões conforme requisitos. Não duplicar componentes por cada item do catálogo. Consulte [fluxos](fluxos-do-sistema.md) e [critérios](../desenvolvimento/criterios-de-aceitacao.md).
+Todos os templates devem ser responsivos de 320 a 1440+ px, mesmo sem prancha mobile própria. Implementar estados de erro, vazio, carregamento, validação, sucesso, indisponibilidade, conflito, retirada de mídia, sessão expirada e permissões conforme requisitos. Não duplicar componentes por cada item do catálogo. Consulte [fluxos](fluxos.md) e [critérios](../produto/requisitos-e-aceite.md).

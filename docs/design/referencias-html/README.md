@@ -12,4 +12,4 @@ Importação: File → viewport correto → Create styles & variables e HTML lay
 
 Ilustrações são conceituais, logo textual provisório, preços sob consulta e dados de protótipo fictícios. Não publicar informações pendentes ou imagens sem autorização.
 
-Diretriz D22: preservar originais, mas ajustar hierarquia dos CTAs em produção para WhatsApp prioritário; formulário e confirmação são alternativas. Ver inventário. As referências podem evoluir durante desenvolvimento, com decisão documentada.
+Em produção, a hierarquia dos CTAs segue a [D22](../../produto/regras-e-catalogo.md#contato-e-orçamento-d22). As referências podem evoluir conforme a [direção atual](../direcao-atual.md), com decisão documentada.

@@ -1,9 +1,8 @@
-# Sitemap, jornadas e fluxos do sistema
+# Sitemap, jornadas e fluxos
 
-> Diretriz vigente (D22): WhatsApp é o canal principal de contato, orçamento e negociação. CTAs de orçamento levam diretamente à conversa com mensagem contextualizada e editável, sem exigir cadastro, formulário ou gravação de lead; não enviar mensagens automaticamente. Formulário registrado permanece alternativa opcional para quem preferir retorno da equipe, com WhatsApp destacado antes e depois. O painel organiza leads de formulário e permite registro manual de contatos recebidos pelo WhatsApp, notas/status e conversão manual em evento; não é chat, CRM complexo, checkout nem negociação dentro do site. Clique no WhatsApp não prova envio ou contratação. Não incluir PII de crianças, telefone do responsável ou observações privadas em URLs/analytics. O número da empresa precisa ser validado. Disponibilidade é indicativa; confirmação humana.
+Fonte canônica de sitemap, jornadas, páginas, wireframes e painel. Origem: seções 9–14 do [documento mestre v1.2](../historico/documento-mestre-v1.2.md).
 
-
-> Extratos do [documento mestre vigente](../planejamento/documento-mestre.md), preservados para consulta temática. O documento mestre e as decisões posteriores são as referências normativas; hipóteses e pendências não são regras comerciais aprovadas. Os sete fluxos do [briefing original](prompt-design-original.md) servem de especificação; não é necessário conectá-los integralmente no Figma. Testá-los no sistema real.
+**Situação:** planejado, não implementado. Sujeito à [direção atual](direcao-atual.md). O contato segue a [D22](../produto/regras-e-catalogo.md#contato-e-orçamento-d22). Os sete fluxos do [briefing original](../historico/prompt-design-original.md) servem de especificação e serão testados no sistema real.
 
 ## 9. Sitemap e arquitetura de informação
 
