@@ -1,9 +1,6 @@
-# Arquitetura técnica proposta
+# Arquitetura técnica
 
-> Diretriz vigente (D22): WhatsApp é o canal principal de contato, orçamento e negociação. CTAs de orçamento levam diretamente à conversa com mensagem contextualizada e editável, sem exigir cadastro, formulário ou gravação de lead; não enviar mensagens automaticamente. Formulário registrado permanece alternativa opcional para quem preferir retorno da equipe, com WhatsApp destacado antes e depois. O painel organiza leads de formulário e permite registro manual de contatos recebidos pelo WhatsApp, notas/status e conversão manual em evento; não é chat, CRM complexo, checkout nem negociação dentro do site. Clique no WhatsApp não prova envio ou contratação. Não incluir PII de crianças, telefone do responsável ou observações privadas em URLs/analytics. O número da empresa precisa ser validado. Disponibilidade é indicativa; confirmação humana.
-
-
-> Extratos do [documento mestre vigente](../planejamento/documento-mestre.md), preservados para consulta temática. O documento mestre e as decisões posteriores são as referências normativas; hipóteses e pendências não são regras comerciais aprovadas.
+Fonte canônica da stack implementada e da arquitetura proposta. A seção “Fundação local” descreve o que existe; a seção 18 é proposta para o produto e não autoriza provisionamento.
 
 ## Fundação local C01-T01
 
@@ -24,7 +21,7 @@ A primeira resolução do lockfile retornou `EALLOWREMOTE` para um tarball opcio
 
 Fontes técnicas consultadas: [Node.js LTS](https://nodejs.org/en/about/previous-releases), [suporte do Next.js](https://nextjs.org/support-policy), [instalação do App Router](https://nextjs.org/docs/app/getting-started/installation), [versões do React](https://react.dev/versions), [TypeScript 6](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html), [Tailwind com Next.js](https://tailwindcss.com/docs/installation/framework-guides/nextjs) e metadados oficiais do registro npm.
 
-Consulte o [setup local](../../README.md#desenvolvimento-local) para os comandos e o [controle](../desenvolvimento/controle-de-desenvolvimento.md) para as evidências.
+Consulte o [setup local](../../README.md#execução-local) para os comandos e o [controle](../historico/controle-de-desenvolvimento.md) para as evidências.
 
 ## 18. Arquitetura técnica
 
@@ -44,7 +41,7 @@ Consulte o [setup local](../../README.md#desenvolvimento-local) para os comandos
 | Observabilidade | Logs provedor, Sentry, uptime externo | Logs estruturados sem PII, alerta de falha de envio e uptime; Sentry opcional com scrubbing; painel de custos |
 | Analytics | Agregado próprio, Plausible/Matomo, GA4 | Preferir métricas agregadas minimizadas, sem identificadores de criança, sem pixel publicitário inicial; validar base legal e cookies antes de ativar terceiros |
 
-**Fundação local [C]:** a C01-T01 usa Next.js App Router com React, TypeScript estrito e Tailwind CSS. A rota `/` serve uma página temporária com `noindex`. A CI do PR #1 foi aprovada e a fundação foi homologada e integrada à main em 28/11/2026. Veja as [versões e decisões técnicas](#fundação-local-c01-t01) e o [controle de desenvolvimento](../desenvolvimento/controle-de-desenvolvimento.md).
+**Fundação local [C]:** a C01-T01 usa Next.js App Router com React, TypeScript estrito e Tailwind CSS. A rota `/` serve uma página temporária com `noindex`. A CI do PR #1 foi aprovada e a fundação foi homologada e integrada à main em 28/11/2026. Veja as [versões e decisões técnicas](#fundação-local-c01-t01) e o [controle de desenvolvimento](../historico/controle-de-desenvolvimento.md).
 
 **Arquitetura de produto [R]:** tokens CSS, componentes próprios, CSS/SVG com Motion seletivo, Supabase (PostgreSQL/Auth/Storage/Edge Functions) e ambientes dev/preview/produção. Hospedagem comercial a validar na etapa final. Um repositório modular, sem microserviços.
 

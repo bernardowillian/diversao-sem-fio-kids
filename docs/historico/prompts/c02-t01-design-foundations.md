@@ -1,3 +1,5 @@
+> **Documento histórico, não vigente.** Tarefa C02-T01 concluída; não executar novamente. [Índice do histórico](../../HISTORY.md) · [Acompanhamento](../../ACOMPANHAMENTO.md)
+
 > Status: preparado; execução, revisão, homologação e merge pendentes. Modelo recomendado GPT-6.2 Sol — Médio. Instruções de execução abaixo.
 
 # C02-T01 — Fundamentos visuais do Design System

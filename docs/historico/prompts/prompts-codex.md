@@ -1,6 +1,8 @@
+> **Documento histórico, não vigente.** Registro de prompts superado pela D34. [Índice do histórico](../../HISTORY.md) · [Acompanhamento](../../ACOMPANHAMENTO.md)
+
 # Engenharia de prompts — Codex
 
-Os quatro lotes de design foram aprovados e versionados (42/42). A fundação C01-T01 foi homologada e integrada à main. Consulte o [handoff](../design/handoff-desenvolvimento.md) e o [AGENTS.md](../../AGENTS.md). O [briefing de design original](../design/prompt-design-original.md) é referência histórica.
+Os quatro lotes de design foram aprovados e versionados (42/42). A fundação C01-T01 foi homologada e integrada à main. Consulte o [handoff](../handoff-desenvolvimento.md) e o [AGENTS.md](../../../AGENTS.md). O [briefing de design original](../prompt-design-original.md) é referência histórica.
 
 ## Padrão de prompt por tarefa
 - Objetivo, escopo e o que não implementar.
@@ -24,7 +26,7 @@ Ajustes de design durante implementação são esperados; documentar decisões e
 - Próxima tarefa só após merge verificado e controle atualizado. Modelo e esforço recomendados informados por tarefa: Sol Médio por padrão, Luna/Baixo para tarefas simples quando disponível; aumentar esforço ou usar Astra apenas quando complexidade justificar. Sem economizar à custa de testes e segurança.
 
 ## Ordem proposta
-1. Fundação local C01-T01 implementada. Versões na [arquitetura técnica](../arquitetura/arquitetura-tecnica.md). Limites dos serviços e hospedagem comercial serão reavaliados nas etapas correspondentes.
+1. Fundação local C01-T01 implementada. Versões na [arquitetura técnica](../../arquitetura/tecnica.md). Limites dos serviços e hospedagem comercial serão reavaliados nas etapas correspondentes.
 2. Design system em código e shell público/admin.
 3. Site público e catálogo/galeria/agenda/orçamento (inicialmente dados de teste explícitos).
 4. Banco, auth/MFA, RLS, dados e serviços privados.

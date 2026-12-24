@@ -1,6 +1,8 @@
+> **Documento histórico, não vigente.** Tarefa C01-T01 concluída; não executar novamente. [Índice do histórico](../../HISTORY.md) · [Acompanhamento](../../ACOMPANHAMENTO.md)
+
 # C01-T01 — Fundação técnica e configuração local
 
-Status: concluída, homologada e integrada à main em 28/11/2026. Instruções históricas; não executar novamente. Modelo recomendado: GPT-6.2 Sol, raciocínio Médio. Consulte as [evidências](../desenvolvimento/controle-de-desenvolvimento.md).
+Status: concluída, homologada e integrada à main em 28/11/2026. Instruções históricas; não executar novamente. Modelo recomendado: GPT-6.2 Sol, raciocínio Médio. Consulte as [evidências](../controle-de-desenvolvimento.md).
 
 ## Prompt para Codex
 
