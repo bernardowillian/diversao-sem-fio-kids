@@ -89,4 +89,6 @@ Domínio, impostos, câmbio, e-mail, backups, consumo e assentos não incluídos
 
 ## Ciclo 02 — Design System em código
 
-C02-T01 [Fundamentos visuais](../prompts/c02-t01-design-foundations.md): prompt preparado; implementação pendente. C02-T02 componentes reutilizáveis, formulários e estados; C02-T03 estruturas pública e administrativa: planejadas, dependentes da homologação anterior.
+A C02-T01 foi implementada em branch e aguarda revisão técnica e homologação. [Fundamentos visuais](../prompts/c02-t01-design-foundations.md).
+
+A C02-T02 prevê componentes reutilizáveis, formulários e estados. A C02-T03 prevê as estruturas pública e administrativa. Ambas dependem da homologação da tarefa anterior.

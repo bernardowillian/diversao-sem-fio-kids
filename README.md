@@ -53,12 +53,16 @@ Abra [a página local](http://127.0.0.1:3000/) e confira o título “Diversão 
 | `npm run typecheck` | Gera tipos do App Router e verifica TypeScript estrito |
 | `npm run build` | Gera o build otimizado em `.next/` |
 | `npm start` | Serve o build local em `127.0.0.1:3000` depois de `npm run build` |
-| `npm test` | Testa `/` por HTTP com um servidor dev ou start em execução em outro terminal |
+| `npm test` | Valida contraste e testa a raiz, o favicon e o HTTP 404 da prévia com `npm start` ativo |
 
 Em caso de falha de instalação, confira as versões acima e o acesso ao registro com `npm ping`. No PowerShell, se a execução de scripts bloquear o atalho `npm.ps1`, use `npm.cmd` nos mesmos comandos. Se o teste não conectar, confirme o endereço e a porta conforme [instruções de teste](tests/README.md). Execute as checagens de build e tipos após encerrar o servidor de desenvolvimento.
 
 Consulte a [arquitetura técnica](docs/arquitetura/arquitetura-tecnica.md) para as versões dos pacotes e o [controle de desenvolvimento](docs/desenvolvimento/controle-de-desenvolvimento.md) para as evidências da entrega.
 
-## Próxima etapa
+## Prévia do Design System
 
-C01-T01 concluída. Próxima etapa: preparar o Ciclo 02 — Design System em código. Consultar o [handoff de desenvolvimento](docs/design/handoff-desenvolvimento.md).
+Após `npm run dev`, abra [a prévia local](http://127.0.0.1:3000/design-system). Ela exibe paleta, tipografia, espaçamentos, formas e controles de foco. Use Tab para percorrer as amostras e Enter ou Espaço para abrir a demonstração. Confira as larguras de 320, 390, 768, 1024 e 1440 px, o zoom de página de 200% e a preferência de movimento reduzido no navegador.
+
+Para validar o HTTP 404 em produção, encerre o servidor de desenvolvimento, execute `npm run build` e `npm start`, depois rode `npm test` em outro terminal. Para testar com o servidor dev ativo, consulte as [instruções de teste](tests/README.md).
+
+A C01-T01 foi homologada e integrada à main. A revisão e a homologação da C02-T01 seguem o [handoff de desenvolvimento](docs/design/handoff-desenvolvimento.md).

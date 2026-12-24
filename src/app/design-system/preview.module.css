@@ -1,0 +1,19 @@
+.samples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: calc(var(--spacing) * 3);
+}
+
+.interactive {
+  transition: background-color var(--motion-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .interactive:hover {
+    background-color: var(--color-action-hover);
+  }
+}
+
+.interactive:focus-visible {
+  background-color: var(--color-action-hover);
+}
