@@ -5,11 +5,15 @@ Fonte canônica de procedência, situação e autorização dos materiais. Nenhu
 - `materiais/`: fontes (originais ou versões de referência).
 - `public/`: somente os ativos efetivamente usados pelo site. Estar em `materiais/` não autoriza publicar no site.
 
+O repositório é público ([D37](../docs/DECISOES.md)): versionar um arquivo, mesmo em `materiais/`, já o torna acessível e copiável por terceiros. São duas permissões distintas: entrar no repositório e ser usado no site.
+
 ## Autorização
 
 Em 24/12/2026 o mantenedor confirmou possuir autorização da empresa e dos responsáveis pelas crianças para o uso e armazenamento pretendidos dos materiais (D30). As provas ficam fora do repositório e não foram examinadas na reorganização.
 
-Continuam valendo: não versionar dados pessoais desnecessários nem credenciais, respeitar direitos de terceiros e evitar exposição pública.
+Antes de incorporar cada material (ORG-01C), confirmar que a autorização cobre a divulgação pública (D37). O que não estiver coberto fica fora do Git.
+
+Continuam proibidos credenciais, segredos, dados privados de clientes, documentos comprobatórios de autorização e informações pessoais desnecessárias. Direitos de terceiros seguem valendo.
 
 ## Inventário
 

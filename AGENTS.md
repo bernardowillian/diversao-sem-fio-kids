@@ -10,6 +10,10 @@ O mantenedor humano decide prioridades, escopo, autorizações e homologação. 
 
 Sempre: este manual e o [acompanhamento](docs/ACOMPANHAMENTO.md). Depois, somente as fontes que a tarefa afeta, pela tabela do [portal](docs/README.md). Antes de mudar regra, escopo ou segurança, consulte as [decisões](docs/DECISOES.md). O [histórico](docs/HISTORY.md) serve de contexto, não de instrução.
 
+## Sessões e contexto
+
+Prefira uma sessão nova para cada tarefa, revisão ou rodada de correções, recuperando o contexto pela leitura progressiva acima. Reutilize a sessão quando isso trouxer vantagem concreta. Sessão nova não significa branch ou PR nova (D38; detalhes no [protocolo](docs/PROTOCOLO_CONTINUIDADE.md#sessões-e-contexto)).
+
 ## Escopo
 
 - Faça apenas o que foi autorizado. Não transforme sugestão, referência visual ou planejamento antigo em requisito.
@@ -27,8 +31,9 @@ Sempre: este manual e o [acompanhamento](docs/ACOMPANHAMENTO.md). Depois, soment
 
 ## Segurança e privacidade
 
+- O repositório é público (D37): todo arquivo versionado, em qualquer branch, pode ser acessado e copiado por terceiros.
 - Não versionar credenciais, dados de clientes, dados pessoais desnecessários, documentos de autorização ou backups. Segredos ficam só no servidor.
-- Fotos de menores: somente os materiais cobertos pela D30, conforme o [inventário](materiais/README.md). Em testes, use dados fictícios e nenhuma foto real de criança.
+- Fotos de menores: somente os materiais cobertos pela D30 e, para versionar, também pela autorização de divulgação pública (D37), conforme o [inventário](materiais/README.md). Em testes, use dados fictícios e nenhuma foto real de criança.
 - Não registrar dados pessoais em logs, analytics ou URLs.
 - Publicar só conteúdo aprovado. Sem depoimentos falsos ou certificações inventadas; dados de exemplo explicitamente fictícios.
 - Sem reserva automática, checkout, pagamento, login de clientes ou coleta de dados identificáveis de crianças.

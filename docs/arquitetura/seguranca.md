@@ -1,6 +1,6 @@
 # Segurança, privacidade e riscos
 
-Fonte canônica de riscos, privacidade e controles. **Planejado**, salvo indicação. Não versionar segredos, dados de clientes, documentos de autorização ou backups. Fotos de menores: somente os materiais cobertos pela [D30](../DECISOES.md), conforme o [inventário de materiais](../../materiais/README.md). O texto de privacidade exige revisão antes de publicação.
+Fonte canônica de riscos, privacidade e controles. **Planejado**, salvo indicação. O repositório é público ([D37](../DECISOES.md)). Não versionar credenciais, segredos, dados de clientes, documentos de autorização, informações pessoais desnecessárias ou backups. Fotos de menores: somente os materiais cobertos pela [D30](../DECISOES.md) e, para versionar, pela autorização de divulgação pública (D37), conforme o [inventário de materiais](../../materiais/README.md). O texto de privacidade exige revisão antes de publicação.
 
 ## 23. Riscos, segurança, privacidade e mitigação
 

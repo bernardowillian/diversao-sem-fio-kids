@@ -115,7 +115,7 @@ Classificação: **B** bloqueia publicação funcional/comercial relacionada; **
 
 ## Anexo A — Referências externas e fontes do projeto
 
-Fontes primárias: `Colorful Cute Illustrative Portfolio Presentation.pdf` (p. 1–25), `Perfil-do-instagram.txt`, `figma-do-projeto.txt`, `instagram-1.png`, `intagram-2.png`, `intagram-3.png`, `intagram-4.png`, `Texto colado.txt`. Consulta ao Figma em 27/11/2026: página única Page 1 sem frames; Instagram ao vivo indisponível para inspeção, análise baseada nas quatro capturas. Valores do portfólio não foram confirmados com a empresa. Fontes originais e capturas não foram republicadas neste documento para evitar replicação desnecessária de imagens de menores.
+Fontes primárias: `Colorful Cute Illustrative Portfolio Presentation.pdf` (p. 1–25), `Perfil-do-instagram.txt`, `figma-do-projeto.txt`, `instagram-1.png`, `intagram-2.png`, `intagram-3.png`, `intagram-4.png`, `Texto colado.txt`. Consulta ao Figma em 27/11/2026: página única Page 1 sem frames; Instagram ao vivo indisponível para inspeção, análise baseada nas quatro capturas. Valores do portfólio não foram confirmados com a empresa. Fontes originais e capturas não foram republicadas neste documento para evitar replicação desnecessária de imagens de menores. A situação para incorporação ao repositório público está no [inventário de materiais](../../materiais/README.md).
 
 Referências públicas consultadas em 27/11/2026 (para critérios técnicos e legais, não para informações comerciais):
 - W3C, WCAG 2.2 — https://www.w3.org/TR/WCAG22/

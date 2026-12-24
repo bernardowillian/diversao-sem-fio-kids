@@ -38,4 +38,4 @@ Se a instalação falhar, confira as versões e o registro com `npm ping`. No Po
 
 ## Segurança
 
-Repositório privado. Não inclua segredos, dados de clientes, evidências de autorização ou backups. Materiais e fotos seguem o [inventário de materiais](materiais/README.md).
+Repositório público ([D37](docs/DECISOES.md)): tudo o que for versionado pode ser acessado e copiado por terceiros. Não inclua credenciais, segredos, dados privados de clientes, informações pessoais desnecessárias, evidências de autorização ou backups. Materiais e fotos seguem o [inventário de materiais](materiais/README.md).
