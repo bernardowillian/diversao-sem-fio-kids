@@ -97,3 +97,41 @@ Na CLI do Next.js, `lib/typescript/runTypeScriptCli.js` usa `process.execPath` e
 | Adiar com aprovação | Até corrigir, restringir comandos a programas individuais com argumentos confiáveis, preservar `PATHEXT` e usar opções internas de glob. Revisar entradas em cada mudança e repetir auditoria antes de retomar o frontend. O código vulnerável permanece instalado |
 
 Na futura correção, repetir o diagnóstico, verificar integridades, origens e versões efetivamente resolvidas, executar lint, tipos, build e [testes](../../tests/README.md) e conferir a CI. As versões mínimas são candidatas, sem instalação ou validação de regressão nesta tarefa.
+
+## SEC-02A
+
+Em 24/12/2026, na base `b264074eeb17b534c044c97d4b07060fabb527e8`, o diagnóstico reproduziu os dois [alertas da SEC-01](#alertas-reproduzidos), sem novos alertas. Ambiente local Ubuntu 26.04.1 LTS x86_64, Node.js 24.22.3 e npm 12.2.3.
+
+| Transitiva de desenvolvimento | Base | Após instalação limpa | Alerta ausente após a correção |
+|---|---|---|---|
+| `cross-spawn` | 7.1.0 | 7.1.1 | [GHSA-w3gc-668g-rf8f](https://github.com/advisories/GHSA-w3gc-668g-rf8f), alta |
+| `minimatch` | 11.0.9 | 11.0.10 | [GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w), baixa |
+
+### Procedimento e conferência
+
+Para reproduzir a atualização a partir da base, use os cortes UTC abaixo. Cada data fica entre a publicação da primeira versão corrigida e a da versão seguinte, conforme `npm view <pacote> time --json`. Os dois comandos retornaram 0.
+
+```sh
+npm update cross-spawn --package-lock-only --ignore-scripts --before=2026-11-29T00:00:00Z
+npm update minimatch --package-lock-only --ignore-scripts --before=2026-12-01T00:00:00Z
+```
+
+O [lockfile](../../package-lock.json) mudou apenas em `version`, `resolved` e `integrity` das duas entradas. Cada versão exige sua própria URL e seu próprio hash. O SHA-256 de `package.json` permaneceu idêntico. As versões atendem às faixas dos consumidores da [SEC-01](#reprodução-e-alcance-do-npm), aceitam Node 24 e mantêm as próprias dependências.
+
+Conferimos via `npm view` os metadados de [cross-spawn](https://registry.npmjs.org/cross-spawn/7.1.1) e [minimatch](https://registry.npmjs.org/minimatch/11.0.10). As URLs do registro e os SHA-512 recalculados dos dois arquivos baixados coincidiram com o lockfile. Após a instalação, `npm audit signatures` retornou 0 com 203 assinaturas de registro verificadas e 91 pacotes com atestados verificados. O registro informou atestado de procedência para `minimatch`, sem indicação equivalente para `cross-spawn`.
+
+| Verificação | Base | SEC-02A |
+|---|---|---|
+| `npm ci` | 0, 197 pacotes adicionados | 0, 197 pacotes adicionados |
+| `npm audit` e `npm audit --json` | 1 em ambos, dois alertas | 0 em ambos, zero alertas |
+| `npm audit --omit=dev --json` | 0, zero alertas | 0, zero alertas |
+| `npm ls cross-spawn minimatch --all`, `npm explain cross-spawn` e `npm explain minimatch` | 0 nos três | 0 nos três, mesmas cadeias ao descontar as duas versões |
+| `npm run lint -- --format json --output-file <arquivo>` | 0, nove arquivos | 0, mesmos nove caminhos relativos ordenados |
+
+Após a correção, `npm run lint`, `npm run typecheck` e `npm run build` retornaram 0. Nos [testes com servidor](../../tests/README.md), `npm test` retornou 0 com quatro testes aprovados em cada modo. Passaram os contrastes dos tokens, a raiz, o favicon e a prévia em `/design-system` (404 em produção e 200 em desenvolvimento).
+
+### Limites da validação
+
+Não havia ambiente Windows disponível. Permanecem sem validação nessa plataforma os fluxos de CLI e a compatibilidade com o tratamento de comandos e `PATHEXT` de `cross-spawn`. Não identificamos regressões nos testes executados em Linux.
+
+A auditoria reflete o catálogo consultado e a árvore do npm. Zero alertas não garante ausência de vulnerabilidades. O SHA-256 da [cópia incorporada ao Next.js 16.4.6](#achado-separado-no-nextjs) permaneceu igual ao da SEC-01. A atualização das transitivas não corrige essa cópia. A SEC-02B deve avaliar separadamente os três avisos, a distribuição do upstream e os fluxos de CLI e build em Windows.
