@@ -17,3 +17,8 @@
 .interactive:focus-visible {
   background-color: var(--color-action-hover);
 }
+
+.interactive:active {
+  background-color: var(--color-action-hover);
+  text-decoration: underline;
+}

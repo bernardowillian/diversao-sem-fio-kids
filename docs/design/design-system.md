@@ -2,7 +2,7 @@
 
 Fonte canônica de tokens, tipografia, layout, componentes e movimento. Origem: seções 15–17 do [documento mestre v1.2](../historico/documento-mestre-v1.2.md).
 
-**Situação:** os fundamentos da seção 16 marcados como “Implementação C02-T01” estão implementados e homologados (D29). Componentes (16.4) e animações (17) são planejados. Preferências ainda não implementadas, como Nerko One e containers mais fluidos, ficam em [direção atual](direcao-atual.md). Logo original, fotos e licenças continuam pendentes.
+**Situação.** A DS-01 atualiza a base homologada na C02-T01 (D29). Os fundamentos foram aprovados pelo mantenedor (D40) e a implementação aguarda homologação visual. Componentes e animações de produto continuam planejados.
 
 ## 15. Direção criativa — alternativas e recomendação
 
@@ -27,12 +27,17 @@ O [CSS global](../../src/app/globals.css) concentra os tokens. O Tailwind v4 pub
 | Token | HEX | Uso |
 |---|---|---|
 | brand.coral | #FD5757 | Cor amostrada do logo, ilustração, detalhes e superfícies de destaque; não texto branco pequeno |
+| brand.blue | #AFE4FF | Azul da marca |
+| brand.lilac | #C2AAFF | Lilás da marca |
+| brand.green | #B4FF98 | Verde da marca |
+| brand.yellow | #FFDC43 | Amarelo da marca |
+| brand.pink | #F988EA | Rosa da marca |
 | action.primary | #B82F40 | CTA com texto branco (contraste ~5,97:1) |
 | action.hover | #A72F43 | Hover/pressed com branco (~6,71:1) |
 | action.whatsapp | #21634D | Ação de WhatsApp com texto branco (7,10:1). Compartilha o verde-base com sucesso, com token semântico próprio |
 | surface.canvas | #FFFDF8 | Creme base (contraste do texto #24343D ~12,65:1) |
 | surface.white | #FFFFFF | Cards, formulários, painel |
-| surface.sky | #C6EBFE | Azul-claro aproximado do logo e do PDF |
+| surface.sky | #C6EBFE | Superfície azul suave |
 | surface.mint | #DDF4E7 | Verde pastel; atividade/natureza |
 | surface.sun | #FFF0CA | Amarelo pastel; oficinas/agenda limitada |
 | surface.lilac | #E9DEF7 | Lilás; festas temáticas |
@@ -53,17 +58,17 @@ O [CSS global](../../src/app/globals.css) concentra os tokens. O Tailwind v4 pub
 
 ### 16.2 Tipografia e escala
 
-- **Baloo 2** para títulos, pesos 600 e 700. WOFF2 variável latino do Google Fonts, versão de distribuição v23 (33.188 bytes), com fallback Trebuchet MS e fontes do sistema. [Binário distribuído pelo Google Fonts](https://fonts.gstatic.com/s/baloo2/v23/wXKrE3kTposypRyd51jcAA.woff2) · [SIL Open Font License 1.1, com atribuição aos autores](../../src/app/fonts/OFL-Baloo-2.txt).
-- **Nunito Sans** para texto, pesos 400, 600 e 700. WOFF2 variável latino do Google Fonts, versão de distribuição v19 (31.076 bytes), com fallback para fontes do sistema. [Binário distribuído pelo Google Fonts](https://fonts.gstatic.com/s/nunitosans/v19/pe0TMImSLYBIv1o4X1M8ce2xCx3yop4tQpF_MeTm0lfGWVpNn64CL7U8upHZIbMV51Q42ptCp7t1R-s.woff2) · [SIL Open Font License 1.1, com atribuição aos autores](../../src/app/fonts/OFL-Nunito-Sans.txt).
+- **Nerko One** para títulos e chamadas expressivas, peso 400. WOFF2 latino local (17.984 bytes), [Fontsource 6.0.0](https://registry.npmjs.org/@fontsource/nerko-one/-/nerko-one-6.0.0.tgz), com fallback Trebuchet MS e sistema. [SIL Open Font License 1.1 e atribuição](../../src/app/fonts/OFL-Nerko-One.txt).
+- **Nunito Sans** para textos, menus, botões e formulários, pesos 400, 600 e 700. WOFF2 variável latino do Google Fonts, versão de distribuição v19 (31.076 bytes), com fallback para fontes do sistema. [Binário distribuído pelo Google Fonts](https://fonts.gstatic.com/s/nunitosans/v19/pe0TMImSLYBIv1o4X1M8ce2xCx3yop4tQpF_MeTm0lfGWVpNn64CL7U8upHZIbMV51Q42ptCp7t1R-s.woff2) · [SIL Open Font License 1.1, com atribuição aos autores](../../src/app/fonts/OFL-Nunito-Sans.txt).
 
 Os dois arquivos incluem o alfabeto latino com os acentos do português. O CSS os serve localmente com `font-display: swap`. A rota raiz provisória usa a fonte do sistema. O logotipo depende do original autorizado. Marykate e Handelson dependem de licença web.
 
 | Estilo | Desktop / mobile (px) | Entrelinha / peso |
 |---|---|---|
-| Display hero | 56–64 / 36–40 | 1,12 / 700 |
-| H1 interno | 44–48 / 32–36 | 1,15 / 700 |
-| H2 | 36 / 28 | 1,20 / 700 |
-| H3 | 24 / 22 | 1,25 / 600 |
+| Display hero | 56–64 / 36–40 | 1,12 / 400 |
+| H1 interno | 44–48 / 32–36 | 1,15 / 400 |
+| H2 | 36 / 28 | 1,20 / 400 |
+| H3 | 24 / 22 | 1,25 / 400 |
 | Corpo destaque | 18 / 18 | 1,55 / 400–600 |
 | Corpo | 16 / 16 | 1,55 / 400 |
 | UI/rótulo | 14 / 14 | 1,45 / 600 |
@@ -73,11 +78,19 @@ A escala dos títulos usa `clamp()` com `rem` e `vw`. Texto, UI e auxiliar usam 
 
 ### 16.3 Layout e espaçamento
 
-Base 4px; escala 4/8/12/16/20/24/32/40/48/64/80/96. Margem mobile 16–20, tablet 32, desktop 48–80. Container máx. 1200–1280; fundo decorativo pode sangrar sem overflow. Grid 4 colunas mobile (gap 12–16), 8 tablet (gap 20–24), 12 desktop (gap 24). Breakpoints sugeridos 640, 768, 1024, 1280; validar por conteúdo, incluindo 320 e 390, tablet 768 e desktop 1440. Seções 48–64 mobile e 72–96 desktop; cards padding 16–24. Formulários 640–720 max. Admin largura flexível, sidebar 232–256 quando couber; drawer abaixo de 1024.
+Base 4px; escala 4/8/12/16/20/24/32/40/48/64/80/96. Grid 4 colunas mobile (gap 12–16), 8 tablet (gap 20–24), 12 desktop (gap 24). Breakpoints sugeridos 640, 768, 1024, 1280; validar por conteúdo, incluindo 320 e 390, tablet 768 e desktop 1440. Seções 48–64 mobile e 72–96 desktop; cards padding 16–24. Formulários 640–720 max. Admin largura flexível, sidebar 232–256 quando couber; drawer abaixo de 1024.
 
 Raios 8 (inputs), 12 (botões), 16/24 (cards), 32 (containers), pill só chips. Moldura orgânica foto ilustrativa, não para textos/campos. Sombras: leve `0 4px 16px rgba(36,52,61,.08)`, elevada `0 8px 24px rgba(36,52,61,.12)`; evitar sombra forte. Bordas controles 1–2px com contraste. Foco 3px e offset; não remover outline.
 
-**Implementação C02-T01.** A base de espaçamento do Tailwind é 0,25 rem. A escala recomendada equivale aos multiplicadores 1/2/3/4/5/6/8/10/12/16/20/24. `layout-content` limita a largura a 80 rem e aplica margens responsivas de 16–20 px, 32 px e 48–80 px nas faixas mobile, tablet e desktop. Os intervalos entre seções usam `clamp()` em 48–64 px no mobile e 72–96 px no desktop. Os breakpoints do Tailwind são usados conforme o conteúdo. O anel tem 3 px com offset de 2 px.
+**Implementação DS-01.** Aplicar a classe por seção, sem envolver a página em um contêiner limitado. As margens usam `clamp(1rem, 4vw, 3rem)` e a unidade de espaço é 0,25rem.
+
+| Utilitário | Medida | Aplicação |
+|---|---|---|
+| `layout-full` | 100% do pai | Fundos, Hero e seções imersivas |
+| `layout-fluid` | Largura disponível menos as duas margens | Navbar, galerias e grades |
+| `layout-reading` | Mesmas margens mínimas, máximo de 65ch | Textos longos e conteúdo de leitura |
+
+Os intervalos entre seções usam `clamp()` em 48–64 px no mobile e 72–96 px no desktop. Os breakpoints do Tailwind são usados conforme o conteúdo. O anel tem 3 px com offset de 2 px.
 
 **Movimento.** O CSS define instantâneo 0 ms, rápido 120 ms, base 180 ms, médio 240 ms, revelação 350 ms e decorativo 700–900 ms. As curvas são `cubic-bezier(.2,.75,.25,1)` e `cubic-bezier(.4,0,.2,1)`. Em `prefers-reduced-motion: reduce`, os tokens de duração passam a 0 ms. A prévia usa apenas transição de cor na demonstração nativa de foco e hover. [Planejamento de movimento](#17-planejamento-de-animações-e-microinterações).
 
