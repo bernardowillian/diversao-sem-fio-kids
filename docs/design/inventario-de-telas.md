@@ -2,7 +2,7 @@
 
 Fonte canônica das 42 pranchas. São referências visuais, não requisitos obrigatórios nem código de produção; ver [direção atual](direcao-atual.md).
 
-42/42 pranchas produzidas, aprovadas visualmente pelo solicitante e versionadas; 10/42 importadas no Figma conforme confirmação. Importação dos lotes 02–04 não confirmada. A rota `/` da C01-T01 exibe uma página temporária de desenvolvimento. A implementação das pranchas 01 e 02 está pendente.
+42/42 pranchas produzidas, aprovadas visualmente pelo solicitante e versionadas; 10/42 importadas no Figma conforme confirmação. Importação dos lotes 02–04 não confirmada. A rota `/` exibe a Navbar e a primeira versão da Hero (HERO-01), em homologação. A implementação das pranchas 01 e 02 está pendente.
 
 | Nº | Tela | Referência HTML | Rota / estado | Status |
 |---|---|---|---|---|

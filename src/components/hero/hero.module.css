@@ -1,0 +1,132 @@
+/* Folha de caderno que continua o céu da Navbar. */
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  margin-top: calc(-1 * var(--wave));
+  padding-top: calc(var(--wave) + clamp(3rem, 7vw, 5rem));
+  padding-bottom: 4.75rem;
+  min-height: max(36rem, calc(100svh - 7rem));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  --wave: clamp(0.875rem, 2.5vw, 2.25rem);
+  background: linear-gradient(var(--color-surface-sky), var(--color-surface-canvas) 55%);
+}
+
+.paper {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    repeating-linear-gradient(transparent 0 31px, color-mix(in srgb, var(--color-focus-ring) 13%, transparent) 31px 32px),
+    radial-gradient(color-mix(in srgb, var(--color-ink-default) 9%, transparent) 0.7px, transparent 1px);
+  background-size: auto, 7px 7px;
+  mask-image: linear-gradient(transparent, #000 35%);
+}
+
+.title {
+  position: relative;
+  z-index: 2;
+  container-type: inline-size;
+  width: calc(100% - 2 * var(--layout-gutter));
+  margin-inline: auto;
+}
+
+.words {
+  --u: min(100cqw / 500, 1.15px, 0.19svh);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: calc(var(--u) * 14);
+}
+
+.word {
+  display: block;
+  height: auto;
+  margin-top: calc(var(--u) * -10);
+}
+
+.word:first-child {
+  /* "Diversão" sempre ocupa a própria linha. */
+  margin-inline: calc((100% - var(--u) * 500) / 2);
+}
+
+.collage {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem clamp(0.75rem, 2.5vw, 2rem);
+  width: min(100% - 2 * var(--layout-gutter), 62rem);
+  margin: clamp(1.5rem, 4vw, 2.5rem) auto 0;
+}
+
+@media (width >= 48rem) {
+  .collage {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.polaroid {
+  position: relative;
+  border-radius: 0.375rem;
+  background: var(--color-surface-white);
+  padding: 0.625rem 0.625rem 0.25rem;
+  box-shadow: var(--shadow-raised);
+}
+
+.photo {
+  aspect-ratio: 5 / 4;
+  border: 2px dashed color-mix(in srgb, var(--color-ink-default) 35%, transparent);
+  padding: 6%;
+}
+
+.organic {
+  border-radius: 46% 54% 52% 48% / 55% 46% 54% 45%;
+}
+
+.tape {
+  position: absolute;
+  top: -0.7rem;
+  left: 50%;
+  width: 42%;
+  height: 1.4rem;
+  translate: -50% 0;
+  rotate: -4deg;
+  opacity: 0.8;
+  clip-path: polygon(0 8%, 6% 30%, 0 55%, 7% 78%, 0 100%, 100% 92%, 94% 70%, 100% 45%, 93% 22%, 100% 0);
+}
+
+.decor {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.decor > * {
+  position: absolute;
+}
+
+.decor [data-tap] {
+  pointer-events: auto;
+}
+
+/*
+ * Antes de o script assumir, esconde o que a abertura vai desenhar, para o nome
+ * não aparecer pronto e sumir. Sem script ou com movimento reduzido nada é
+ * escondido; se o script não chegar, tudo volta sozinho.
+ */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .hero[data-state="pending"] :is(.stroke, [data-card], [data-enter]) {
+    visibility: hidden;
+    animation: reveal 0s 6s forwards;
+  }
+}
+
+@keyframes reveal {
+  to {
+    visibility: visible;
+  }
+}
