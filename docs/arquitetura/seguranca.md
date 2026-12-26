@@ -135,3 +135,72 @@ Após a correção, `npm run lint`, `npm run typecheck` e `npm run build` retorn
 Não havia ambiente Windows disponível. Permanecem sem validação nessa plataforma os fluxos de CLI e a compatibilidade com o tratamento de comandos e `PATHEXT` de `cross-spawn`. Não identificamos regressões nos testes executados em Linux.
 
 A auditoria reflete o catálogo consultado e a árvore do npm. Zero alertas não garante ausência de vulnerabilidades. O SHA-256 da [cópia incorporada ao Next.js 16.4.6](#achado-separado-no-nextjs) permaneceu igual ao da SEC-01. A atualização das transitivas não corrige essa cópia. A SEC-02B deve avaliar separadamente os três avisos, a distribuição do upstream e os fluxos de CLI e build em Windows.
+
+## SEC-02B
+
+Investigação em 26/12/2026, data de consulta das fontes abaixo. Base limpa após avanço rápido da `main` para `a663f8c378a76d0c705905f674c8170d32165b66`. Branch `security/sec-02b`, Ubuntu 26.04.1 LTS x86_64, Node 24.22.3 e npm 12.2.3 do cache local.
+
+**Recomendação.** Acompanhar a correção oficial e priorizar a validação Windows antes de ampliar o frontend. Nenhuma estável examinada elimina os três comportamentos. Não identificamos argumentos de visitantes chegando à biblioteca. O mantenedor ainda precisa decidir como tratar o risco residual.
+
+### Reprodução e identidade
+
+Todos os comandos da tabela retornaram 0.
+
+| Comandos | Resultado |
+|---|---|
+| `npm ci` | 197 pacotes adicionados, 204 auditados |
+| `npm audit`, `npm audit --json`, `npm audit --omit=dev --json` | Zero alertas nas três consultas |
+| `npm ls cross-spawn minimatch next --all`, `npm explain cross-spawn`, `npm explain minimatch` | Next 16.4.6. ESLint 10.16.0 usa cross-spawn 7.1.1 e minimatch 11.0.10. O segundo também atende config-array e typescript-estree. SEC-02A preservada |
+| `npm run lint`, `npm run typecheck`, `npm run build` | Lint, typegen, tsc e Webpack aprovados |
+| `npm start` com `npm test` e `npm run dev` com `TEST_SERVER_MODE=development npm test` | [Suíte](../../tests/README.md) com 4/4 por modo, contraste, raiz, favicon e prévia 404/200. Servidores locais em porta alternativa encerrados deliberadamente por SIGTERM (143 no último wait). Código 0 refere-se às suítes |
+
+**Comprovado.** O SHA-256 de `node_modules/next/dist/compiled/cross-spawn/index.js` e do [arquivo da tag v16.4.6](https://github.com/vercel/next.js/blob/v16.4.6/packages/next/src/compiled/cross-spawn/index.js) foi `d491d28d390ba0da47cdf9b376f4adf1f1e1bec32ca2c201cbc2bfd6ea3119ce`. O npm audita pacotes resolvidos. Esse JavaScript já vem dentro de Next, sem nó independente na árvore. Alterar a transitiva do ESLint ou usar overrides para cross-spawn não recompila o arquivo.
+
+**Atribuição forte a 7.0.3.** [Manifesto](https://github.com/vercel/next.js/blob/v16.4.6/packages/next/package.json) e [lock do Next](https://github.com/vercel/next.js/blob/v16.4.6/pnpm-lock.yaml) coincidem no importador packages/next. O [taskfile](https://github.com/vercel/next.js/blob/v16.4.6/packages/next/taskfile.js) resolve o pacote, usa ncc e redireciona os imports. O histórico mostra a [atualização para 7.0.3](https://github.com/vercel/next.js/commit/b9b556ee734a088cb516c23a0761c87e0cc02aa8) e a [mudança do ncc](https://github.com/vercel/next.js/commit/af372099a81388043eb67841dbb87347ddcac638). O manifesto compilado omite versão. Não encontramos patch equivalente às correções abaixo. Origem exata sem qualquer alteração local continua hipótese, sem reconstrução reproduzível.
+
+### Aplicabilidade dos avisos
+
+Comparação estática com os commits referenciados pelo GitHub. As faixas são do pacote original. No fluxo padrão de `parseNonShell`, a plataforma não Windows retorna antes do escape. No Windows, executáveis reconhecidos como .exe ou .com normalmente dispensam cmd.exe. Não executamos cargas de ataque.
+
+| Aviso e severidade | Afetadas e primeiras corrigidas | Condição e evidência no arquivo | Exposição e confiança |
+|---|---|---|---|
+| [GHSA-w3gc-668g-rf8f](https://github.com/advisories/GHSA-w3gc-668g-rf8f), CVE-2026-137197, alta | <6.0.8 ou ≥7.0.0 e <7.1.1 → 6.0.8 e 7.1.1 | Comando não simples ou PATHEXT divergente pode levar cmd.exe a um lote com argumento não confiável. O código normaliza e escapa o nome sem as [proteções de resolução e aspas](https://github.com/moxystudio/node-cross-spawn/commit/4a15965b05415e9f817315206771b25558804b16) | Proteção ausente com alta confiança. Aplicabilidade condicional, confiança média para a variante específica, pois a cópia antecede inclusive a correção B. Nenhum comando composto com argumento de visitante identificado |
+| [GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m), CVE-2026-137199, crítica | <6.0.7 ou ≥7.0.0 e <7.1.0 → 6.0.7 e 7.1.0 | Lote que repassa argumentos não confiáveis causa segunda interpretação. O escape adicional fica restrito ao padrão .bin/*.cmd, sem a [generalização upstream](https://github.com/moxystudio/node-cross-spawn/commit/1b71aa519a2e4f97d1f3ee27f0e2fc24ba17cf1a) | Aplicável com alta confiança estática. Gerenciador resolvido como npm.cmd é cenário local possível, sem argumento externo observado |
+| [GHSA-3xgq-45jj-v275](https://github.com/advisories/GHSA-3xgq-45jj-v275), CVE-2024-21538, alta | <6.0.6 ou ≥7.0.0 e <7.0.5 → 6.0.6 e 7.0.5 | Argumento muito grande e estruturado no escape pode consumir CPU. escapeArgument mantém as duas substituições com repetição de barras antes de aspas ou fim, sem [controle de retrocesso](https://github.com/moxystudio/node-cross-spawn/commit/5ff3a07d9add449021d806e45c4168203aa833ff) e [ajuste posterior](https://github.com/moxystudio/node-cross-spawn/commit/640d391fde65388548601d95abedccc12943374f) | Aplicável com alta confiança estática ao escape Windows. Sem entrada desse tipo identificada nas rotas ou scripts. Impacto temporal não medido |
+
+### Caminhos de execução
+
+Busca literal em dist/**/*.js, agrupando duplicatas ESM. Em processos locais separados, um preload CommonJS temporário via NODE_OPTIONS registrou carregamentos e chamadas da função principal, sem gravar argumentos ou ambiente. Repetimos build e desenvolvimento com identificação do chamador e comparação com process.execPath. O rastreio não cobre .sync, imports indiretos arbitrários nem todas as opções da CLI.
+
+| Contexto | Origem e observação |
+|---|---|
+| Desenvolvimento Webpack | Uma chamada por execução observada em `lib/typescript/runTypeScriptCli.js` via Node. O helper recebe caminho do tsc, opções internas como --showConfig e --project, diretório e configuração do projeto sob controle dos colaboradores e ambiente herdado. Typecheck separado carregou sem chamada observada |
+| Build Webpack | Cinco chamadas em cada build. Na repetição todas partiram do mesmo helper com process.execPath. Espera-se node.exe em Windows, ainda sem confirmação |
+| Instalação auxiliar | `lib/helpers/install.js` usa gerenciador selecionado pelo projeto e ambiente, lista de dependências, flags internas, raiz e ambiente herdado. Pode ocorrer ao faltar dependência. Sem chamada observada na instalação completa durante dev/build |
+| CLI opcional | Em `cli/`, next-info verifica ferramentas e binários locais, next-test chama Playwright do projeto com opções da CLI e next-upgrade usa executor de pacotes. Em `lib/upgrade/`, model-discovery, harness e run-child-process usam comandos, caminhos, opções e argumentos selecionados pelos chamadores. Dependem do operador, checkout e PATH. Não executados pelos scripts atuais |
+| [CI](../../.github/workflows/ci.yml) | Ubuntu, Node 24.15.0, mesmos scripts de build e produção. Código e configuração do PR influenciam o processo. Inferência pelo workflow, sem rastreio remoto. Ramo Windows fora desse runner |
+| Produção local | next start carregou o módulo sem chamada principal observada na suíte |
+| HTTP | Raiz, favicon e /design-system não encaminham dados de visitantes aos comandos identificados. A chamada em desenvolvimento não comprova controle por requisição. Cobertura limitada às rotas e condições atuais |
+
+**Windows pendente.** Host Linux sem sessão Windows disponível. Em máquina Windows autorizada, registrar SO, arquitetura, Node 24, npm 12.2.3 e shells. Repetir instalação limpa, lint, tipos, build, servidores e as duas suítes em PowerShell e cmd. Conferir resolução de node.exe, npm.cmd, caminhos com espaços e PATHEXT padrão e divergente em processos isolados com comandos benignos de versão e argumentos fictícios. Verificar CLI de diagnóstico e registrar chamadas e resultados sem dados pessoais. Faltam confirmação dos ramos de escape, compatibilidade e impacto real nessa plataforma.
+
+### Distribuições e compatibilidade
+
+`npm view next versions --json` identificou quatro estáveis posteriores. Para cada versão, baixamos o tarball do [registro npm](https://registry.npmjs.org/next), validamos SHA-512 contra dist.integrity e extraímos apenas package/dist/compiled/cross-spawn/index.js em diretório temporário. **16.5.0, 16.5.1, 16.5.2 e 16.5.3 repetiram integralmente o SHA-256 acima.** Não há candidata estável comprovada nesse conjunto.
+
+Notas de [16.5.0](https://github.com/vercel/next.js/releases/tag/v16.5.0), [16.5.1](https://github.com/vercel/next.js/releases/tag/v16.5.1), [16.5.2](https://github.com/vercel/next.js/releases/tag/v16.5.2) e [16.5.3](https://github.com/vercel/next.js/releases/tag/v16.5.3) consultadas. A 16.5.2 anuncia outras correções de segurança cuja aplicabilidade fica fora deste diagnóstico. A [issue #83459](https://github.com/vercel/next.js/issues/83459) e a [PR #83592](https://github.com/vercel/next.js/pull/83592) permaneciam abertas. A proposta de 7.0.5 cobre apenas C pelas faixas. Busca por título e histórico do arquivo não exclui trabalho ainda não publicado.
+
+Nas quatro versões, Node ≥20.9.0 inclui 24 e os peers ^19.0.0 admitem React e React DOM 19.3.1. PostCSS interno 8.5.23 é distinto do direto 8.5.34. Sem exigência identificada de troca do npm 12.2.3. Sem candidata corrigida, não há como determinar mudanças obrigatórias futuras. Nenhuma dessas versões foi instalada no projeto.
+
+Para uma futura candidata, revisar notas de migração, manifesto, lock e alinhamento de @next/eslint-plugin-next. Validar instalação com npm fixado, ESLint 10.16.0 e typescript-eslint 8.74.0, typegen e TypeScript 6.0.3, pipeline Tailwind e plugin PostCSS 4.3.5, Webpack explícito em dev/build, App Router e isolamento da prévia. Repetir CI e matriz Windows. Regressões possíveis incluem tipos gerados, CSS, seleção de arquivos e publicação indevida da prévia.
+
+### Alternativas para decisão
+
+| Opção | Benefício e risco residual | Compatibilidade, esforço e impacto | Pré-requisito e homologação | Reversão |
+|---|---|---|---|---|
+| Atualizar quando corrigido | Remove os comportamentos comprovadamente tratados. Restam regressões e riscos de entrada | Médio, revisão da stack e possível adaptação dos scripts | Artefato novo com as três correções verificadas, diff, testes Linux e Windows e CI | Reverter a atualização e restaurar lock, reabrindo o risco |
+| Aguardar upstream | Evita migração sem benefício para estes avisos. Mantém os três riscos | Baixo, stack igual, requer acompanhamento | Definir responsável e revisão a cada release ou mudança de exposição. Conferir novamente bytes e código | Antecipar mitigação ou atualização |
+| Mitigar temporariamente | Limitar ferramentas opcionais e entradas não confiáveis no Windows reduz exposição, preserva código afetado | Baixo a médio, pode restringir trabalho local | Autorização específica, delimitar comandos e validar fluxos permitidos e restritos | Retirar restrição após reavaliação |
+| Adiar expressamente | Sem ganho técnico, exposição pode mudar | Baixo imediato, sem mudança de stack ou rotina | Decisão registrada pelo mantenedor com prazo, justificativa e gatilhos de revisão | Reabrir tratamento a qualquer momento |
+
+Nenhuma alternativa aplicada. Se surgir distribuição corrigida, propor SEC-03 para verificar o artefato, atualizar em escopo próprio e validar a matriz acima. Se a exposição mudar antes disso, reavaliar a mitigação com o mantenedor.
