@@ -2,6 +2,8 @@
 
 O [smoke test da fundação](fundacao.test.mjs) usa o executor nativo do Node.js. Consulta `/` e verifica HTTP 200, resposta HTML, idioma, título, aviso de desenvolvimento e diretiva de indexação. Também verifica HTTP 200, tipo de conteúdo e assinatura do favicon local.
 
+Os [testes da Navbar](navbar.test.mjs) conferem no HTML os destinos, o salto para o conteúdo, o botão do menu os links de Instagram e WhatsApp e o destino do CTA. Menu, teclado, responsividade e movimento são verificados no navegador, fora da suíte.
+
 Os [testes do Design System](design-system.test.mjs) leem os tokens CSS para calcular contraste pela luminância relativa WCAG e verificam por HTTP o status da prévia.
 
 1. Em um terminal, execute `npm run build` e depois `npm start`.
