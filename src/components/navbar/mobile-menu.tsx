@@ -14,6 +14,7 @@ import { navigation } from "@/lib/site";
 import { ChalkLine } from "./chalk-line";
 import { Balloon, Star } from "./decorations";
 import { QuoteButton } from "./quote-button";
+import { SocialLinks } from "./social-links";
 
 gsap.registerPlugin(useGSAP);
 
@@ -122,6 +123,9 @@ export function MobileMenu({ pathname }: { pathname: string }) {
             </nav>
             <div data-menu-item className="mt-2">
               <QuoteButton onClick={leave} className="w-full" />
+            </div>
+            <div data-menu-item>
+              <SocialLinks className="flex justify-center gap-2" />
             </div>
           </div>
         </SheetContent>

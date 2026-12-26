@@ -19,7 +19,7 @@ Fonte canônica do estado, das próximas ações e das pendências. Atualizado e
 | SEC-02C | Homologada e integrada em 26/12/2026 | [PR #8](https://github.com/bernardowillian/diversao-sem-fio-kids/pull/8), SHA homologado `e734718`, merge `6df718e`, [avisos](arquitetura/seguranca.md#sec-02c) |
 | SEC-03 | Integrada, preparação Linux encerrada (D41) | [PR #9](https://github.com/bernardowillian/diversao-sem-fio-kids/pull/9), merge `44f5b88`, [resultados e roteiro](arquitetura/seguranca.md#sec-03) |
 | DS-01 | Homologada e integrada | [PR #10](https://github.com/bernardowillian/diversao-sem-fio-kids/pull/10), merge `82c249f`, [fundamentos](design/design-system.md#16-fundamentos-do-design-system-em-código) |
-| NAV-01 | Refinada (D43), nova homologação visual pendente | [Navbar](design/design-system.md#18-navbar-nav-01) |
+| NAV-01 | Ajustes finais aplicados (D44), homologação pendente | [Navbar](design/design-system.md#18-navbar-nav-01) |
 
 A homologação da ORG-01C foi parcial. A PR registra conferência das 25 páginas e dos 15 preços e testes dos protótipos em cópias sem `sandbox`. Essas verificações técnicas não comprovam homologação humana integral. O PDF otimizado perdeu as tags de acessibilidade e os protótipos não passaram por auditoria de acessibilidade. A divulgação das fotos no repositório é pública e cópias podem persistir após remoção (D37 e D39).
 
@@ -56,9 +56,9 @@ Cada tarefa depende de autorização.
 | Item | Situação |
 |---|---|
 | Dependências | Os dois alertas da SEC-01 ficaram ausentes na auditoria da [SEC-02A](arquitetura/seguranca.md#sec-02a). A cópia incorporada ao Next.js permanece igual até 16.5.3 nas versões examinadas. [SEC-02B](arquitetura/seguranca.md#sec-02b) com riscos residuais sob acompanhamento (D41). A [SEC-03](arquitetura/seguranca.md#sec-03) cobre os oito avisos da SEC-02C com Next.js 16.5.3 na main |
-| Validações comerciais, incluindo o número de WhatsApp | Abertas: [perguntas à proprietária](produto/visao-e-escopo.md#24-questões-a-validar-com-a-proprietária) |
+| Validações comerciais | Abertas: [perguntas à proprietária](produto/visao-e-escopo.md#24-questões-a-validar-com-a-proprietária) |
 | Acessibilidade e desempenho | Auditoria WCAG ampla, navegador do Instagram em aparelho real e peso da home dependem das telas de produto |
 | CI e hardening | Avaliar fixação das Actions por SHA e cache |
-| Navbar | Falta o logotipo original e o número de WhatsApp validado. `/pacotes`, `/galeria`, `/agenda`, `/contato` e as âncoras ainda não existem |
+| Navbar | Falta o logotipo original. `/pacotes`, `/galeria`, `/agenda`, `/contato` e as âncoras ainda não existem |
 | Licenças de ilustrações, fotos de produtos e elementos do Canva | Autoria e termos não informados; confirmar antes de usar no site ([inventário](../materiais/README.md)) |
 | Hospedagem comercial | Adiada para a etapa final (D24) |

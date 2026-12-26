@@ -156,14 +156,16 @@ Implementada em [`src/components/navbar/`](../../src/components/navbar/navbar.ts
 | Cenário | Faixa `surface.sky` em largura total, onda SVG com estrada tracejada, nuvens em movimento; conteúdo em `layout-fluid`. A onda se sobrepõe ao que vier abaixo, para receber a Hero |
 | Logotipo | Assinatura tipográfica provisória em adesivo inclinado, até o original ser fornecido |
 | Destinos | Os da [seção 9 dos fluxos](fluxos.md#9-sitemap-e-arquitetura-de-informação), em [`src/lib/site.ts`](../../src/lib/site.ts) |
-| CTA | "Solicitar orçamento" ("Orçamento" no celular). Leva a `/contato` enquanto o número de WhatsApp não for validado (D22) |
+| CTA | "Solicitar orçamento" ("Orçamento" no celular). Abre o WhatsApp confirmado (D44) com mensagem editável (D22), a partir de [`src/lib/site.ts`](../../src/lib/site.ts) |
+| Ajuste de espaço | Entre 64rem e 80rem, respiros menores e CTA sem ícone para a barra caber em uma linha com as redes sociais |
+| Redes sociais | Instagram e WhatsApp em botões redondos de 44 px, antes do CTA a partir de 64rem; abaixo, no menu lateral. Ícones SVG próprios (o Lucide não traz marcas), com giro e escala no hover e no foco, sem movimento quando reduzido |
 | Largura | A partir de 64rem, links em linha; abaixo, CTA visível e menu em painel lateral |
 | Menu móvel | Dialog do Radix no padrão Sheet do shadcn/ui: foco retido, Esc, clique fora, retorno do foco, fecha ao seguir link ou ao alargar a tela |
 | Carrinho | SVG original e provisório que percorre o traçado da estrada (GSAP MotionPathPlugin), inclinando nas ondulações; rodas giram na proporção da distância, com suspensão leve. Travessia de 14 s, entrando e saindo de cena. Passa atrás dos elementos de navegação |
 | Nuvens | Cinco, atrás da navegação, com tamanhos, alturas, opacidades e velocidades diferentes (48 a 95 s) |
 | Sublinhado de giz | DrawSVGPlugin: escrito em 1 s no hover, no foco e na página ativa (também no menu móvel); apagado em 0,6 s. Interações rápidas continuam do ponto atual |
 | Pausa | Botão no canto superior direito para carrinho e nuvens. Eles também param com a faixa fora da viewport ou a aba oculta |
-| Outros movimentos | Entrada com deslocamento, balanço do ícone do CTA, abertura e fechamento do menu; balão e estrela por menos de 5 s |
+| Outros movimentos | Entrada com deslocamento, balanço do ícone do CTA, abertura e fechamento do menu; balão por menos de 5 s |
 | Movimento reduzido | Sem animação: carrinho e nuvens parados, riscos instantâneos, botão de pausa oculto |
 | Decorações | SVGs originais e provisórios: as ilustrações de `materiais/` seguem sem licença informada |
 

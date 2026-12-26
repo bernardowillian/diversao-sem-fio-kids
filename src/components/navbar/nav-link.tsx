@@ -41,7 +41,7 @@ export function NavLink({ href, label, current }: Props) {
       // As páginas de destino ainda não existem; o prefetch geraria 404 no console.
       prefetch={false}
       aria-current={current ? "page" : undefined}
-      className="relative inline-flex min-h-11 items-center rounded-field px-2 text-ui font-bold whitespace-nowrap text-ink-default xl:px-3 xl:text-body"
+      className="relative inline-flex min-h-11 items-center rounded-field px-1.5 text-ui font-bold whitespace-nowrap text-ink-default xl:px-3 xl:text-body"
     >
       {label}
       <ChalkLine ref={line} className="absolute inset-x-1.5 bottom-1 h-2 w-[calc(100%-0.75rem)]" />

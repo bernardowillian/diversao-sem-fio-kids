@@ -21,6 +21,8 @@ test("a navbar entrega os destinos previstos, o salto de conteúdo e o CTA", asy
   assert.match(header, /aria-label="Abrir menu"/);
   assert.match(header, /Solicitar/);
   assert.match(header, /aria-label="Pausar animações decorativas"/);
-  // O número comercial não foi validado (D22).
-  assert.doesNotMatch(html, /wa\.me|api\.whatsapp\.com/);
+  assert.ok(header.includes('href="https://www.instagram.com/diversaosemfio.kids/"'), "Instagram ausente");
+  assert.ok(header.includes('href="https://wa.me/5534988300328"'), "WhatsApp ausente");
+  // Número confirmado (D44); o CTA abre a conversa com mensagem editável.
+  assert.match(header, /href="https:\/\/wa\.me\/5534988300328\?text=[^"]+"/);
 });

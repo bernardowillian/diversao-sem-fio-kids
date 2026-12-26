@@ -9,14 +9,14 @@ export const navigation = [
   { label: "Contato", href: "/contato" },
 ] as const;
 
-/**
- * O número comercial ainda não foi validado (D22). Enquanto for `null`, o CTA
- * leva à página de contato. Após a validação, preencher só com dígitos, com DDI.
- */
-const whatsappNumber: string | null = null;
+export const instagramHref = "https://www.instagram.com/diversaosemfio.kids/";
+
+/** Número comercial confirmado pelo mantenedor (D44): só dígitos, com DDI. */
+const whatsappNumber = "5534988300328";
 
 const quoteMessage = "Olá! Gostaria de um orçamento para a minha festa.";
 
-export const quoteHref = whatsappNumber
-  ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(quoteMessage)}`
-  : "/contato";
+export const whatsappHref = `https://wa.me/${whatsappNumber}`;
+
+/** Conversa com mensagem editável; nada é enviado automaticamente (D22). */
+export const quoteHref = `${whatsappHref}?text=${encodeURIComponent(quoteMessage)}`;

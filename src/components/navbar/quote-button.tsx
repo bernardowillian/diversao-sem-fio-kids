@@ -2,7 +2,6 @@
 
 import gsap from "gsap";
 import { MessageCircle } from "lucide-react";
-import Link from "next/link";
 import { useRef } from "react";
 
 import { prefersReducedMotion } from "@/lib/motion";
@@ -20,14 +19,13 @@ export function QuoteButton({ compact = false, className = "", onClick }: Props)
   });
 
   return (
-    <Link
+    <a
       ref={link}
       href={quoteHref}
-      prefetch={false}
       onClick={onClick}
       className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-pill bg-action-primary px-3 sm:px-4 text-ui font-bold text-surface-white shadow-raised transition-[background-color,scale] duration-(--motion-fast) hover:bg-action-hover active:scale-98 xl:px-6 xl:text-body ${className}`}
     >
-      <MessageCircle aria-hidden="true" className={`size-5 shrink-0 ${compact ? "hidden min-[22.5rem]:block" : ""}`} />
+      <MessageCircle aria-hidden="true" className={`size-5 shrink-0 ${compact ? "hidden min-[22.5rem]:block lg:max-xl:hidden" : ""}`} />
       {compact ? (
         <span>
           <span className="sr-only sm:not-sr-only">Solicitar </span>
@@ -36,6 +34,6 @@ export function QuoteButton({ compact = false, className = "", onClick }: Props)
       ) : (
         "Solicitar orçamento"
       )}
-    </Link>
+    </a>
   );
 }
