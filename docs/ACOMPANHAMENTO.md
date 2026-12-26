@@ -15,7 +15,8 @@ Fonte canônica do estado, das próximas ações e das pendências. Atualizado e
 | Migração das fontes do ChatGPT | Concluída conforme confirmação do mantenedor em 24/12/2026 | [Protocolo de continuidade](PROTOCOLO_CONTINUIDADE.md) para inicialização e GitHub como fonte oficial |
 | SEC-01 | Investigação concluída, homologada e integrada | [PR #5](https://github.com/bernardowillian/diversao-sem-fio-kids/pull/5), SHA homologado `7f80e3dbfe150938b3cb3cb17ff03167e65984bb`, merge `b264074eeb17b534c044c97d4b07060fabb527e8` |
 | SEC-02A | Revisada, homologada e integrada em 26/12/2026 | [PR #6](https://github.com/bernardowillian/diversao-sem-fio-kids/pull/6), SHA homologado `97a5c1e752328205ce526174c5a43093d63a5ba2`, merge `a663f8c378a76d0c705905f674c8170d32165b66`, [resultados](arquitetura/seguranca.md#sec-02a) |
-| SEC-02B | Investigação entregue em `security/sec-02b`, aguardando revisão técnica e homologação | [Diagnóstico e alternativas](arquitetura/seguranca.md#sec-02b) |
+| SEC-02B | Revisada, homologada e integrada em 26/12/2026 | [PR #7](https://github.com/bernardowillian/diversao-sem-fio-kids/pull/7), SHA homologado `e5ef34704a5b6da0358525f1e0bc754a855591a1`, merge `91efdcb904cabe547ad403c92425e391457bb878`, [diagnóstico](arquitetura/seguranca.md#sec-02b) |
+| SEC-02C | Entregue em `security/sec-02c`, aguardando revisão técnica e homologação | [Avisos complementares e recomendação](arquitetura/seguranca.md#sec-02c) |
 
 A homologação da ORG-01C foi parcial. A PR registra conferência das 25 páginas e dos 15 preços e testes dos protótipos em cópias sem `sandbox`. Essas verificações técnicas não comprovam homologação humana integral. O PDF otimizado perdeu as tags de acessibilidade e os protótipos não passaram por auditoria de acessibilidade. A divulgação das fotos no repositório é pública e cópias podem persistir após remoção (D37 e D39).
 
@@ -27,6 +28,7 @@ Detalhes das verificações da C01-T01 e da C02-T01: [controle histórico](histo
 
 Consultada em 26/12/2026, com conclusão `success`:
 
+- [PR #7 antes do merge](https://github.com/bernardowillian/diversao-sem-fio-kids/actions/runs/51960245919) e [`main` após o merge](https://github.com/bernardowillian/diversao-sem-fio-kids/actions/runs/51961723264).
 - [PR #6 antes do merge](https://github.com/bernardowillian/diversao-sem-fio-kids/actions/runs/51698791749) e [`main` após o merge](https://github.com/bernardowillian/diversao-sem-fio-kids/actions/runs/51958750815).
 - [`main` após a integração da PR #5](https://github.com/bernardowillian/diversao-sem-fio-kids/actions/runs/51688254976), SHA `b264074`.
 - [PR #4](https://github.com/bernardowillian/diversao-sem-fio-kids/actions/runs/51682493678), SHA `dedcd9e`, e [`main` após o merge](https://github.com/bernardowillian/diversao-sem-fio-kids/actions/runs/51683887258), SHA `89af9a4`.
@@ -37,8 +39,8 @@ Histórico: antes, a execução na `main` havia falhado sem iniciar o job, com a
 
 ## Próximas ações
 
-1. Revisar tecnicamente a SEC-02B e submetê-la à homologação do mantenedor, com validação Windows pendente.
-2. Antes de expandir o frontend, decidir o tratamento do risco e a validação Windows. Reavaliar quando houver distribuição corrigida ou mudança de exposição.
+1. Revisar tecnicamente a SEC-02C e submetê-la à homologação do mantenedor, com validação Windows pendente.
+2. Antes de expandir o frontend, deliberar sobre SEC-02D (Windows), antecipação da SEC-03 para os oito avisos do Next.js e riscos residuais. Nenhum risco foi aceito. Reavaliar quando houver distribuição corrigida ou mudança de exposição.
 3. Revisar o Design System conforme a [direção atual](design/direcao-atual.md).
 4. Desenvolver os componentes públicos de forma incremental (navbar, footer e hero primeiro).
 
@@ -48,7 +50,7 @@ Cada tarefa depende de autorização.
 
 | Item | Situação |
 |---|---|
-| Dependências | Os dois alertas da SEC-01 ficaram ausentes na auditoria da [SEC-02A](arquitetura/seguranca.md#sec-02a). A cópia incorporada ao Next.js permanece igual até 16.5.3 nas versões examinadas. [SEC-02B](arquitetura/seguranca.md#sec-02b) pendente de decisão |
+| Dependências | Os dois alertas da SEC-01 ficaram ausentes na auditoria da [SEC-02A](arquitetura/seguranca.md#sec-02a). A cópia incorporada ao Next.js permanece igual até 16.5.3 nas versões examinadas. [SEC-02B](arquitetura/seguranca.md#sec-02b) com decisão sobre risco pendente. A SEC-02C recomenda avaliar 16.5.2 como mínimo para oito outros avisos |
 | Validações comerciais, incluindo o número de WhatsApp | Abertas: [perguntas à proprietária](produto/visao-e-escopo.md#24-questões-a-validar-com-a-proprietária) |
 | Acessibilidade e desempenho | Auditoria WCAG ampla, navegador do Instagram em aparelho real e peso da home dependem das telas de produto |
 | CI e hardening | Avaliar fixação das Actions por SHA e cache |

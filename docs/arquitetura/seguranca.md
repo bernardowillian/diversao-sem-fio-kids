@@ -204,3 +204,84 @@ Para uma futura candidata, revisar notas de migração, manifesto, lock e alinha
 | Adiar expressamente | Sem ganho técnico, exposição pode mudar | Baixo imediato, sem mudança de stack ou rotina | Decisão registrada pelo mantenedor com prazo, justificativa e gatilhos de revisão | Reabrir tratamento a qualquer momento |
 
 Nenhuma alternativa aplicada. Se surgir distribuição corrigida, propor SEC-03 para verificar o artefato, atualizar em escopo próprio e validar a matriz acima. Se a exposição mudar antes disso, reavaliar a mitigação com o mantenedor.
+
+## SEC-02C
+
+Em 26/12/2026, a análise encontrou **motivo independente para propor atualização antes de expandir o frontend**. O Next 16.4.6 está nas oito faixas da [release 16.5.2](https://github.com/vercel/next.js/releases/tag/v16.5.2). Nenhum caminho completo de exposição foi identificado na fundação. A primeira estável da série 16 que cobre os oito é 16.5.2. Ela mantém os três riscos da [SEC-02B](#sec-02b). Recomendação sujeita a revisão, homologação e decisão expressa.
+
+### Reprodução local
+
+Árvore limpa, avanço rápido da main até `91efdcb904cabe547ad403c92425e391457bb878`, branch `security/sec-02c`. Ubuntu 26.04.1 LTS x86_64, Node 24.22.3. O npm padrão era 11.19.1. Usamos 12.2.3 já disponível no cache via PATH, com telemetria do Next desativada.
+
+| Comandos | Saída e evidência |
+|---|---|
+| `npm ci` | 0, 197 adicionados, 204 auditados |
+| `npm audit`, `npm audit --json`, `npm audit --omit=dev --json` | 0 cada, zero alertas, inclusive sem novos alertas de produção |
+| `npm ls --depth=0`, `npm ls next react react-dom cross-spawn minimatch --all` | 0 cada, Next 16.4.6, React e React DOM 19.3.1 compartilhados |
+| `npm explain cross-spawn`, `npm explain minimatch` | 0 cada, ESLint usa 7.1.1 e 11.0.10 respectivamente, minimatch também por config-array e typescript-estree. SEC-02A preservada |
+| `npm run lint`, `npm run typecheck`, `npm run build` | 0 cada, tipos e build Webpack aprovados, rotas estáticas |
+| `npm start -- --port 32417` e `npm run dev -- --port 32417` | [Testes](../../tests/README.md) com TEST_BASE_URL=http://127.0.0.1:32417 e TEST_SERVER_MODE=production ou development. `npm test` 0 nos dois modos, 4/4 cada, contraste, raiz, favicon e prévia 404/200 respectivamente. Encerramento deliberado dos grupos por SIGTERM, wait 143 em ambos |
+
+### Fontes e limites do levantamento
+
+Consultas em 26/12/2026. Comparamos os intervalos de next dos [87 registros do projeto](https://api.github.com/repos/vercel/next.js/security-advisories?per_page=100) com 16.4.6 e as quatro estáveis posteriores, usando semver e removendo vírgulas entre comparadores. Conferimos patches e notas de versão. O [catálogo global por pacote](https://api.github.com/advisories?ecosystem=npm&affects=next&per_page=100) devolveu 84 registros, nenhum intervalo correspondente à instalada ou às duas candidatas. Os oito de dezembro constavam no projeto. Não sabemos a causa da diferença. O npm depende da catalogação e da árvore resolvida, não inspeciona cada biblioteca compilada nem avalia configurações. Zero alertas não garante segurança.
+
+Quatorze registros antigos do projeto coincidiram por limites superiores ausentes. Dez já apontavam patches anteriores à base. Para os quatro com patch 16.3.? (GHSA-39w2-rjm5-chcv, GHSA-4jqv-mc3x-m676, GHSA-mcj8-r9mp-w47p e GHSA-f87g-xv8r-7p7x), o catálogo global especifica 16.3.8 para servidor dev, caches SSG/ISR e metadados dinâmicos. Excluídos por versão. Os dois avisos mais recentes do [React](https://github.com/facebook/react/security/advisories), [RSC](https://github.com/facebook/react/security/advisories/GHSA-xqc2-xf4c-x3h3) e [Server Functions](https://github.com/facebook/react/security/advisories/GHSA-h3gv-c5rc-p453), indicam 19.3.1 na linha 19.3 dos pacotes de servidor. A versão do React direto não certifica o RSC incorporado. Não identificamos aviso correspondente aberto para Next 16.4.6 nas faixas consultadas. Sem auditoria exaustiva de binários, canários ou vulnerabilidades inéditas.
+
+### Inventário e evidências
+
+Cada linha reúne GHSA e CVE da mesma falha. Todos publicados em 15/12/2026 e atualizados em 17/12/2026 UTC. Severidade e CVSS 4.0 do projeto. **Todos** incluem 16.0.0 a 16.5.1 inclusive, corrigidos em 16.5.2. Na outra linha, a tabela informa o início da faixa, com fim inclusivo 15.5.29 e patch publicado 15.5.31. Não inferimos o estado de 15.5.30.
+
+| Fonte primária | CVE | Gravidade | Início anterior | Condição e impacto |
+|---|---|---|---|---|
+| [GHSA-7v27-pfr2-q832](https://github.com/vercel/next.js/security/advisories/GHSA-7v27-pfr2-q832) | CVE-2026-154799 | Alta 8,2 | 15.5.0 | PNG de origem remota controlada por terceiros admitida por remotePatterns pode esgotar memória no otimizador próprio. |
+| [GHSA-ccxq-p9j9-rxm5](https://github.com/vercel/next.js/security/advisories/GHSA-ccxq-p9j9-rxm5) | CVE-2026-154807 | Moderada 6,3 | 15.0.0 | Turbopack e next/font/google com interceptação e certificado aceito de autoridade comprometida permitem adulterar CSS/fontes e induzir acessos internos no dev ou build. |
+| [GHSA-8887-pcm3-cj28](https://github.com/vercel/next.js/security/advisories/GHSA-8887-pcm3-cj28) | CVE-2026-154800 | Alta 8,2 | 15.5.0 | Otimizador próprio recebe TIFF controlado por terceiros via mesma origem, com risco de falta de memória e parada. |
+| [GHSA-v7pf-f7p7-pj9g](https://github.com/vercel/next.js/security/advisories/GHSA-v7pf-f7p7-pj9g) | CVE-2026-154810 | Moderada 6,0 | 15.2.1 | Prefetch de Link do App Router com href influenciado por terceiros pode executar script ao visualizar a página e ler dados autenticados. CSP e CORS influem. |
+| [GHSA-88fg-wmqf-r2vf](https://github.com/vercel/next.js/security/advisories/GHSA-88fg-wmqf-r2vf) | CVE-2026-154801 | Alta 8,2 | 15.5.0 | Em servidor próprio, GET contínuo de Route Handler sem HEAD explícito mantém produção sem consumo no HEAD automático, com perda de disponibilidade por memória. |
+| [GHSA-rq6j-fh97-5944](https://github.com/vercel/next.js/security/advisories/GHSA-rq6j-fh97-5944) | CVE-2026-154808 | Alta 8,2 | 15.0.0 | Em hospedagem própria, distDir servido como estático expõe artefatos e chave de Actions. Recuperar valores exige também o conteúdo cifrado correspondente. |
+| [GHSA-v3w4-h9c5-whmh](https://github.com/vercel/next.js/security/advisories/GHSA-v3w4-h9c5-whmh) | CVE-2026-154809 | Moderada 6,9 | 15.5.0 | Proxy autoriza por matcher de consulta e destino confia na guarda, mas interpreta outro valor de parâmetro repetido. Possível acesso indevido. |
+| [GHSA-4f2j-f7g9-g3gf](https://github.com/vercel/next.js/security/advisories/GHSA-4f2j-f7g9-g3gf) | CVE-2026-154798 | Alta 8,2 | 13.0.0 | Na Vercel, uma Server Action redireciona por rota interna para origem externa não confiável. Cabeçalhos de cache e token OIDC podem vazar, com possível comprometimento do cache e requisições indevidas. |
+
+### Matriz de exposição e prioridade
+
+[App Router](../../src/app) com componentes de servidor, raiz temporária e [prévia](../../src/app/design-system/page.tsx) protegida por NODE_ENV e notFound. Build estático inclusive para a rota gerada de erro. Favicon local. Sem rotas dinâmicas de produto, Actions, handlers próprios, Proxy, revalidação explícita, cache personalizado, fetch externo ou integração Supabase. A [configuração](../../next.config.mjs) só desativa agentRules e devIndicators, sem headers, redirects ou rewrites próprios. Não presumimos CSP protetora. Dev e start locais em loopback não comprovam isolamento em hospedagem futura.
+
+Inspeção estática em `node_modules/next/dist` da base. Em `server/image-optimizer/transform.js`, PNG é processado e TIFF não consta em BYPASS_TYPES. Em `server/route-modules/app-route/helpers/auto-implement-methods.js`, HEAD herda GET. Em `shared/lib/router/utils/prepare-destination.js`, matchHas pode escolher o último valor. Em `server/app-render/action-handler.js`, há fetch de redirecionamento, e em `client/app-dir/link.js`, suporte a prefetch. Esses trechos confirmam mecanismos parciais. Para distDir e confiança em certificados usamos o aviso e a configuração. Nenhuma exploração, interceptação ou sobrecarga foi ensaiada. A manifestação integral permanece sem confirmação experimental.
+
+A chave é o sufixo numérico da CVE acima. Em todas as linhas a **versão está incluída**. A significa “Aplicável, mas sem exposição identificada nas condições examinadas”. C significa “Condicional a determinado recurso ou configuração”. N significa “Não aplicável, mediante evidência” ao fluxo atual. Nenhum caso de “Aplicável com exposição identificada”. Confiança refere-se ao diagnóstico atual. A exposição futura é condicional, com confiança média porque implementação e hospedagem estão abertas.
+
+| CVE | Severidade | Hoje e controle observado | Exposição futura e risco residual | Confiança | Prioridade e motivo |
+|---|---|---|---|---|---|
+| 154810 | Moderada | C, sem Link com destino externo variável | RF08/16, links de conteúdo podem expor sessões administrativas por XSS | Alta | P1, navegação está entre os próximos componentes |
+| 154800 | Alta | A, otimizador padrão, sem upload ou rota que entregue bytes arbitrários | RF15, mídia de mesma origem pode parar o serviço | Alta | P2, corrigir antes de servir uploads |
+| 154799 | Alta | A, sem remotePatterns nem domínio remoto liberado | RF15, Storage com escrita não confiável pode interromper serviço | Alta | P2, antes de liberar origem remota |
+| 154809 | Moderada | C, sem Proxy nem recursos privados | RF11–18, acesso a agenda e leads se a guarda for exclusiva no Proxy | Alta | P2, antes de proteger operações privadas |
+| 154798 | Alta | C, sem Actions nem cadeia de redirects | RF07/11, perda de credenciais se adotados esse fluxo e a plataforma | Alta | P2, revisar antes de Actions e hospedagem |
+| 154801 | Alta | C, sem GET contínuo | RF06/12, indisponibilidade se houver streaming persistente | Alta | P2, antes de ativar streaming, dispensável para consulta pontual |
+| 154808 | Alta | N, saída padrão .next fora de public | Publicação incorreta pode expor chaves mesmo sem tela administrativa | Alta | P2, verificar raiz pública antes de publicar |
+| 154807 | Moderada | N, Webpack explícito e WOFF2 locais em globals.css | Troca simultânea de bundler e fontes pode contaminar build | Alta | P3, reabrir ao mudar pipeline ou origem das fontes |
+
+Nos [requisitos](../produto/requisitos-e-aceite.md), formulário alternativo, disponibilidade, eventos internos, gestão de mídia e administração com MFA são planejados. Reserva automática e login de clientes estão fora do escopo. D19 prevê Supabase, sem provisionamento. Antes de processar dados de responsáveis, validar destino e origem dos links, autorização no servidor, RLS e separação entre cache público e dados privados. Não coletar dados identificáveis de crianças. Manter as restrições de autorização de imagens. Actions, Proxy, streaming e exposição de Storage pelo otimizador são hipóteses. A agenda pública não deve revelar registros privados.
+
+### Candidatas e compatibilidade
+
+`npm view next versions --json` e metadados do [registro](https://registry.npmjs.org/next) indicaram apenas quatro estáveis superiores na série 16. [16.5.0](https://github.com/vercel/next.js/releases/tag/v16.5.0) e [16.5.1](https://github.com/vercel/next.js/releases/tag/v16.5.1) mantêm os oito. 16.5.2 e [16.5.3](https://github.com/vercel/next.js/releases/tag/v16.5.3) cobrem todos pelas faixas. A última inclui mudança em @next/mcp, sem benefício adicional comprovado para estes avisos. Sem novo aviso específico ou regressão impeditiva identificada nas fontes consultadas. Não houve ensaio de candidata. Nenhuma distribuição nova exigiu baixar artefatos. Reutilizamos a verificação de integridade da SEC-02B. SHA-256 local de cross-spawn confirmado novamente como `d491d28d390ba0da47cdf9b376f4adf1f1e1bec32ca2c201cbc2bfd6ea3119ce`.
+
+As quatro aceitam Node ≥20.9 e peers React/DOM ^19.0.0. Node 24.15.0 da CI e 24.22.3 local e React/DOM 19.3.1 atendem. O [guia da série 16](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/upgrading/version-16.mdx) admite --webpack. Não identificamos migração obrigatória adicional nem exigência de mudar npm 12.2.3. Conferidos manifesto, lock e árvore instalada. Em eventual SEC-03, atualizar pin e lock, avaliar alinhamento de @next/eslint-plugin-next 16.4.6, conferir transitivas e integridade. Revalidar regras e arquivos selecionados por ESLint 10.16.0 e typescript-eslint 8.74.0, tipos gerados com TypeScript 6.0.3, CSS do Tailwind e @tailwindcss/postcss 4.3.5 com PostCSS direto 8.5.34 e interno 8.5.23. Comparar rotas, CSS, fontes, cache e isolamento da prévia, repetir auditorias, build, suítes e CI Linux. Os testes atuais não cobrem os oito cenários.
+
+### Alternativas e encaminhamento
+
+O conjunto N reúne os oito avisos acima. O conjunto W conserva separadamente CVE-2026-137197 (resolução e PATHEXT), CVE-2026-137199 (repasse por lote) e CVE-2024-21538 (CPU no escape). Mantêm-se as condições, confiança e limitações da SEC-02B. Estimativas qualitativas para planejamento, sem autorização de execução.
+
+| Opção | Benefício e riscos remanescentes | Compatibilidade, esforço e efeito | Pré-requisito, evidência para homologação e reversão |
+|---|---|---|---|
+| A, manter até decisão antes da expansão | Evita regressão imediata, nenhuma correção, N e W | Stack atual, baixo, restringe avanço | Exigir decisão e inventário de rotas inalterado. Reabrir com mudança de entrada ou exposição e migrar para B |
+| B, avaliar 16.5.2 e comparar 16.5.3 | Corrige N, mantém W | Compatibilidade documental favorável, médio, reservar rodada antes da expansão | SEC-03 autorizada e matriz acima mais Windows. Reverter commit de atualização, restaurar lock e repetir npm ci e testes, reabrindo N |
+| C, distribuição conjunta | Nenhuma comprovada, N e W continuam até prova | Compatibilidade e esforço indeterminados, espera bloqueia avanço | Exigir GHSA, integridade, comparação estática de W e matriz B quando surgir versão. Mesma reversão de B |
+| D, restringir recursos | Reduz caminhos sem corrigir N ou W | Baixo enquanto ausentes, limita links, mídia e operações | Conferir configuração e revisão de entradas a cada mudança. Retirar restrições temporárias somente após correção validada |
+| E, aguardar upstream para W | Possível rodada única, nenhuma correção agora, posterga N | Baixo monitoramento, custo de atraso incerto | Rever a cada release ou antes de qualquer expansão, o que vier primeiro. Exigir evidência de C ou encerrar espera por B |
+
+**Recomendação técnica.** Sem P0 demonstrado. Propor antecipar a decisão sobre SEC-03 (B, P1), sem esperar correção de W. Até lá, manter loopback, fontes locais, saída privada, destinos fixos ou validados, sem mídia não confiável e sem argumentos externos em CLI. Se houver streaming, prever HEAD próprio. Aplicar autorização no destino independentemente de Proxy. Para TIFF e PNG, restringir entradas reduz exposição, sem substituir o patch. Reavaliar imediatamente se houver caminho ativo, mudança de hospedagem ou novo aviso.
+
+Na SEC-02D independente, seguir a matriz Windows da [SEC-02B](#caminhos-de-execução), incluindo PowerShell e cmd, node.exe e npm.cmd, espaços, PATHEXT, repasse de argumentos fictícios curtos, instalação, lint, tipos, Webpack e testes nos dois modos. Comparar com Linux e repetir em candidata somente sob autorização. Sem teste de exaustão. Para continuidade controlada, exigir revisão, homologação, decisão expressa sobre riscos e validação Windows, escopo autorizado e nova verificação antes de ativar cada recurso. Frontend não liberado.
