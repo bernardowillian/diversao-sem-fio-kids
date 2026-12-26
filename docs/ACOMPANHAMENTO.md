@@ -19,11 +19,12 @@ Fonte canônica do estado, das próximas ações e das pendências. Atualizado e
 | SEC-02C | Homologada e integrada em 26/12/2026 | [PR #8](https://github.com/bernardowillian/diversao-sem-fio-kids/pull/8), SHA homologado `e734718`, merge `6df718e`, [avisos](arquitetura/seguranca.md#sec-02c) |
 | SEC-03 | Integrada, preparação Linux encerrada (D41) | [PR #9](https://github.com/bernardowillian/diversao-sem-fio-kids/pull/9), merge `44f5b88`, [resultados e roteiro](arquitetura/seguranca.md#sec-03) |
 | DS-01 | Homologada e integrada | [PR #10](https://github.com/bernardowillian/diversao-sem-fio-kids/pull/10), merge `82c249f`, [fundamentos](design/design-system.md#16-fundamentos-do-design-system-em-código) |
-| NAV-01 | Ajustes finais aplicados (D44), homologação pendente | [Navbar](design/design-system.md#18-navbar-nav-01) |
+| NAV-01 | Homologada e integrada (D45) | [PR #11](https://github.com/bernardowillian/diversao-sem-fio-kids/pull/11), SHA `05ae24c`, merge `f0a4c8d3904cd1ad3433f68377bcba48e55ec565`, [Navbar](design/design-system.md#18-navbar-nav-01) |
+| HERO-01 | Implementada, homologação pendente | [Hero](design/design-system.md#19-hero-hero-01) |
 
 A homologação da ORG-01C foi parcial. A PR registra conferência das 25 páginas e dos 15 preços e testes dos protótipos em cópias sem `sandbox`. Essas verificações técnicas não comprovam homologação humana integral. O PDF otimizado perdeu as tags de acessibilidade e os protótipos não passaram por auditoria de acessibilidade. A divulgação das fotos no repositório é pública e cópias podem persistir após remoção (D37 e D39).
 
-Aprovação visual não equivale a aprovação comercial. O código atual tem a Navbar e a página temporária em `/`, além da prévia `/design-system`, disponível só em desenvolvimento. Nenhum requisito funcional do MVP foi concluído.
+Aprovação visual não equivale a aprovação comercial. O código atual tem a Navbar e a primeira versão da Hero em `/`, além da prévia `/design-system`, disponível só em desenvolvimento. Nenhum requisito funcional do MVP foi concluído.
 
 Detalhes das verificações da C01-T01 e da C02-T01: [controle histórico](historico/controle-de-desenvolvimento.md).
 
@@ -31,6 +32,7 @@ Detalhes das verificações da C01-T01 e da C02-T01: [controle histórico](histo
 
 Consultada em 26/12/2026, com conclusão `success`:
 
+- [`main` após a integração da PR #11](https://github.com/bernardowillian/diversao-sem-fio-kids/actions/runs/52015849092), SHA `f0a4c8d`.
 - [PR #9 antes do merge](https://github.com/bernardowillian/diversao-sem-fio-kids/actions/runs/51965543297) e [`main` após o merge](https://github.com/bernardowillian/diversao-sem-fio-kids/actions/runs/52000765355).
 - [PR #8 antes do merge](https://github.com/bernardowillian/diversao-sem-fio-kids/actions/runs/51962860039) e [`main` após o merge](https://github.com/bernardowillian/diversao-sem-fio-kids/actions/runs/51964509910).
 - [PR #7 antes do merge](https://github.com/bernardowillian/diversao-sem-fio-kids/actions/runs/51960245919) e [`main` após o merge](https://github.com/bernardowillian/diversao-sem-fio-kids/actions/runs/51961723264).
@@ -44,8 +46,8 @@ Histórico: antes, a execução na `main` havia falhado sem iniciar o job, com a
 
 ## Próximas ações
 
-1. Revisar e homologar a NAV-01, incluindo o navegador do Instagram em aparelho real.
-2. Após a homologação, iniciar a tarefa da Hero quando autorizada.
+1. Revisar e homologar a HERO-01, incluindo o navegador do Instagram em aparelho real.
+2. HERO-02 (fotografias autorizadas nas molduras), quando autorizada. O Footer vem depois da Hero (D45).
 
 A continuidade controlada em Linux dispensa a validação Windows da SEC-02D. A D41 não autoriza deploy nem aceitação irrestrita dos riscos.
 

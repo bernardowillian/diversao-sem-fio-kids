@@ -6,7 +6,7 @@ Fonte canônica das prioridades de produto e design ainda em evolução (D31, D3
 
 - Frontend público primeiro, em entregas incrementais.
 - Componentes reutilizáveis antes de expandir as páginas.
-- Navbar, footer e hero como primeiras áreas de desenvolvimento visual.
+- Primeiras áreas de desenvolvimento visual, nesta ordem: Navbar, Hero e Footer (D45).
 - Backend e administração retomados conforme a necessidade. Os requisitos deles continuam registrados.
 
 ## Referências
@@ -24,4 +24,4 @@ Fonte canônica das prioridades de produto e design ainda em evolução (D31, D3
 
 A [especificação do Design System](design-system.md#16-fundamentos-do-design-system-em-código) separa as seis cores da marca das cores funcionais. Nerko One 400 identifica títulos e chamadas expressivas. Nunito Sans atende à leitura e à interface.
 
-Fundos e Hero ocupam a largura total. Navbar e galerias usam largura fluida. Textos longos têm largura controlada. Validar a 200% de zoom em cada entrega. A DS-01 foi homologada. A [Navbar](design-system.md#18-navbar-nav-01) segue a direção de um caderno de brincadeiras que ganhou vida (D42) e prepara a Hero.
+Fundos e Hero ocupam a largura total. Navbar e galerias usam largura fluida. Textos longos têm largura controlada. Validar a 200% de zoom em cada entrega. A DS-01 foi homologada. A [Navbar](design-system.md#18-navbar-nav-01) segue a direção de um caderno de brincadeiras que ganhou vida (D42). A [Hero](design-system.md#19-hero-hero-01) continua o mesmo cenário (D46).

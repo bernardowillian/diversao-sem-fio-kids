@@ -1,6 +1,6 @@
 # Testes
 
-O [smoke test da fundação](fundacao.test.mjs) usa o executor nativo do Node.js. Consulta `/` e verifica HTTP 200, resposta HTML, idioma, título, aviso de desenvolvimento e diretiva de indexação. Também verifica HTTP 200, tipo de conteúdo e assinatura do favicon local.
+O [smoke test da fundação](fundacao.test.mjs) usa o executor nativo do Node.js. Consulta `/` e verifica HTTP 200, resposta HTML, idioma, título e diretiva de indexação. Confere que o nome é o único H1, em texto. Também verifica HTTP 200, tipo de conteúdo e assinatura do favicon local.
 
 Os [testes da Navbar](navbar.test.mjs) conferem no HTML os destinos, o salto para o conteúdo, o botão do menu os links de Instagram e WhatsApp e o destino do CTA. Menu, teclado, responsividade e movimento são verificados no navegador, fora da suíte.
 

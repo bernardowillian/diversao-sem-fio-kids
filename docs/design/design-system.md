@@ -149,7 +149,7 @@ A C02-T01 materializa esses tokens no [CSS global](../../src/app/globals.css) e 
 
 ## 18. Navbar (NAV-01)
 
-Implementada em [`src/components/navbar/`](../../src/components/navbar/navbar.tsx) e aplicada às páginas públicas pelo [layout do grupo `(site)`](../../src/app/%28site%29/layout.tsx). Aguarda homologação visual. Direção aprovada na [D42](../DECISOES.md).
+Implementada em [`src/components/navbar/`](../../src/components/navbar/navbar.tsx) e aplicada às páginas públicas pelo [layout do grupo `(site)`](../../src/app/%28site%29/layout.tsx). Homologada e integrada (D45). Direção aprovada na [D42](../DECISOES.md).
 
 | Item | Comportamento |
 |---|---|
@@ -164,7 +164,7 @@ Implementada em [`src/components/navbar/`](../../src/components/navbar/navbar.ts
 | Carrinho | SVG original e provisório que percorre o traçado da estrada (GSAP MotionPathPlugin), inclinando nas ondulações; rodas giram na proporção da distância, com suspensão leve. Travessia de 14 s, entrando e saindo de cena. Passa atrás dos elementos de navegação |
 | Nuvens | Cinco, atrás da navegação, com tamanhos, alturas, opacidades e velocidades diferentes (48 a 95 s) |
 | Sublinhado de giz | DrawSVGPlugin: escrito em 1 s no hover, no foco e na página ativa (também no menu móvel); apagado em 0,6 s. Interações rápidas continuam do ponto atual |
-| Pausa | Botão no canto superior direito para carrinho e nuvens. Eles também param com a faixa fora da viewport ou a aba oculta |
+| Pausa | Botão no canto superior direito para carrinho, nuvens e a Hero. Eles também param com a faixa fora da viewport ou a aba oculta |
 | Outros movimentos | Entrada com deslocamento, balanço do ícone do CTA, abertura e fechamento do menu; balão por menos de 5 s |
 | Movimento reduzido | Sem animação: carrinho e nuvens parados, riscos instantâneos, botão de pausa oculto |
 | Decorações | SVGs originais e provisórios: as ilustrações de `materiais/` seguem sem licença informada |
@@ -172,3 +172,23 @@ Implementada em [`src/components/navbar/`](../../src/components/navbar/navbar.ts
 A barra não é fixa na rolagem. Sem JavaScript, os links aparecem a partir de 64rem, mas o menu móvel não abre.
 
 Evidências: [320](evidencias/nav-01/navbar-320.png), [390](evidencias/nav-01/navbar-390.png), [768](evidencias/nav-01/navbar-768.png), [1024](evidencias/nav-01/navbar-1024.png), [1440 px](evidencias/nav-01/navbar-1440.png), menu em [320](evidencias/nav-01/menu-320.png) e [390](evidencias/nav-01/menu-390.png), [foco](evidencias/nav-01/foco-1280.png), [zoom de 200%](evidencias/nav-01/zoom200.png) e gravações em [desktop](evidencias/nav-01/navbar-desktop.webm), [celular](evidencias/nav-01/navbar-mobile.webm) e [carrinho de perto](evidencias/nav-01/carrinho-de-perto.webm).
+
+## 19. Hero (HERO-01)
+
+Implementada em [`src/components/hero/`](../../src/components/hero/hero.tsx), na página inicial. Aguarda homologação visual. Direção na [D46](../DECISOES.md).
+
+| Item | Comportamento |
+|---|---|
+| Cenário | Folha de caderno em largura total, sob a borda ondulada da Navbar, do céu ao creme |
+| Nome | Alfabeto próprio de um traço ([`glyphs.ts`](../../src/components/hero/glyphs.ts)), na ordem da escrita; seis cores da marca com sombra escura da mesma cor. Textura de cera por padrões SVG, sem filtros |
+| Escrita | DrawSVGPlugin, traço a traço, com duração pelo comprimento (cerca de 7 s no total), giz acompanhando a ponta e pó de giz |
+| Sequência | 0 s folha e bandeirolas; 0,5 s escrita; 1,5 s nuvens, balões, estrelas e rabiscos; 3 s colagens |
+| Colagens | Quatro molduras com desenhos originais (brincar, criar, imaginar, celebrar), reservadas para as fotos da HERO-02. Nenhuma fotografia |
+| Depois da abertura | Balanço de balões, nuvens e estrelas; camadas seguem o cursor; balões e recortes reagem a cursor e toque; botão "Escrever de novo" |
+| Pausa | O botão da Navbar pausa também a abertura e os movimentos da Hero. Param ainda fora da viewport e com a aba oculta |
+| Acessibilidade | H1 em texto ("Diversão Sem Fio Kids"); desenhos ocultos de leitores de tela; nada espera a animação |
+| Movimento reduzido ou sem JavaScript | Composição final estática desde o início. Se o script não carregar, o conteúdo aparece após 6 s |
+
+A abertura recomeça a cada visita à página inicial.
+
+Evidências: gravações em [desktop](evidencias/hero-01/abertura-desktop.webm) e [celular](evidencias/hero-01/abertura-mobile.webm); durante a escrita em [1440](evidencias/hero-01/escrevendo-1440.png) e [390 px](evidencias/hero-01/escrevendo-390.png); composição final em [320](evidencias/hero-01/hero-320.png), [390](evidencias/hero-01/hero-390.png), [768](evidencias/hero-01/hero-768.png), [1024](evidencias/hero-01/hero-1024.png), [1440 px](evidencias/hero-01/hero-1440.png), [zoom de 200%](evidencias/hero-01/zoom200.png) e [movimento reduzido](evidencias/hero-01/movimento-reduzido.png).

@@ -4,9 +4,10 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { Pause, Play } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 
 import { motionAllowed } from "@/lib/motion";
+import { setPaused, usePaused } from "@/lib/pause";
 import { navigation } from "@/lib/site";
 
 import { Balloon } from "./decorations";
@@ -22,7 +23,7 @@ gsap.registerPlugin(useGSAP);
 export function Navbar() {
   const pathname = usePathname();
   const root = useRef<HTMLElement>(null);
-  const [paused, setPaused] = useState(false);
+  const paused = usePaused();
   const PauseIcon = paused ? Play : Pause;
 
   // Só movimento e escala na entrada: o conteúdo nunca fica invisível.

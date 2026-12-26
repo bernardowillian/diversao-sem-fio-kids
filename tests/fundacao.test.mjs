@@ -5,7 +5,7 @@ import { URL } from "node:url";
 
 const baseUrl = env.TEST_BASE_URL ?? "http://127.0.0.1:3000";
 
-test("a rota raiz serve a página temporária em pt-BR", async () => {
+test("a rota raiz serve a Hero em pt-BR", async () => {
   const response = await globalThis.fetch(new URL("/", baseUrl), {
     signal: globalThis.AbortSignal.timeout(15_000),
   });
@@ -16,8 +16,10 @@ test("a rota raiz serve a página temporária em pt-BR", async () => {
   const html = await response.text();
   assert.match(html, /<html\b[^>]*\blang="pt-BR"/);
   assert.match(html, /<title>Diversão Sem Fio Kids<\/title>/);
-  assert.match(html, /<main\b[^>]*>\s*<h1\b[^>]*>Diversão Sem Fio Kids<\/h1>/);
-  assert.match(html, /<p\b[^>]*>Ambiente de desenvolvimento<\/p>/);
+  assert.match(html, /<main\b[^>]*>\s*<section\b/);
+  // O nome é um título de texto; o desenho em giz é decoração.
+  assert.match(html, /<h1\b[^>]*><span class="sr-only">Diversão Sem Fio Kids<\/span>/);
+  assert.equal(html.match(/<h1\b/g)?.length, 1);
   assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
 });
 
