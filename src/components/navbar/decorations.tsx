@@ -40,22 +40,54 @@ export function Star({ className }: Props) {
   );
 }
 
-/** Borda inferior ondulada: recorte na cor da barra e um pesponto de caderno. */
+/** Traçado da estrada, em um viewBox de 1440 x 40 esticado na largura da barra. */
+export const roadPath = "M0 14C90 32 150 34 270 18S460 2 580 18 790 32 900 16 1090 4 1180 18 1360 28 1440 10";
+
+/** Borda inferior ondulada: recorte na cor da barra e uma estradinha de caderno. */
 export function Wave({ className }: Props) {
   return (
-    <svg aria-hidden="true" focusable="false" viewBox="0 0 1440 40" preserveAspectRatio="none" className={className}>
+    <svg data-wave aria-hidden="true" focusable="false" viewBox="0 0 1440 40" preserveAspectRatio="none" className={className}>
       <path
         d="M0 0H1440V16C1360 34 1270 38 1180 24S1010 6 900 22 700 40 580 24 390 8 270 24 90 38 0 20Z"
         fill="var(--color-surface-sky)"
       />
+      <path d={roadPath} fill="none" stroke="var(--color-ink-muted)" strokeWidth="5" vectorEffect="non-scaling-stroke" />
       <path
-        d="M0 14C90 32 150 34 270 18S460 2 580 18 790 32 900 16 1090 4 1180 18 1360 28 1440 10"
+        d={roadPath}
         fill="none"
         stroke="var(--color-surface-white)"
-        strokeWidth="2"
+        strokeWidth="1.5"
         strokeDasharray="7 7"
         vectorEffect="non-scaling-stroke"
       />
+    </svg>
+  );
+}
+
+function Wheel({ x }: { x: number }) {
+  return (
+    <g data-wheel>
+      <circle cx={x} cy="29" r="9" fill="var(--color-ink-default)" />
+      <circle cx={x} cy="29" r="4.500" fill="var(--color-surface-white)" />
+      <path d={`M${x - 4.5} 29h9M${x} 24.500v9`} stroke="var(--color-ink-muted)" strokeWidth="1.500" />
+    </g>
+  );
+}
+
+/** Carrinho original e provisório, virado para a direita. */
+export function Car({ className }: Props) {
+  return (
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 64 38.5" overflow="visible" className={className}>
+      <g data-car-body stroke="var(--color-ink-default)" strokeWidth="1.800" strokeLinejoin="round" strokeLinecap="round">
+        <path d="M15 17V3" fill="none" />
+        <path d="M15 3 3 6.500 15 10Z" fill="var(--color-brand-pink)" />
+        <path d="M22 17c1-8 5-11 11-11s9 4 11 11" fill="var(--color-surface-white)" />
+        <path d="M5 28v-7c0-3 2-4 5-4h38c8 0 13 3 13 8v3Z" fill="var(--color-brand-yellow)" />
+        <path d="M7 29c0-11 17-11 17 0M40 29c0-11 17-11 17 0" fill="var(--color-brand-coral)" />
+        <circle cx="58" cy="23" r="1.500" fill="var(--color-surface-white)" />
+      </g>
+      <Wheel x={15} />
+      <Wheel x={49} />
     </svg>
   );
 }

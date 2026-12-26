@@ -20,6 +20,7 @@ test("a navbar entrega os destinos previstos, o salto de conteúdo e o CTA", asy
   assert.match(header, /aria-current="page"[^>]*href="\/"/);
   assert.match(header, /aria-label="Abrir menu"/);
   assert.match(header, /Solicitar/);
+  assert.match(header, /aria-label="Pausar animações decorativas"/);
   // O número comercial não foi validado (D22).
   assert.doesNotMatch(html, /wa\.me|api\.whatsapp\.com/);
 });

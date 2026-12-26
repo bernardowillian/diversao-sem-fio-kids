@@ -19,7 +19,7 @@ Fonte canônica do estado, das próximas ações e das pendências. Atualizado e
 | SEC-02C | Homologada e integrada em 26/12/2026 | [PR #8](https://github.com/bernardowillian/diversao-sem-fio-kids/pull/8), SHA homologado `e734718`, merge `6df718e`, [avisos](arquitetura/seguranca.md#sec-02c) |
 | SEC-03 | Integrada, preparação Linux encerrada (D41) | [PR #9](https://github.com/bernardowillian/diversao-sem-fio-kids/pull/9), merge `44f5b88`, [resultados e roteiro](arquitetura/seguranca.md#sec-03) |
 | DS-01 | Homologada e integrada | [PR #10](https://github.com/bernardowillian/diversao-sem-fio-kids/pull/10), merge `82c249f`, [fundamentos](design/design-system.md#16-fundamentos-do-design-system-em-código) |
-| NAV-01 | Em revisão, homologação visual pendente | [Navbar](design/design-system.md#18-navbar-nav-01) |
+| NAV-01 | Refinada (D43), nova homologação visual pendente | [Navbar](design/design-system.md#18-navbar-nav-01) |
 
 A homologação da ORG-01C foi parcial. A PR registra conferência das 25 páginas e dos 15 preços e testes dos protótipos em cópias sem `sandbox`. Essas verificações técnicas não comprovam homologação humana integral. O PDF otimizado perdeu as tags de acessibilidade e os protótipos não passaram por auditoria de acessibilidade. A divulgação das fotos no repositório é pública e cópias podem persistir após remoção (D37 e D39).
 

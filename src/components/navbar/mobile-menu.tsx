@@ -7,15 +7,26 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 import { Sheet, SheetClose, SheetContent, SheetOverlay, SheetPortal, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { chalk } from "@/lib/chalk";
 import { prefersReducedMotion } from "@/lib/motion";
 import { navigation } from "@/lib/site";
 
+import { ChalkLine } from "./chalk-line";
 import { Balloon, Star } from "./decorations";
 import { QuoteButton } from "./quote-button";
 
 gsap.registerPlugin(useGSAP);
 
 const stickers = ["bg-surface-sun", "bg-surface-mint", "bg-surface-rose", "bg-surface-lilac"];
+
+/** Escrito quando o painel termina de entrar. */
+function ActiveLine() {
+  const line = useRef<SVGPathElement>(null);
+  useGSAP(() => {
+    if (line.current) chalk(line.current, true, 0.35);
+  });
+  return <ChalkLine ref={line} className="absolute inset-x-0 -bottom-0.5 h-2 w-full" />;
+}
 
 export function MobileMenu({ pathname }: { pathname: string }) {
   const [open, setOpen] = useState(false);
@@ -97,9 +108,12 @@ export function MobileMenu({ pathname }: { pathname: string }) {
                       prefetch={false}
                       onClick={leave}
                       aria-current={pathname === href ? "page" : undefined}
-                      className={`flex min-h-12 items-center justify-between gap-3 rounded-card px-4 font-heading text-heading-3 text-ink-default shadow-soft aria-[current=page]:underline aria-[current=page]:decoration-action-primary aria-[current=page]:decoration-4 aria-[current=page]:underline-offset-4 ${stickers[index % stickers.length]} ${index % 2 ? "rotate-1" : "-rotate-1"}`}
+                      className={`flex min-h-12 items-center justify-between gap-3 rounded-card px-4 font-heading text-heading-3 text-ink-default shadow-soft ${stickers[index % stickers.length]} ${index % 2 ? "rotate-1" : "-rotate-1"}`}
                     >
-                      {label}
+                      <span className="relative pb-1">
+                        {label}
+                        {pathname === href ? <ActiveLine /> : null}
+                      </span>
                       {pathname === href ? <Star className="size-6" /> : null}
                     </Link>
                   </li>

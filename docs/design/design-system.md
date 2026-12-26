@@ -153,15 +153,20 @@ Implementada em [`src/components/navbar/`](../../src/components/navbar/navbar.ts
 
 | Item | Comportamento |
 |---|---|
-| Cenário | Faixa `surface.sky` em largura total, onda SVG com pesponto, nuvens; conteúdo em `layout-fluid`. A onda se sobrepõe ao que vier abaixo, para receber a Hero |
+| Cenário | Faixa `surface.sky` em largura total, onda SVG com estrada tracejada, nuvens em movimento; conteúdo em `layout-fluid`. A onda se sobrepõe ao que vier abaixo, para receber a Hero |
 | Logotipo | Assinatura tipográfica provisória em adesivo inclinado, até o original ser fornecido |
 | Destinos | Os da [seção 9 dos fluxos](fluxos.md#9-sitemap-e-arquitetura-de-informação), em [`src/lib/site.ts`](../../src/lib/site.ts) |
 | CTA | "Solicitar orçamento" ("Orçamento" no celular). Leva a `/contato` enquanto o número de WhatsApp não for validado (D22) |
 | Largura | A partir de 64rem, links em linha; abaixo, CTA visível e menu em painel lateral |
 | Menu móvel | Dialog do Radix no padrão Sheet do shadcn/ui: foco retido, Esc, clique fora, retorno do foco, fecha ao seguir link ou ao alargar a tela |
-| Movimento | Entrada com deslocamento, risco de giz nos links, balanço do ícone do CTA, abertura e fechamento do menu; balão e estrela por menos de 5 s, sem repetição infinita. Sem animação com movimento reduzido |
+| Carrinho | SVG original e provisório que percorre o traçado da estrada (GSAP MotionPathPlugin), inclinando nas ondulações; rodas giram na proporção da distância, com suspensão leve. Travessia de 14 s, entrando e saindo de cena. Passa atrás dos elementos de navegação |
+| Nuvens | Cinco, atrás da navegação, com tamanhos, alturas, opacidades e velocidades diferentes (48 a 95 s) |
+| Sublinhado de giz | DrawSVGPlugin: escrito em 1 s no hover, no foco e na página ativa (também no menu móvel); apagado em 0,6 s. Interações rápidas continuam do ponto atual |
+| Pausa | Botão no canto superior direito para carrinho e nuvens. Eles também param com a faixa fora da viewport ou a aba oculta |
+| Outros movimentos | Entrada com deslocamento, balanço do ícone do CTA, abertura e fechamento do menu; balão e estrela por menos de 5 s |
+| Movimento reduzido | Sem animação: carrinho e nuvens parados, riscos instantâneos, botão de pausa oculto |
 | Decorações | SVGs originais e provisórios: as ilustrações de `materiais/` seguem sem licença informada |
 
 A barra não é fixa na rolagem. Sem JavaScript, os links aparecem a partir de 64rem, mas o menu móvel não abre.
 
-Evidências: [320](evidencias/nav-01/navbar-320.png), [390](evidencias/nav-01/navbar-390.png), [768](evidencias/nav-01/navbar-768.png), [1024](evidencias/nav-01/navbar-1024.png), [1440 px](evidencias/nav-01/navbar-1440.png), menu em [320](evidencias/nav-01/menu-320.png) e [390](evidencias/nav-01/menu-390.png), [foco](evidencias/nav-01/foco-1280.png), [zoom de 200%](evidencias/nav-01/zoom200.png) e gravações em [desktop](evidencias/nav-01/navbar-desktop.webm) e [celular](evidencias/nav-01/navbar-mobile.webm).
+Evidências: [320](evidencias/nav-01/navbar-320.png), [390](evidencias/nav-01/navbar-390.png), [768](evidencias/nav-01/navbar-768.png), [1024](evidencias/nav-01/navbar-1024.png), [1440 px](evidencias/nav-01/navbar-1440.png), menu em [320](evidencias/nav-01/menu-320.png) e [390](evidencias/nav-01/menu-390.png), [foco](evidencias/nav-01/foco-1280.png), [zoom de 200%](evidencias/nav-01/zoom200.png) e gravações em [desktop](evidencias/nav-01/navbar-desktop.webm), [celular](evidencias/nav-01/navbar-mobile.webm) e [carrinho de perto](evidencias/nav-01/carrinho-de-perto.webm).

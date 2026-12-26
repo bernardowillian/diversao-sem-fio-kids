@@ -1,25 +1,37 @@
 "use client";
 
+import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import Link from "next/link";
 import { useRef } from "react";
 
-import { prefersReducedMotion } from "@/lib/motion";
+import { chalk } from "@/lib/chalk";
 import { useHighlight } from "@/lib/use-highlight";
+
+import { ChalkLine } from "./chalk-line";
+
+gsap.registerPlugin(useGSAP);
 
 type Props = { href: string; label: string; current: boolean };
 
-/** Link com um risco de giz desenhado sob o texto no hover e no foco. */
+/** Link com um risco de giz escrito sob o texto no hover, no foco e na página ativa. */
 export function NavLink({ href, label, current }: Props) {
   const link = useRef<HTMLAnchorElement>(null);
+  const line = useRef<SVGPathElement>(null);
+
+  useGSAP(
+    () => {
+      const element = link.current;
+      if (!line.current || !element) return;
+      const active = current || element.matches(":hover, :focus-visible");
+      // A espera deixa a entrada da barra terminar antes da escrita.
+      chalk(line.current, active, current ? 0.45 : 0);
+    },
+    { dependencies: [current] },
+  );
 
   useHighlight(link, (element, active) => {
-    gsap.to(element.querySelector("path"), {
-      strokeDashoffset: active || element.hasAttribute("aria-current") ? 0 : 1,
-      duration: prefersReducedMotion() ? 0 : 0.35,
-      ease: "power2.out",
-      overwrite: true,
-    });
+    if (line.current) chalk(line.current, active || element.hasAttribute("aria-current"));
   });
 
   return (
@@ -32,18 +44,7 @@ export function NavLink({ href, label, current }: Props) {
       className="relative inline-flex min-h-11 items-center rounded-field px-2 text-ui font-bold whitespace-nowrap text-ink-default xl:px-3 xl:text-body"
     >
       {label}
-      <svg aria-hidden="true" focusable="false" viewBox="0 0 100 10" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-1.5 bottom-1 h-2 w-[calc(100%-0.75rem)]">
-        <path
-          d="M2 6C18 2 30 9 46 5s30-3 52 1"
-          fill="none"
-          stroke="var(--color-action-primary)"
-          strokeWidth="3"
-          strokeLinecap="round"
-          pathLength={1}
-          strokeDasharray="1 2"
-          strokeDashoffset={current ? 0 : 1}
-        />
-      </svg>
+      <ChalkLine ref={line} className="absolute inset-x-1.5 bottom-1 h-2 w-[calc(100%-0.75rem)]" />
     </Link>
   );
 }

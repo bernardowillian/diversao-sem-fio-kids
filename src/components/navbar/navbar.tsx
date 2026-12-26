@@ -2,23 +2,27 @@
 
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { Pause, Play } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
 import { motionAllowed } from "@/lib/motion";
 import { navigation } from "@/lib/site";
 
-import { Balloon, Cloud, Star, Wave } from "./decorations";
+import { Balloon, Star } from "./decorations";
 import { Logo } from "./logo";
 import { MobileMenu } from "./mobile-menu";
 import { NavLink } from "./nav-link";
 import { QuoteButton } from "./quote-button";
+import { Scenery } from "./scenery";
 
 gsap.registerPlugin(useGSAP);
 
 export function Navbar() {
   const pathname = usePathname();
   const root = useRef<HTMLElement>(null);
+  const [paused, setPaused] = useState(false);
+  const PauseIcon = paused ? Play : Pause;
 
   // Só movimento e escala na entrada: o conteúdo nunca fica invisível.
   useGSAP(
@@ -34,12 +38,9 @@ export function Navbar() {
   );
 
   return (
-    <header ref={root} className="layout-full relative z-10 mb-[clamp(0.875rem,2.5vw,2.25rem)] bg-surface-sky font-body">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <Cloud className="absolute top-1 left-[22%] hidden h-7 w-auto opacity-80 sm:block" />
-        <Cloud className="absolute right-[30%] -bottom-1 hidden h-5 w-auto opacity-70 md:block" />
-      </div>
-      <div className="layout-fluid relative flex min-h-20 flex-wrap items-center justify-between gap-x-1 gap-y-2 py-2 sm:gap-4 lg:min-h-24">
+    <header ref={root} className="layout-full relative z-10 mb-(--wave-height) bg-surface-sky font-body [--wave-height:clamp(0.875rem,2.5vw,2.25rem)]">
+      <Scenery paused={paused} />
+      <div className="layout-fluid relative flex min-h-20 flex-wrap items-center justify-between gap-x-1 gap-y-2 pt-6 pb-5 sm:gap-4 lg:min-h-24 lg:py-4">
         <div data-nav-enter className="flex items-center gap-2">
           <Logo />
           <span data-nav-float className="hidden sm:block">
@@ -63,7 +64,17 @@ export function Navbar() {
           <MobileMenu pathname={pathname} />
         </div>
       </div>
-      <Wave className="pointer-events-none absolute top-[calc(100%-1px)] left-0 h-[clamp(0.875rem,2.5vw,2.25rem)] w-full" />
+      {/* Parar os movimentos contínuos (WCAG 2.2.2). Com movimento reduzido não há o que parar. */}
+      <button
+        type="button"
+        aria-label="Pausar animações decorativas"
+        aria-pressed={paused}
+        title={paused ? "Retomar animações" : "Pausar animações"}
+        onClick={() => setPaused(!paused)}
+        className="absolute top-0.5 right-0.5 inline-flex size-6 cursor-pointer items-center justify-center rounded-pill bg-surface-white/80 text-ink-default hover:bg-surface-white motion-reduce:hidden"
+      >
+        <PauseIcon aria-hidden="true" className="size-3" />
+      </button>
     </header>
   );
 }
