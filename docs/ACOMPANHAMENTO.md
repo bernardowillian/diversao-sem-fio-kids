@@ -18,11 +18,12 @@ Fonte canônica do estado, das próximas ações e das pendências. Atualizado e
 | SEC-02B | Revisada, homologada e integrada em 26/12/2026 | [PR #7](https://github.com/bernardowillian/diversao-sem-fio-kids/pull/7), SHA homologado `e5ef34704a5b6da0358525f1e0bc754a855591a1`, merge `91efdcb904cabe547ad403c92425e391457bb878`, [diagnóstico](arquitetura/seguranca.md#sec-02b) |
 | SEC-02C | Homologada e integrada em 26/12/2026 | [PR #8](https://github.com/bernardowillian/diversao-sem-fio-kids/pull/8), SHA homologado `e734718`, merge `6df718e`, [avisos](arquitetura/seguranca.md#sec-02c) |
 | SEC-03 | Integrada, preparação Linux encerrada (D41) | [PR #9](https://github.com/bernardowillian/diversao-sem-fio-kids/pull/9), merge `44f5b88`, [resultados e roteiro](arquitetura/seguranca.md#sec-03) |
-| DS-01 | Em revisão, homologação visual pendente | [Fundamentos](design/design-system.md#16-fundamentos-do-design-system-em-código) |
+| DS-01 | Homologada e integrada | [PR #10](https://github.com/bernardowillian/diversao-sem-fio-kids/pull/10), merge `82c249f`, [fundamentos](design/design-system.md#16-fundamentos-do-design-system-em-código) |
+| NAV-01 | Em revisão, homologação visual pendente | [Navbar](design/design-system.md#18-navbar-nav-01) |
 
 A homologação da ORG-01C foi parcial. A PR registra conferência das 25 páginas e dos 15 preços e testes dos protótipos em cópias sem `sandbox`. Essas verificações técnicas não comprovam homologação humana integral. O PDF otimizado perdeu as tags de acessibilidade e os protótipos não passaram por auditoria de acessibilidade. A divulgação das fotos no repositório é pública e cópias podem persistir após remoção (D37 e D39).
 
-Aprovação visual não equivale a aprovação comercial. O código atual tem a página temporária em `/` e a prévia `/design-system`, disponível só em desenvolvimento. Nenhum requisito funcional do MVP foi concluído.
+Aprovação visual não equivale a aprovação comercial. O código atual tem a Navbar e a página temporária em `/`, além da prévia `/design-system`, disponível só em desenvolvimento. Nenhum requisito funcional do MVP foi concluído.
 
 Detalhes das verificações da C01-T01 e da C02-T01: [controle histórico](historico/controle-de-desenvolvimento.md).
 
@@ -43,8 +44,8 @@ Histórico: antes, a execução na `main` havia falhado sem iniciar o job, com a
 
 ## Próximas ações
 
-1. Revisar a DS-01 e homologar a prévia local nas larguras previstas e com zoom de 200%.
-2. Após revisão e homologação, iniciar a tarefa da Navbar quando autorizada.
+1. Revisar e homologar a NAV-01, incluindo o navegador do Instagram em aparelho real.
+2. Após a homologação, iniciar a tarefa da Hero quando autorizada.
 
 A continuidade controlada em Linux dispensa a validação Windows da SEC-02D. A D41 não autoriza deploy nem aceitação irrestrita dos riscos.
 
@@ -58,5 +59,6 @@ Cada tarefa depende de autorização.
 | Validações comerciais, incluindo o número de WhatsApp | Abertas: [perguntas à proprietária](produto/visao-e-escopo.md#24-questões-a-validar-com-a-proprietária) |
 | Acessibilidade e desempenho | Auditoria WCAG ampla, navegador do Instagram em aparelho real e peso da home dependem das telas de produto |
 | CI e hardening | Avaliar fixação das Actions por SHA e cache |
+| Navbar | Falta o logotipo original e o número de WhatsApp validado. `/pacotes`, `/galeria`, `/agenda`, `/contato` e as âncoras ainda não existem |
 | Licenças de ilustrações, fotos de produtos e elementos do Canva | Autoria e termos não informados; confirmar antes de usar no site ([inventário](../materiais/README.md)) |
 | Hospedagem comercial | Adiada para a etapa final (D24) |

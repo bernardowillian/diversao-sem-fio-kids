@@ -10,6 +10,7 @@ Fonte canônica da stack implementada e da arquitetura proposta. A seção “Fu
 | Aplicação | Next.js 16.5.3, React e React DOM 19.3.1 | App Router em `src/app` e página raiz pré-renderizada |
 | Tipagem | TypeScript 6.0.3, `@types/node` 24.19.4, `@types/react` 19.3.3 e `@types/react-dom` 19.3.0 | Verificação estrita e tipos do framework |
 | Estilos | Tailwind CSS e `@tailwindcss/postcss` 4.3.5, PostCSS 8.5.34 | Integração v4 com detecção limitada a `src/` |
+| Interface e movimento | GSAP 3.15.1, `@gsap/react` 2.1.2, `@radix-ui/react-dialog` 1.3.7 (base do Sheet do shadcn/ui), `lucide-react` 1.96.0 | NAV-01 (D42). GSAP usa a [licença própria sem custo](https://gsap.com/standard-license), que não é de código aberto |
 | Lint | ESLint 10.16.0, `@eslint/js` 10.0.1, plugin Next 16.5.3, TypeScript ESLint 8.74.0 e React Hooks 7.1.1 | Regras compatíveis de JavaScript, TypeScript, Next.js e React Hooks |
 | Teste e CI | `node:test` do Node 24, checkout v6, setup-node v6 | Smoke test HTTP sem executor adicional. CI com instalação, lint, tipos, build e teste local no runner |
 

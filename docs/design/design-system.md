@@ -143,6 +143,25 @@ Os intervalos entre seções usam `clamp()` em 48–64 px no mobile e 72–96 px
 | Footer: foguete | Pequeno trajeto se acionado por interação decorativa opcional, sem ação principal | Assinatura | V2; não criar botão sem propósito; estático no MVP |
 | Admin | Fade/feedback 100–180ms, skeleton sem movimento se reduced | Produtividade | Nada de loops, confete ou parallax; salvamento sempre textual |
 
-**Tokens de movimento:** instant 0; fast 120ms; base 180ms; medium 240ms; reveal 350ms; decorative 700–900ms; easing-out `cubic-bezier(.2,.75,.25,1)`; easing-in-out `.4,0,.2,1`. Movimento reduzido: deslocamentos e loops desligados, estados instantâneos, informação preservada. Usar CSS e SVG primeiro, Motion apenas quando componente precisa de estado/transição; GSAP/Lottie não necessários no MVP. Pausar animações fora da viewport; evitar animações em largura/altura de múltiplos elementos, filtros pesados, listeners contínuos e dependência da rolagem. Se movimento automático durar mais de 5s, fornecer pausa quando aplicável ou evitar. Decoração não pode atrasar LCP ou CTA.
+**Tokens de movimento:** instant 0; fast 120ms; base 180ms; medium 240ms; reveal 350ms; decorative 700–900ms; easing-out `cubic-bezier(.2,.75,.25,1)`; easing-in-out `.4,0,.2,1`. Movimento reduzido: deslocamentos e loops desligados, estados instantâneos, informação preservada. GSAP é a ferramenta principal de animação (D42), com limpeza por `useGSAP` e respeito a movimento reduzido; CSS e SVG para formas e transições simples; Lottie não é necessário no MVP. Pausar animações fora da viewport; evitar animações em largura/altura de múltiplos elementos, filtros pesados, listeners contínuos e dependência da rolagem. Se movimento automático durar mais de 5s, fornecer pausa quando aplicável ou evitar. Decoração não pode atrasar LCP ou CTA.
 
 A C02-T01 materializa esses tokens no [CSS global](../../src/app/globals.css) e demonstra uma transição de cor de 120 ms na [prévia local](../../README.md#execução-local). A preferência de movimento reduzido zera a duração. As animações de produto da tabela permanecem planejadas.
+
+## 18. Navbar (NAV-01)
+
+Implementada em [`src/components/navbar/`](../../src/components/navbar/navbar.tsx) e aplicada às páginas públicas pelo [layout do grupo `(site)`](../../src/app/%28site%29/layout.tsx). Aguarda homologação visual. Direção aprovada na [D42](../DECISOES.md).
+
+| Item | Comportamento |
+|---|---|
+| Cenário | Faixa `surface.sky` em largura total, onda SVG com pesponto, nuvens; conteúdo em `layout-fluid`. A onda se sobrepõe ao que vier abaixo, para receber a Hero |
+| Logotipo | Assinatura tipográfica provisória em adesivo inclinado, até o original ser fornecido |
+| Destinos | Os da [seção 9 dos fluxos](fluxos.md#9-sitemap-e-arquitetura-de-informação), em [`src/lib/site.ts`](../../src/lib/site.ts) |
+| CTA | "Solicitar orçamento" ("Orçamento" no celular). Leva a `/contato` enquanto o número de WhatsApp não for validado (D22) |
+| Largura | A partir de 64rem, links em linha; abaixo, CTA visível e menu em painel lateral |
+| Menu móvel | Dialog do Radix no padrão Sheet do shadcn/ui: foco retido, Esc, clique fora, retorno do foco, fecha ao seguir link ou ao alargar a tela |
+| Movimento | Entrada com deslocamento, risco de giz nos links, balanço do ícone do CTA, abertura e fechamento do menu; balão e estrela por menos de 5 s, sem repetição infinita. Sem animação com movimento reduzido |
+| Decorações | SVGs originais e provisórios: as ilustrações de `materiais/` seguem sem licença informada |
+
+A barra não é fixa na rolagem. Sem JavaScript, os links aparecem a partir de 64rem, mas o menu móvel não abre.
+
+Evidências: [320](evidencias/nav-01/navbar-320.png), [390](evidencias/nav-01/navbar-390.png), [768](evidencias/nav-01/navbar-768.png), [1024](evidencias/nav-01/navbar-1024.png), [1440 px](evidencias/nav-01/navbar-1440.png), menu em [320](evidencias/nav-01/menu-320.png) e [390](evidencias/nav-01/menu-390.png), [foco](evidencias/nav-01/foco-1280.png), [zoom de 200%](evidencias/nav-01/zoom200.png) e gravações em [desktop](evidencias/nav-01/navbar-desktop.webm) e [celular](evidencias/nav-01/navbar-mobile.webm).

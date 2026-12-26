@@ -17,11 +17,11 @@ Fonte canônica das prioridades de produto e design ainda em evolução (D31, D3
 ## Experiência desejada
 
 - Infantil, lúdica, imersiva e interativa.
-- Há interesse em animações. A biblioteca será escolhida conforme necessidades reais.
+- Animações com GSAP (D42).
 - Acessibilidade, desempenho e movimento reduzido são preservados.
 
 ## Fundamentos aprovados (DS-01, D40)
 
 A [especificação do Design System](design-system.md#16-fundamentos-do-design-system-em-código) separa as seis cores da marca das cores funcionais. Nerko One 400 identifica títulos e chamadas expressivas. Nunito Sans atende à leitura e à interface.
 
-Fundos e Hero ocupam a largura total. Navbar e galerias usam largura fluida. Textos longos têm largura controlada. Validar a 200% de zoom em cada entrega. A Navbar será a próxima tarefa após revisão e homologação da DS-01.
+Fundos e Hero ocupam a largura total. Navbar e galerias usam largura fluida. Textos longos têm largura controlada. Validar a 200% de zoom em cada entrega. A DS-01 foi homologada. A [Navbar](design-system.md#18-navbar-nav-01) segue a direção de um caderno de brincadeiras que ganhou vida (D42) e prepara a Hero.
