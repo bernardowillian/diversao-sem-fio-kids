@@ -285,3 +285,53 @@ O conjunto N reúne os oito avisos acima. O conjunto W conserva separadamente CV
 **Recomendação técnica.** Sem P0 demonstrado. Propor antecipar a decisão sobre SEC-03 (B, P1), sem esperar correção de W. Até lá, manter loopback, fontes locais, saída privada, destinos fixos ou validados, sem mídia não confiável e sem argumentos externos em CLI. Se houver streaming, prever HEAD próprio. Aplicar autorização no destino independentemente de Proxy. Para TIFF e PNG, restringir entradas reduz exposição, sem substituir o patch. Reavaliar imediatamente se houver caminho ativo, mudança de hospedagem ou novo aviso.
 
 Na SEC-02D independente, seguir a matriz Windows da [SEC-02B](#caminhos-de-execução), incluindo PowerShell e cmd, node.exe e npm.cmd, espaços, PATHEXT, repasse de argumentos fictícios curtos, instalação, lint, tipos, Webpack e testes nos dois modos. Comparar com Linux e repetir em candidata somente sob autorização. Sem teste de exaustão. Para continuidade controlada, exigir revisão, homologação, decisão expressa sobre riscos e validação Windows, escopo autorizado e nova verificação antes de ativar cada recurso. Frontend não liberado.
+
+## SEC-03
+
+Em 26/12/2026, Next.js e @next/eslint-plugin-next passaram de 16.4.6 para [16.5.3](https://github.com/vercel/next.js/releases/tag/v16.5.3), última estável no npm, compatível com Node 24 e React/DOM 19.3.1. Preferimos o patch estável mais recente da mesma série. A mudança adicional de @next/mcp não acrescenta correção conhecida aos oito casos. Os [avisos oficiais](https://github.com/vercel/next.js/security/advisories) vinculados na SEC-02C confirmam [16.5.2](https://github.com/vercel/next.js/releases/tag/v16.5.2) como primeiro patch da série 16 para CVE-2026-154798, CVE-2026-154799, CVE-2026-154800, CVE-2026-154801, CVE-2026-154807, CVE-2026-154808, CVE-2026-154809 e CVE-2026-154810. Correção verificada por faixa e versão instalada. As suítes não reproduzem esses cenários. Sem novo aviso aplicável identificado na consulta a Next, React e auditorias npm.
+
+O lock gerado pelo npm alinha @next/env e SWC, inclui @next/safe-image-optimization 0.0.5 e variantes, atualiza @swc/helpers de 0.5.23 para 0.5.24 e mantém tslib 2.9.1. URLs e integridades dos 25 registros de pacotes alterados conferidas com o registro npm. Nenhum outro pin direto mudou. O Next acrescentou instruções ao AGENTS.md apesar de agentRules desativado. Desativamos também experimental.agentUpgrade, que gerencia lembretes para agentes. Repetimos lint, tipos, build e suítes sem nova alteração no manual.
+
+**Linux** com Node 24.22.3 e npm 12.2.3. npm ci, npm ls --all, lint, typecheck e build Webpack aprovados. npm audit completo e --omit=dev com zero achados. SEC-02A preservada com cross-spawn 7.1.1 e minimatch 11.0.10. Mesmos arquivos e resultados do ESLint e mesma configuração efetiva na raiz do App Router (page.tsx). npm test passou 4/4 em cada servidor. Contraste, raiz 200, favicon ICO 200 e prévia 200 com noindex em desenvolvimento e 404 sem o título em produção. CSS da raiz servido nos dois modos, cache HIT em produção e no-store em desenvolvimento.
+
+**Pendência distinta da árvore npm.** O SHA-256 de next/dist/compiled/cross-spawn/index.js na instalação limpa permanece `d491d28d390ba0da47cdf9b376f4adf1f1e1bec32ca2c201cbc2bfd6ea3119ce`. Nenhuma estável posterior disponível. Permanecem CVE-2026-137197, CVE-2026-137199 e CVE-2024-21538 nas condições da [SEC-02B](#sec-02b). O helper TypeScript continua usando process.execPath e a CLI contém outros consumidores, inclusive rotinas opcionais de upgrade. Não identificamos entrada HTTP das rotas atuais chegando aos comandos. A resolução e o escape no Windows dependem do ambiente e dos argumentos. Manter loopback, checkout, PATH e PATHEXT confiáveis, instalação completa e argumentos internos curtos, sem repassar dados externos à CLI. Override npm não substitui o código compilado. Reavaliar artefato e matriz ao sair nova distribuição, mudar a origem dos argumentos ou ampliar a exposição. Sem aceitação de risco ou liberação do frontend.
+
+### Windows pendente
+
+Sem sessão Windows disponível. Em máquina autorizada com Node 24 compatível e npm 12.2.3, usar checkout limpo do SHA da PR em diretório com espaços. Repetir em PowerShell e cmd, um por vez, a partir da raiz. Registrar versões e resultados sem caminhos pessoais. Conferir os executáveis antes de prosseguir. O ensaio varia PATHEXT apenas no processo Node temporário e verifica um argumento único com espaço e a versão do npm via lote.
+
+```text
+git rev-parse HEAD
+where.exe node.exe
+where.exe npm.cmd
+node.exe -p "[require('os').release(),process.arch,process.version,process.env.PATHEXT]"
+npm.cmd -v
+npm.cmd ci
+node.exe -e "const s=require('next/dist/compiled/cross-spawn').sync,a=require('node:assert/strict'); for(const ext of [process.env.PATHEXT,'.EXE;.CMD;.BAT;.COM']){process.env.PATHEXT=ext; const r=s('node',['-p','process.argv[1]','teste local'],{encoding:'utf8'}),n=s('npm.cmd',['--version'],{encoding:'utf8'}); a.equal(r.status,0); a.equal(r.stdout.trim(),'teste local'); a.equal(n.status,0); a.equal(n.stdout.trim(),'12.2.3'); console.log('OK',ext)}"
+npm.cmd run lint
+npm.cmd run typecheck
+npm.cmd run build
+npm.cmd start
+```
+
+No segundo terminal do mesmo shell, executar a primeira dupla abaixo para produção. Encerrar o servidor com Ctrl+C no primeiro, iniciar `npm.cmd run dev` e executar a segunda dupla no segundo. Esperar 4/4 em cada modo. Encerrar o servidor e conferir `git status --short`.
+
+PowerShell
+
+```powershell
+Remove-Item Env:TEST_SERVER_MODE -ErrorAction SilentlyContinue
+npm.cmd test
+$env:TEST_SERVER_MODE = "development"
+npm.cmd test
+Remove-Item Env:TEST_SERVER_MODE
+```
+
+cmd
+
+```bat
+set "TEST_SERVER_MODE="
+npm.cmd test
+set "TEST_SERVER_MODE=development"
+npm.cmd test
+set "TEST_SERVER_MODE="
+```

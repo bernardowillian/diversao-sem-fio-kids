@@ -7,15 +7,15 @@ Fonte canônica da stack implementada e da arquitetura proposta. A seção “Fu
 | Camada | Versões fixadas ou usadas | Finalidade |
 |---|---|---|
 | Runtime e gerenciador | Node.js 24.15.0 LTS, npm 12.2.3 | Versões verificadas localmente. A série Node 24 é aceita a partir de 24.15.0 |
-| Aplicação | Next.js 16.4.6, React e React DOM 19.3.1 | App Router em `src/app` e página raiz pré-renderizada |
+| Aplicação | Next.js 16.5.3, React e React DOM 19.3.1 | App Router em `src/app` e página raiz pré-renderizada |
 | Tipagem | TypeScript 6.0.3, `@types/node` 24.19.4, `@types/react` 19.3.3 e `@types/react-dom` 19.3.0 | Verificação estrita e tipos do framework |
 | Estilos | Tailwind CSS e `@tailwindcss/postcss` 4.3.5, PostCSS 8.5.34 | Integração v4 com detecção limitada a `src/` |
-| Lint | ESLint 10.16.0, `@eslint/js` 10.0.1, plugin Next 16.4.6, TypeScript ESLint 8.74.0 e React Hooks 7.1.1 | Regras compatíveis de JavaScript, TypeScript, Next.js e React Hooks |
+| Lint | ESLint 10.16.0, `@eslint/js` 10.0.1, plugin Next 16.5.3, TypeScript ESLint 8.74.0 e React Hooks 7.1.1 | Regras compatíveis de JavaScript, TypeScript, Next.js e React Hooks |
 | Teste e CI | `node:test` do Node 24, checkout v6, setup-node v6 | Smoke test HTTP sem executor adicional. CI com instalação, lint, tipos, build e teste local no runner |
 
 O lockfile fixa as dependências transitivas. TypeScript 6 respeita a faixa declarada pelo analisador TypeScript ESLint (`<6.1`). A série 9 do ESLint acusou descontinuação na instalação, e plugins do preset completo do Next.js declaram suporte até a série 9. Por isso, a configuração usa o plugin oficial do Next.js diretamente com as regras compatíveis. A fonte de sistema dispensa download de fontes no build.
 
-Os scripts `dev` e `build` usam webpack porque o Turbopack encerrou o processo PostCSS antes de conectar no Windows, inclusive fora do sandbox. A opção `agentRules: false` preserva o `AGENTS.md` mantido pelo projeto, pois o Next.js tenta acrescentar regras na primeira execução. Consulte o [modo webpack no Next.js 16](https://nextjs.org/docs/app/guides/upgrading/version-16#opting-out-of-turbopack).
+Os scripts `dev` e `build` usam webpack porque o Turbopack encerrou o processo PostCSS antes de conectar no Windows, inclusive fora do sandbox. As opções `agentRules: false` e `experimental.agentUpgrade: false` preservam o `AGENTS.md` mantido pelo projeto, pois o Next.js tenta acrescentar regras na primeira execução. Consulte o [modo webpack no Next.js 16](https://nextjs.org/docs/app/guides/upgrading/version-16#opting-out-of-turbopack).
 
 A primeira resolução do lockfile retornou `EALLOWREMOTE` para um tarball opcional do Tailwind no próprio registro. A geração pontual usou `--allow-remote=all`, seguida da conferência de todas as origens e integridades. O `npm ci` passou com a política padrão, que permanece vigente no repositório e na CI.
 
