@@ -8,10 +8,19 @@ export const metadata: Metadata = {
   title: "Fundamentos do Design System | Diversão Sem Fio Kids",
 };
 
+const brand = [
+  ["Coral", "brand-coral"],
+  ["Azul", "brand-blue"],
+  ["Lilás", "brand-lilac"],
+  ["Verde", "brand-green"],
+  ["Amarelo", "brand-yellow"],
+  ["Rosa", "brand-pink"],
+];
+
 const palette = [
   {
-    title: "Marca e ações",
-    tokens: ["brand-coral", "action-primary", "action-hover", "action-whatsapp"],
+    title: "Ações",
+    tokens: ["action-primary", "action-hover", "action-whatsapp"],
   },
   {
     title: "Superfícies",
@@ -66,22 +75,42 @@ export default function DesignSystemPage() {
   if (process.env.NODE_ENV !== "development") notFound();
 
   return (
-    <main className="layout-content py-8 font-body text-body sm:py-12">
-      <header className="rounded-panel bg-surface-sky p-6 sm:p-10">
-        <p className="text-ui text-ink-muted">Diversão Sem Fio Kids · Prévia de desenvolvimento</p>
-        <h1 className="mt-3 font-heading text-display wrap-break-word">Fundamentos visuais</h1>
-        <p className="mt-3 max-w-[55ch] text-lead">
-          Cores, tipografia e estilos que orientam a construção da vitrine e do painel.
-        </p>
-        <div aria-hidden="true" className="mt-6 flex flex-wrap gap-2">
-          {["bg-brand-coral", "bg-surface-sun", "bg-surface-mint", "bg-surface-lilac", "bg-surface-rose", "bg-surface-peach"].map((color) => (
-            <span key={color} className={`h-3 w-8 rounded-pill ${color}`} />
-          ))}
+    <main className="pb-16 font-body text-body wrap-anywhere">
+      <header className="layout-full bg-brand-blue">
+        <div className="layout-fluid flex items-center justify-between gap-4 py-8 sm:py-10">
+          <div>
+            <p className="text-ui font-bold tracking-wider uppercase">Diversão Sem Fio Kids · Design System</p>
+            <h1 className="mt-2 font-heading text-display">Fundamentos visuais</h1>
+            <p className="mt-2 text-lead">Guia de cores, tipografia, layout e interação.</p>
+          </div>
+          <svg aria-hidden="true" viewBox="0 0 220 150" className="hidden w-1/4 max-w-60 shrink-0 sm:block">
+            <g transform="rotate(-12 110 75)" strokeLinecap="round" strokeWidth="5" fill="none">
+              <circle cx="110" cy="75" r="48" fill="var(--color-brand-yellow)" />
+              <path stroke="var(--color-brand-yellow)" d="M110 6v9m0 120v9M41 75h9m120 0h9M61 26l7 7m84 84 7 7M61 124l7-7m84-84 7-7" />
+              <path stroke="currentColor" d="M95 65v6m30-6v6M99 84q11 14 22 0" />
+              <path stroke="var(--color-brand-coral)" d="M81 79h6m46 0h6" />
+            </g>
+          </svg>
         </div>
       </header>
 
-      <section className="mt-(--section-space)" aria-labelledby="palette-title">
-        <h2 id="palette-title" className="font-heading text-heading-2">Paleta</h2>
+      <section className="layout-fluid mt-10" aria-labelledby="brand-title">
+        <h2 id="brand-title" className="font-heading text-heading-2">Cores da marca</h2>
+        <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          {brand.map(([name, token]) => (
+            <li key={token} className="rounded-card-lg bg-surface-white shadow-soft">
+              <div aria-hidden="true" className="h-20 rounded-t-card-lg sm:h-28" style={{ backgroundColor: `var(--color-${token})` }} />
+              <div className="flex flex-col px-4 py-3 xl:flex-row xl:items-baseline xl:justify-between">
+                <span className="font-bold">{name}</span>
+                <span className="text-ink-muted"><HexValue token={token} /></span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="layout-fluid mt-(--section-space)" aria-labelledby="palette-title">
+        <h2 id="palette-title" className="font-heading text-heading-2">Cores funcionais</h2>
         {palette.map(({ title, tokens }) => (
           <div key={title} className="mt-5">
             <h3 className="font-heading text-heading-3">{title}</h3>
@@ -113,9 +142,9 @@ export default function DesignSystemPage() {
         </div>
       </section>
 
-      <section className="mt-(--section-space)" aria-labelledby="type-title">
+      <section className="layout-fluid mt-(--section-space)" aria-labelledby="type-title">
         <h2 id="type-title" className="font-heading text-heading-2">Tipografia</h2>
-        <p className="mt-2 text-ink-muted">Baloo 2 para títulos e Nunito Sans para texto e interface.</p>
+        <p className="mt-2 text-ink-muted">Nerko One 400 para títulos e chamadas e Nunito Sans para texto e interface.</p>
         <dl className="mt-4 divide-y divide-border-subtle rounded-card-lg border border-border-subtle bg-surface-white px-4 sm:px-6">
           {typography.map(({ label, classes, sample }) => (
             <div key={label} className="grid gap-2 py-4 md:grid-cols-[10rem_minmax(0,1fr)] md:items-baseline">
@@ -126,7 +155,14 @@ export default function DesignSystemPage() {
         </dl>
       </section>
 
-      <section className="mt-(--section-space)" aria-labelledby="layout-title">
+      <section className="mt-(--section-space) space-y-3 text-center" aria-labelledby="width-title">
+        <h2 id="width-title" className="font-heading text-heading-2">Larguras de conteúdo</h2>
+        <p className="layout-full bg-surface-sky p-4"><strong>Largura total</strong> · Fundos e seções imersivas</p>
+        <p className="layout-fluid rounded-card bg-surface-mint p-4"><strong>Fluido</strong> · Navegação e galerias com margens responsivas</p>
+        <p className="layout-reading rounded-card bg-surface-sun p-4"><strong>Leitura</strong> · Até 65ch para manter as linhas de textos longos confortáveis em telas grandes.</p>
+      </section>
+
+      <section className="layout-fluid mt-(--section-space)" aria-labelledby="layout-title">
         <h2 id="layout-title" className="font-heading text-heading-2">Espaço e forma</h2>
         <h3 className="mt-5 font-heading text-heading-3">Espaçamentos</h3>
         <ul className={`mt-3 ${styles.samples}`}>
@@ -145,6 +181,11 @@ export default function DesignSystemPage() {
             </li>
           ))}
         </ul>
+        <h3 className="mt-6 font-heading text-heading-3">Bordas</h3>
+        <ul className="mt-3 grid gap-4 sm:grid-cols-2">
+          <li className="rounded-field border border-border-subtle bg-surface-white p-4">Separador decorativo</li>
+          <li className="rounded-field border border-border-control bg-surface-white p-4">Contorno de controle</li>
+        </ul>
         <h3 className="mt-6 font-heading text-heading-3">Sombras</h3>
         <ul className="mt-3 grid gap-4 sm:grid-cols-2">
           <li className="rounded-card bg-surface-white p-4 text-ui shadow-soft">Leve</li>
@@ -152,12 +193,15 @@ export default function DesignSystemPage() {
         </ul>
       </section>
 
-      <section className="mt-(--section-space)" aria-labelledby="focus-title">
-        <h2 id="focus-title" className="font-heading text-heading-2">Foco e movimento</h2>
+      <section className="layout-fluid mt-(--section-space)" aria-labelledby="focus-title">
+        <h2 id="focus-title" className="font-heading text-heading-2">Interação, foco e movimento</h2>
         <p className="mt-2 max-w-[65ch] text-ink-muted">
           Use Tab para ver o anel de foco e Enter ou Espaço para abrir um exemplo. Passe o ponteiro
           para ver a transição. Com movimento reduzido, a mudança de cor é imediata.
         </p>
+        <button disabled className="mt-4 rounded-button bg-status-disabled-bg px-4 py-3 text-ui text-status-disabled">
+          Ação desabilitada
+        </button>
         <ul className={`mt-4 ${styles.samples}`}>
           {focusSurfaces.map(({ name, surface }) => (
             <li key={name} className={`rounded-card border border-border-subtle p-3 ${surface}`}>

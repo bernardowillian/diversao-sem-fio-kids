@@ -1,10 +1,10 @@
 @import "tailwindcss" source("../");
 
 @font-face {
-  font-family: "Baloo 2";
-  src: url("./fonts/baloo-2-latin.woff2") format("woff2");
+  font-family: "Nerko One";
+  src: url("./fonts/nerko-one-latin.woff2") format("woff2");
   font-style: normal;
-  font-weight: 600 700;
+  font-weight: 400;
   font-display: swap;
 }
 
@@ -18,6 +18,11 @@
 
 @theme static {
   --color-brand-coral: #fd5757;
+  --color-brand-blue: #afe4ff;
+  --color-brand-lilac: #c2aaff;
+  --color-brand-green: #b4ff98;
+  --color-brand-yellow: #ffdc43;
+  --color-brand-pink: #f988ea;
   --color-action-primary: #b82f40;
   --color-action-hover: #a72f43;
   --color-action-whatsapp: var(--color-palette-deep-green);
@@ -55,20 +60,20 @@
   --shadow-soft: 0 4px 16px color-mix(in srgb, var(--color-ink-default) 8%, transparent);
   --shadow-raised: 0 8px 24px color-mix(in srgb, var(--color-ink-default) 12%, transparent);
 
-  --font-heading: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --font-heading: "Nerko One", "Trebuchet MS", system-ui, sans-serif;
   --font-body: "Nunito Sans", system-ui, sans-serif;
   --text-display: clamp(2.25rem, 1.625rem + 3vw, 4rem);
   --text-display--line-height: 1.12;
-  --text-display--font-weight: 700;
+  --text-display--font-weight: 400;
   --text-heading-1: clamp(2rem, 1.625rem + 1.8vw, 3rem);
   --text-heading-1--line-height: 1.15;
-  --text-heading-1--font-weight: 700;
+  --text-heading-1--font-weight: 400;
   --text-heading-2: clamp(1.75rem, 1.5rem + 1.2vw, 2.25rem);
   --text-heading-2--line-height: 1.2;
-  --text-heading-2--font-weight: 700;
+  --text-heading-2--font-weight: 400;
   --text-heading-3: clamp(1.375rem, 1.25rem + 0.5vw, 1.5rem);
   --text-heading-3--line-height: 1.25;
-  --text-heading-3--font-weight: 600;
+  --text-heading-3--font-weight: 400;
   --text-lead: 1.125rem;
   --text-lead--line-height: 1.55;
   --text-body: 1rem;
@@ -79,7 +84,7 @@
   --text-caption: 0.875rem;
   --text-caption--line-height: 1.4;
 
-  --container-content: 80rem;
+  --container-reading: 65ch;
   --ease-out: cubic-bezier(.2, .75, .25, 1);
   --ease-in-out: cubic-bezier(.4, 0, .2, 1);
 }
@@ -88,7 +93,7 @@
   --color-palette-deep-green: #21634d;
   --focus-width: 3px;
   --focus-offset: 2px;
-  --layout-gutter: clamp(1rem, 5vw, 1.25rem);
+  --layout-gutter: clamp(1rem, 4vw, 3rem);
   --section-space: clamp(3rem, 6.25vw, 4rem);
   --motion-instant: 0ms;
   --motion-fast: 120ms;
@@ -99,15 +104,8 @@
   --motion-decorative-max: 900ms;
 }
 
-@media (width >= 48rem) {
-  :root {
-    --layout-gutter: 2rem;
-  }
-}
-
 @media (width >= 64rem) {
   :root {
-    --layout-gutter: clamp(3rem, 5vw, 5rem);
     --section-space: clamp(4.5rem, 6.25vw, 6rem);
   }
 }
@@ -134,7 +132,16 @@ body {
   outline-offset: var(--focus-offset);
 }
 
-@utility layout-content {
-  width: min(calc(100% - 2 * var(--layout-gutter)), var(--container-content));
+@utility layout-full {
+  width: 100%;
+}
+
+@utility layout-fluid {
+  width: calc(100% - 2 * var(--layout-gutter));
+  margin-inline: auto;
+}
+
+@utility layout-reading {
+  width: min(calc(100% - 2 * var(--layout-gutter)), var(--container-reading));
   margin-inline: auto;
 }

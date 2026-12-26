@@ -20,23 +20,8 @@ Fonte canônica das prioridades de produto e design ainda em evolução (D31, D3
 - Há interesse em animações. A biblioteca será escolhida conforme necessidades reais.
 - Acessibilidade, desempenho e movimento reduzido são preservados.
 
-## Tipografia
+## Fundamentos aprovados (DS-01, D40)
 
-| Situação | Fontes |
-|---|---|
-| Implementada (C02-T01, D29) | Baloo 2 nos títulos e Nunito Sans no corpo |
-| Preferência do mantenedor para a próxima revisão visual | [Nerko One](https://fonts.google.com/specimen/Nerko+One), peso 400, nos títulos. Confirmada no Figma como a fonte das novas referências |
-| Proposta a validar | Nerko One nos títulos e Nunito Sans no corpo |
+A [especificação do Design System](design-system.md#16-fundamentos-do-design-system-em-código) separa as seis cores da marca das cores funcionais. Nerko One 400 identifica títulos e chamadas expressivas. Nunito Sans atende à leitura e à interface.
 
-## Layout
-
-O mantenedor questionou as margens laterais grandes da prévia atual. Direção a explorar:
-
-- hero e fundos decorativos em largura total;
-- navbar com largura fluida;
-- containers adaptados à finalidade de cada seção;
-- galerias potencialmente fluidas;
-- footer em largura total;
-- textos longos com largura confortável de leitura.
-
-O limite de 80rem continua implementado. O zoom de 200% é requisito de acessibilidade independente da largura máxima dos containers.
+Fundos e Hero ocupam a largura total. Navbar e galerias usam largura fluida. Textos longos têm largura controlada. Validar a 200% de zoom em cada entrega. A Navbar será a próxima tarefa após revisão e homologação da DS-01.

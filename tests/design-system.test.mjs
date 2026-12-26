@@ -29,6 +29,7 @@ const surfaces = ["canvas", "white", "sky", "mint", "sun", "lilac", "rose", "pea
 const statuses = ["success", "warning", "danger", "unknown", "disabled"];
 const actions = ["primary", "hover", "whatsapp"];
 const contrasts = [
+  ...["blue", "green", "yellow", "pink", "lilac"].map((name) => ["ink-default", `brand-${name}`, 4.5]),
   ...surfaces.flatMap((name) => [
     ["ink-default", `surface-${name}`, 4.5],
     ["ink-muted", `surface-${name}`, 4.5],
